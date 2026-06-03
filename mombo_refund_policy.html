@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Refund Policy — Mombo Companion Care</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal: #0D9E8C; --teal-dark: #097A6C; --teal-light: #E4F7F5; --teal-mid: #A8DDD8;
+  --navy: #1B3A5C; --navy-light: #EBF0F6; --gold: #E8861A; --gold-light: #FEF0E0;
+  --coral: #E05C4B; --coral-light: #FDECEA; --sage: #5B8A6F; --sage-light: #EAF3ED;
+  --cream: #FDFAF5; --off-white: #F7FDFC; --white: #FFFFFF;
+  --text: #1A2B3C; --text-mid: #4A5568; --text-light: #7A8899; --border: #E0EEEB;
+  --r-sm: 10px; --r-md: 16px; --r-lg: 24px;
+  --font-d: 'DM Serif Display', Georgia, serif;
+  --font-b: 'DM Sans', system-ui, sans-serif;
+  --sh-sm: 0 2px 14px rgba(13,158,140,.09);
+  --sh-md: 0 6px 28px rgba(13,158,140,.13);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-b); background: var(--off-white); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--teal-light); }
+::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 3px; }
+
+nav { position: sticky; top: 0; z-index: 200; background: rgba(255,255,255,.96); backdrop-filter: blur(18px); border-bottom: 1px solid var(--border); }
+.nav-in { max-width: 1120px; margin: 0 auto; padding: 0 28px; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.nav-logo-mark { width: 36px; height: 36px; background: var(--teal); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+.nav-name { font-family: var(--font-d); font-size: 1.3rem; color: var(--navy); }
+.nav-back { font-size: .85rem; font-weight: 500; color: var(--teal); text-decoration: none; display: flex; align-items: center; gap: 6px; }
+.nav-back:hover { color: var(--teal-dark); }
+
+.policy-hero { background: linear-gradient(135deg, #097A6C 0%, #0D9E8C 50%, #0FBF9F 100%); padding: 64px 28px 52px; text-align: center; position: relative; overflow: hidden; }
+.policy-hero::before { content: ''; position: absolute; top: -80px; right: -80px; width: 350px; height: 350px; background: radial-gradient(circle, rgba(255,255,255,.1) 0%, transparent 60%); }
+.policy-hero::after { content: ''; position: absolute; bottom: -50px; left: 15%; width: 280px; height: 280px; background: radial-gradient(circle, rgba(27,58,92,.15) 0%, transparent 60%); }
+.hero-inner { max-width: 720px; margin: 0 auto; position: relative; z-index: 1; }
+.policy-tag { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25); color: rgba(255,255,255,.95); font-size: .78rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; padding: 6px 16px; border-radius: 50px; margin-bottom: 20px; }
+.policy-title { font-family: var(--font-d); font-size: clamp(2rem, 4vw, 3rem); color: white; line-height: 1.15; margin-bottom: 14px; }
+.policy-title em { color: rgba(255,255,255,.75); font-style: italic; }
+.policy-sub { font-size: 1rem; color: rgba(255,255,255,.78); font-weight: 300; max-width: 540px; margin: 0 auto 28px; }
+.policy-meta { display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; font-size: .8rem; color: rgba(255,255,255,.65); }
+.policy-meta span { display: flex; align-items: center; gap: 6px; }
+.policy-meta strong { color: rgba(255,255,255,.9); }
+
+/* QUICK SUMMARY CARDS */
+.summary-strip { background: white; border-bottom: 1px solid var(--border); padding: 32px 28px; }
+.summary-inner { max-width: 1120px; margin: 0 auto; }
+.summary-title { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--text-light); text-align: center; margin-bottom: 20px; }
+.summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+@media (max-width: 768px) { .summary-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 460px) { .summary-grid { grid-template-columns: 1fr; } }
+.sum-card { background: var(--off-white); border: 1px solid var(--border); border-radius: var(--r-md); padding: 18px 16px; text-align: center; }
+.sum-card.green { border-color: #6EE7B7; background: #F0FDF9; }
+.sum-card.amber { border-color: #FCD34D; background: #FFFBEB; }
+.sum-card.red { border-color: #FCA5A5; background: #FFF5F5; }
+.sum-card.blue { border-color: #93C5FD; background: #EFF6FF; }
+.sum-icon { font-size: 1.8rem; margin-bottom: 8px; }
+.sum-label { font-size: .72rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--text-light); margin-bottom: 4px; }
+.sum-val { font-family: var(--font-d); font-size: 1.1rem; color: var(--navy); line-height: 1.3; }
+
+.page-wrap { max-width: 1120px; margin: 0 auto; padding: 60px 28px; display: grid; grid-template-columns: 240px 1fr; gap: 56px; align-items: start; }
+@media (max-width: 768px) { .page-wrap { grid-template-columns: 1fr; } .toc { display: none; } }
+.toc { position: sticky; top: 84px; }
+.toc-title { font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--text-light); margin-bottom: 14px; }
+.toc-list { list-style: none; display: flex; flex-direction: column; gap: 2px; }
+.toc-list a { display: flex; align-items: center; gap: 9px; font-size: .83rem; color: var(--text-mid); text-decoration: none; padding: 7px 12px; border-radius: var(--r-sm); transition: all .2s; border-left: 2px solid transparent; }
+.toc-list a:hover, .toc-list a.active { background: var(--teal-light); color: var(--teal-dark); border-left-color: var(--teal); }
+.toc-num { font-size: .7rem; font-weight: 700; color: var(--teal); min-width: 18px; }
+
+.policy-content { min-width: 0; }
+.section-block { background: white; border: 1px solid var(--border); border-radius: var(--r-lg); padding: 40px 44px; margin-bottom: 24px; transition: box-shadow .2s; }
+.section-block:hover { box-shadow: var(--sh-sm); }
+.sec-header { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 24px; }
+.sec-ico { width: 48px; height: 48px; flex-shrink: 0; border-radius: var(--r-sm); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; background: var(--teal-light); }
+.sec-num { font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--teal); margin-bottom: 4px; }
+.sec-title { font-family: var(--font-d); font-size: 1.45rem; color: var(--navy); line-height: 1.2; }
+h3 { font-size: 1rem; font-weight: 700; color: var(--navy); margin: 28px 0 10px; }
+p { font-size: .95rem; color: var(--text-mid); line-height: 1.78; margin-bottom: 16px; }
+p:last-child { margin-bottom: 0; }
+ul, ol { padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+ul li, ol li { font-size: .92rem; color: var(--text-mid); line-height: 1.68; display: flex; align-items: flex-start; gap: 10px; }
+ul li::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--teal); flex-shrink: 0; margin-top: 7px; }
+ol { counter-reset: ol-c; }
+ol li { counter-increment: ol-c; }
+ol li::before { content: counter(ol-c); font-size: .7rem; font-weight: 700; color: white; background: var(--teal); border-radius: 50%; min-width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+.highlight-box { background: var(--teal-light); border: 1px solid var(--teal-mid); border-radius: var(--r-md); padding: 18px 20px; margin: 20px 0; display: flex; gap: 14px; align-items: flex-start; }
+.highlight-box.gold { background: var(--gold-light); border-color: #F5C98C; }
+.highlight-box.coral { background: var(--coral-light); border-color: #F0A89E; }
+.highlight-box.navy { background: var(--navy-light); border-color: #BDD0E6; }
+.highlight-box.sage { background: var(--sage-light); border-color: #A8CEB5; }
+.hb-ico { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+.hb-body { font-size: .88rem; color: var(--text); line-height: 1.68; }
+.hb-body strong { color: var(--navy); }
+table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: .88rem; }
+th { background: var(--navy-light); color: var(--navy); font-weight: 600; padding: 10px 14px; text-align: left; font-size: .82rem; }
+td { padding: 10px 14px; border-bottom: 1px solid var(--border); color: var(--text-mid); vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+@media (max-width: 600px) { .contact-grid { grid-template-columns: 1fr; } }
+.contact-card { background: var(--off-white); border: 1px solid var(--border); border-radius: var(--r-md); padding: 18px 20px; }
+.contact-card .label { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text-light); margin-bottom: 4px; }
+.contact-card .val { font-size: .9rem; font-weight: 600; color: var(--navy); }
+.contact-card .val a { color: var(--teal); text-decoration: none; }
+.badge { display: inline-flex; align-items: center; gap: 5px; font-size: .72rem; font-weight: 600; padding: 3px 10px; border-radius: 50px; }
+.badge-green { background: #D1FAE5; color: #065F46; }
+.badge-amber { background: #FEF3C7; color: #92400E; }
+.badge-red { background: #FEE2E2; color: #991B1B; }
+
+/* PROCESS STEPS */
+.steps-row { display: flex; flex-direction: column; gap: 0; margin: 20px 0; }
+.proc-step { display: flex; gap: 20px; align-items: flex-start; padding: 20px 0; border-bottom: 1px solid var(--border); }
+.proc-step:last-child { border-bottom: none; }
+.proc-num { width: 36px; height: 36px; border-radius: 50%; background: var(--teal); color: white; font-weight: 700; font-size: .9rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+.proc-t { font-weight: 700; color: var(--navy); font-size: .95rem; margin-bottom: 4px; }
+.proc-b { font-size: .88rem; color: var(--text-mid); line-height: 1.62; }
+
+.policy-footer { background: var(--navy); padding: 36px 28px; text-align: center; }
+.pf-inner { max-width: 600px; margin: 0 auto; }
+.pf-brand { font-family: var(--font-d); font-size: 1.4rem; color: white; margin-bottom: 8px; }
+.pf-sub { font-size: .85rem; color: rgba(255,255,255,.55); margin-bottom: 20px; }
+.pf-links { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; }
+.pf-links a { font-size: .83rem; color: rgba(255,255,255,.65); text-decoration: none; }
+.pf-links a:hover { color: #72EAE0; }
+.pf-copy { font-size: .75rem; color: rgba(255,255,255,.35); margin-top: 20px; }
+@media (max-width: 600px) { .section-block { padding: 28px 20px; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <a href="index.html" class="nav-brand">
+      <div class="nav-logo-mark">🤝</div>
+      <span class="nav-name">Mombo</span>
+    </a>
+    <a href="index.html" class="nav-back">← Back to Home</a>
+  </div>
+</nav>
+
+<div class="policy-hero">
+  <div class="hero-inner">
+    <div class="policy-tag">💚 Fair & Transparent</div>
+    <h1 class="policy-title">Refund <em>Policy</em></h1>
+    <p class="policy-sub">Mombo's commitment to fair, transparent refunds. We believe you should never feel locked in — our policy is designed to be clear, fair, and family-friendly.</p>
+    <div class="policy-meta">
+      <span><strong>Effective Date:</strong> 1 June 2025</span>
+      <span><strong>Last Updated:</strong> 1 June 2025</span>
+      <span><strong>Currency:</strong> INR</span>
+      <span><strong>Governed By:</strong> Consumer Protection Act, 2019</span>
+    </div>
+  </div>
+</div>
+
+<!-- SUMMARY STRIP -->
+<div class="summary-strip">
+  <div class="summary-inner">
+    <div class="summary-title">At a Glance</div>
+    <div class="summary-grid">
+      <div class="sum-card green">
+        <div class="sum-icon">✅</div>
+        <div class="sum-label">Full Refund Available</div>
+        <div class="sum-val">Cancel within 48 hours of purchase, no session used</div>
+      </div>
+      <div class="sum-card green">
+        <div class="sum-icon">🔄</div>
+        <div class="sum-label">Pro-Rata Refund</div>
+        <div class="sum-val">Cancel anytime for unused sessions</div>
+      </div>
+      <div class="sum-card amber">
+        <div class="sum-icon">⏱️</div>
+        <div class="sum-label">Processing Time</div>
+        <div class="sum-val">5–7 business days to original payment method</div>
+      </div>
+      <div class="sum-card blue">
+        <div class="sum-icon">📩</div>
+        <div class="sum-label">Raise a Request</div>
+        <div class="sum-val">refunds@mombo.in or WhatsApp</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page-wrap">
+  <aside class="toc">
+    <div class="toc-title">Contents</div>
+    <ul class="toc-list">
+      <li><a href="#r1"><span class="toc-num">01</span> Our Promise</a></li>
+      <li><a href="#r2"><span class="toc-num">02</span> Subscription Cancellations</a></li>
+      <li><a href="#r3"><span class="toc-num">03</span> Session Cancellations</a></li>
+      <li><a href="#r4"><span class="toc-num">04</span> Service Quality Refunds</a></li>
+      <li><a href="#r5"><span class="toc-num">05</span> Emergency & Health Refunds</a></li>
+      <li><a href="#r6"><span class="toc-num">06</span> Force Majeure</a></li>
+      <li><a href="#r7"><span class="toc-num">07</span> Companion No-Shows</a></li>
+      <li><a href="#r8"><span class="toc-num">08</span> Lifetime Validity Plans</a></li>
+      <li><a href="#r9"><span class="toc-num">09</span> Non-Refundable Situations</a></li>
+      <li><a href="#r10"><span class="toc-num">10</span> Refund Amounts & GST</a></li>
+      <li><a href="#r11"><span class="toc-num">11</span> Refund Process</a></li>
+      <li><a href="#r12"><span class="toc-num">12</span> Disputes & Escalations</a></li>
+      <li><a href="#r13"><span class="toc-num">13</span> Contact</a></li>
+    </ul>
+  </aside>
+
+  <main class="policy-content">
+
+    <!-- R1 -->
+    <div class="section-block" id="r1">
+      <div class="sec-header">
+        <div class="sec-ico">💚</div>
+        <div><div class="sec-num">Section 01</div><div class="sec-title">Our Refund Promise</div></div>
+      </div>
+      <p>At Mombo, we understand that family circumstances can change — a parent may recover quickly, travel plans change, or care needs evolve. Our refund policy is built on the principle of <strong>fairness</strong>: you should only pay for what you use, and you should never feel financially trapped.</p>
+      <p>We offer pro-rata refunds for unused sessions, a 48-hour full-refund window for new subscribers, and genuine consideration of exceptional circumstances. All refund requests are reviewed individually and handled with empathy.</p>
+      <div class="highlight-box sage">
+        <div class="hb-ico">💡</div>
+        <div class="hb-body"><strong>Before requesting a refund:</strong> If you have a service quality concern, please speak to your Care Coordinator first. In many cases, a service recovery solution (such as a replacement companion, additional session credit, or priority rescheduling) may better serve your needs than a refund.</div>
+      </div>
+    </div>
+
+    <!-- R2 -->
+    <div class="section-block" id="r2">
+      <div class="sec-header">
+        <div class="sec-ico">📅</div>
+        <div><div class="sec-num">Section 02</div><div class="sec-title">Subscription Plan Cancellations</div></div>
+      </div>
+
+      <h3>2.1 Cooling-Off / Full Refund Window</h3>
+      <p>New subscribers may cancel and receive a <strong>full refund</strong> within <strong>48 hours of purchase</strong>, provided <strong>no sessions have been used or booked</strong>. This cooling-off period acknowledges that decisions are sometimes made quickly and gives families peace of mind.</p>
+
+      <h3>2.2 Pro-Rata Refund After Cooling-Off Period</h3>
+      <p>After the 48-hour window, cancellations are eligible for a <strong>pro-rata refund</strong> calculated on unused sessions. The refund amount is calculated as:</p>
+      <div class="highlight-box">
+        <div class="hb-ico">🧮</div>
+        <div class="hb-body"><strong>Refund Amount = (Number of Unused Sessions ÷ Total Sessions in Plan) × Plan Price Paid</strong><br><br>Example: A user on the Care Plus plan (₹15,999 for 8 sessions) cancels after using 3 sessions. Unused = 5 sessions. Refund = (5/8) × ₹15,999 = ₹9,999 (minus applicable deductions — see Section 2.3).</div>
+      </div>
+
+      <h3>2.3 Administrative Fee on Pro-Rata Refunds</h3>
+      <p>A nominal <strong>administrative processing fee of ₹499</strong> will be deducted from pro-rata refunds to cover payment gateway, coordination, and processing costs. This fee is waived for:</p>
+      <ul>
+        <li>Refunds within the 48-hour cooling-off window</li>
+        <li>Refunds due to Mombo's inability to deliver service</li>
+        <li>Refunds due to documented medical emergencies (see Section 05)</li>
+        <li>Plans purchased under promotional or trial conditions where Mombo waives the fee</li>
+      </ul>
+
+      <h3>2.4 Subscription Renewal Refunds</h3>
+      <p>If a subscription auto-renews or is manually renewed and you request a cancellation within <strong>24 hours of the renewal payment</strong>, a full refund of the renewal amount will be issued, provided no sessions in the new cycle have been used. After 24 hours, the standard pro-rata policy applies.</p>
+
+      <table>
+        <thead><tr><th>Scenario</th><th>Refund</th><th>Processing Fee</th></tr></thead>
+        <tbody>
+          <tr><td>Cancel within 48 hrs, 0 sessions used</td><td><span class="badge badge-green">100% Full Refund</span></td><td>Waived</td></tr>
+          <tr><td>Cancel after 48 hrs, sessions unused</td><td><span class="badge badge-green">Pro-Rata on unused sessions</span></td><td>₹499 deducted</td></tr>
+          <tr><td>Cancel after some sessions used</td><td><span class="badge badge-amber">Pro-Rata on remaining unused</span></td><td>₹499 deducted</td></tr>
+          <tr><td>Cancel after all sessions used</td><td><span class="badge badge-red">No Refund</span></td><td>N/A</td></tr>
+          <tr><td>Renewal cancel within 24 hrs, 0 sessions</td><td><span class="badge badge-green">Full Renewal Refund</span></td><td>Waived</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- R3 -->
+    <div class="section-block" id="r3">
+      <div class="sec-header">
+        <div class="sec-ico">🗓️</div>
+        <div><div class="sec-num">Section 03</div><div class="sec-title">Session-Level Cancellations</div></div>
+      </div>
+      <p>Session-level cancellations (cancelling an individual booked visit, not the entire plan) are governed by the session credit policy as follows:</p>
+      <table>
+        <thead><tr><th>Cancellation Notice Given</th><th>Session Credit Impact</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>24+ hours before session</td><td><span class="badge badge-green">Full session credit restored</span></td><td>No penalty</td></tr>
+          <tr><td>12–24 hours before session</td><td><span class="badge badge-green">Full session credit restored</span></td><td>No penalty</td></tr>
+          <tr><td>4–12 hours before session</td><td><span class="badge badge-amber">50% session deducted</span></td><td>0.5 session deducted from balance</td></tr>
+          <tr><td>Under 4 hours or user no-show</td><td><span class="badge badge-red">Full session deducted</span></td><td>Companion was deployed</td></tr>
+        </tbody>
+      </table>
+      <p>Session credits deducted under this policy are <strong>not refundable as cash</strong> but remain as session credits in your account where applicable (i.e., partial session deductions under the 4–12 hour window result in a 0.5 session credit remaining).</p>
+      <div class="highlight-box gold">
+        <div class="hb-ico">💡</div>
+        <div class="hb-body"><strong>First-time exception:</strong> For new subscribers, the first cancellation under 4 hours (if it's genuinely the first such instance) may be treated with discretion by the care coordinator. Please communicate promptly — we understand emergencies happen.</div>
+      </div>
+    </div>
+
+    <!-- R4 -->
+    <div class="section-block" id="r4">
+      <div class="sec-header">
+        <div class="sec-ico">⭐</div>
+        <div><div class="sec-num">Section 04</div><div class="sec-title">Service Quality Refunds</div></div>
+      </div>
+      <p>If you are genuinely dissatisfied with the quality of a delivered session, you may raise a <strong>service quality complaint</strong> within <strong>48 hours</strong> of the session. Qualifying reasons include:</p>
+      <ul>
+        <li>Companion arrived unprepared or without adequate knowledge of the care recipient's needs</li>
+        <li>Companion demonstrated unprofessional behaviour or lack of empathy</li>
+        <li>Companion failed to perform the agreed care tasks without valid reason</li>
+        <li>The companion did not match the agreed profile (e.g., wrong gender or language preference without prior notice)</li>
+        <li>Safety protocol was visibly not followed</li>
+      </ul>
+      <p>Upon investigation, Mombo may offer one or more of the following remedies at its discretion:</p>
+      <ul>
+        <li>A full session credit restoration</li>
+        <li>A partial session credit</li>
+        <li>A replacement session at no charge</li>
+        <li>In cases of gross service failure: a cash refund of the session's value</li>
+      </ul>
+      <div class="highlight-box coral">
+        <div class="hb-ico">⚠️</div>
+        <div class="hb-body"><strong>Investigation Required:</strong> Service quality refunds require a good-faith investigation. You may be asked to provide details of the incident, and the companion will be given an opportunity to respond. We aim to complete investigations within <strong>7 business days</strong>.</div>
+      </div>
+    </div>
+
+    <!-- R5 -->
+    <div class="section-block" id="r5">
+      <div class="sec-header">
+        <div class="sec-ico">🏥</div>
+        <div><div class="sec-num">Section 05</div><div class="sec-title">Emergency & Bereavement Refunds</div></div>
+      </div>
+      <p>Mombo genuinely cares about the families it serves. We have a compassionate policy for extraordinary circumstances:</p>
+
+      <h3>5.1 Death of Care Recipient</h3>
+      <p>If the care recipient passes away, a <strong>full pro-rata refund</strong> of all unused sessions will be issued without any administrative fee, upon submission of the death certificate. This refund will be processed within <strong>5 business days</strong> of documentation receipt as a priority.</p>
+
+      <h3>5.2 Hospitalisation of Care Recipient</h3>
+      <p>If the care recipient is hospitalised and requires full-time in-patient care for more than <strong>7 consecutive days</strong>, making Mombo services temporarily unnecessary, the subscriber may request a <strong>plan pause of up to 60 days</strong>. During the pause, sessions do not expire and the billing cycle is extended accordingly. Alternatively, a pro-rata refund for paused sessions may be requested.</p>
+
+      <h3>5.3 Serious Illness or Hospitalisation of Subscriber</h3>
+      <p>If the subscriber (the paying family member) faces a serious medical emergency that prevents them from managing the service, a pause of up to 30 days may be requested with supporting documentation. Refund eligibility after 30 days is reviewed case-by-case.</p>
+
+      <h3>5.4 Relocation Outside Service Area</h3>
+      <p>If the care recipient permanently relocates outside Mombo's active service geography, a full pro-rata refund of unused sessions will be issued (administrative fee waived) upon provision of relocation documentation.</p>
+
+      <div class="highlight-box sage">
+        <div class="hb-ico">💚</div>
+        <div class="hb-body"><strong>Compassionate Review:</strong> Life is unpredictable. If your circumstances do not neatly fit any of the above categories but you believe a refund or pause is genuinely warranted, please reach out to us at refunds@mombo.in. We evaluate each case with empathy and fairness, not rigidity.</div>
+      </div>
+    </div>
+
+    <!-- R6 -->
+    <div class="section-block" id="r6">
+      <div class="sec-header">
+        <div class="sec-ico">🌧️</div>
+        <div><div class="sec-num">Section 06</div><div class="sec-title">Force Majeure & Service Interruptions</div></div>
+      </div>
+      <p>If Mombo is unable to deliver sessions due to events outside its control (natural disasters, government lockdowns, city-wide disruptions, pandemics, etc.):</p>
+      <ul>
+        <li>All affected sessions will be <strong>fully credited</strong> to the subscriber's account</li>
+        <li>Subscription validity will be <strong>extended</strong> by the number of affected days</li>
+        <li>If the subscriber prefers a cash refund instead of credit extension, it will be granted upon request at the pro-rata value of affected sessions</li>
+        <li>No administrative fee will be charged for refunds arising from force majeure situations</li>
+      </ul>
+    </div>
+
+    <!-- R7 -->
+    <div class="section-block" id="r7">
+      <div class="sec-header">
+        <div class="sec-ico">🧍</div>
+        <div><div class="sec-num">Section 07</div><div class="sec-title">Companion No-Shows & Late Arrivals</div></div>
+      </div>
+      <table>
+        <thead><tr><th>Situation</th><th>Remedy</th></tr></thead>
+        <tbody>
+          <tr><td>Companion fails to arrive (no-show) with no prior notice</td><td>Full session credit restored + ₹200 service recovery credit added to account</td></tr>
+          <tr><td>Companion is late by 30–60 minutes without prior notice</td><td>User may choose to: (a) proceed with shortened session (full credit charged) or (b) cancel and receive full session credit restored</td></tr>
+          <tr><td>Companion late by 60+ minutes without notice</td><td>Full session credit restored regardless of whether user decides to proceed</td></tr>
+          <tr><td>Companion substitution without user's advance notice</td><td>User may cancel with full session credit restored, no penalty</td></tr>
+        </tbody>
+      </table>
+      <p>Repeated no-shows or late arrivals by the same companion will be addressed in our internal performance management process. Subscribers may request reassignment to a different companion at any time.</p>
+    </div>
+
+    <!-- R8 -->
+    <div class="section-block" id="r8">
+      <div class="sec-header">
+        <div class="sec-ico">♾️</div>
+        <div><div class="sec-num">Section 08</div><div class="sec-title">Lifetime Validity Plan (Care Plus)</div></div>
+      </div>
+      <p>The Care Plus plan carries "lifetime validity" on unused sessions, meaning session credits roll over indefinitely as long as the account remains active. The following applies to refunds on Care Plus plans:</p>
+      <ul>
+        <li>Lifetime validity is a <strong>service feature, not a financial guarantee</strong>; unused sessions that roll over remain subject to this Refund Policy upon cancellation</li>
+        <li>If a subscriber cancels a Care Plus plan with a rolled-over session balance, all unused sessions (including rolled-over ones) are eligible for pro-rata refund at the <strong>current per-session rate</strong> of the Care Plus plan at time of cancellation</li>
+        <li>Session credits accumulated beyond 24 months from the original purchase date will be refunded at the current Care Plus per-session rate, not the historical rate</li>
+        <li>Lifetime validity is voided upon voluntary account closure, account termination for breach of Terms, or formal LLP dissolution</li>
+      </ul>
+    </div>
+
+    <!-- R9 -->
+    <div class="section-block" id="r9">
+      <div class="sec-header">
+        <div class="sec-ico">🚫</div>
+        <div><div class="sec-num">Section 09</div><div class="sec-title">Non-Refundable Situations</div></div>
+      </div>
+      <p>Refunds will <strong>not</strong> be issued in the following circumstances:</p>
+      <ul>
+        <li>Sessions that have been fully delivered and consumed without a quality complaint raised within 48 hours</li>
+        <li>Cancellations initiated because the care recipient "did not like" the companion after the session was delivered, without a specific conduct or quality complaint</li>
+        <li>Plan terminations resulting from breach of Terms (e.g., abuse of companion, fraudulent payment disputes, soliciting companions off-platform)</li>
+        <li>Unused sessions on an account that is terminated by Mombo for user misconduct</li>
+        <li>Payment gateway or processing fees charged by third-party payment providers (these are charged by the gateway, not by Mombo)</li>
+        <li>Add-on charges (transport expenses, extended session fees) that were incurred and confirmed</li>
+        <li>Sessions partially delivered where the user ended the session early of their own volition (without a quality concern)</li>
+      </ul>
+      <div class="highlight-box coral">
+        <div class="hb-ico">⚠️</div>
+        <div class="hb-body"><strong>Fraudulent Chargebacks:</strong> If a user initiates a fraudulent chargeback with their bank for services that were duly rendered, Mombo reserves the right to suspend the account, contest the chargeback, and pursue legal remedies under applicable Indian law.</div>
+      </div>
+    </div>
+
+    <!-- R10 -->
+    <div class="section-block" id="r10">
+      <div class="sec-header">
+        <div class="sec-ico">🧾</div>
+        <div><div class="sec-num">Section 10</div><div class="sec-title">Refund Amounts, GST & Deductions</div></div>
+      </div>
+      <p>Refund amounts are calculated on the <strong>base service amount paid</strong>, net of applicable GST, since GST once collected and remitted to the government cannot be refunded by Mombo directly. Users may independently claim GST input credit where applicable.</p>
+      <p>Refund calculation summary:</p>
+      <ul>
+        <li><strong>Full refunds</strong> (cooling-off period, Mombo-initiated cancellations): Full amount including GST refunded</li>
+        <li><strong>Pro-rata refunds:</strong> Calculated on base amount; GST component on unused sessions will also be refunded where Mombo's GST liability is adjusted accordingly</li>
+        <li><strong>Administrative fee (₹499 where applicable):</strong> Deducted from refund amount before processing</li>
+      </ul>
+      <p>Refunds are processed to the <strong>original payment instrument</strong> used at the time of purchase. In cases where the original instrument is no longer active, you may request an alternate bank transfer by providing bank details.</p>
+    </div>
+
+    <!-- R11 -->
+    <div class="section-block" id="r11">
+      <div class="sec-header">
+        <div class="sec-ico">⚙️</div>
+        <div><div class="sec-num">Section 11</div><div class="sec-title">How to Request a Refund</div></div>
+      </div>
+      <p>To initiate a refund, follow these steps:</p>
+      <div class="steps-row">
+        <div class="proc-step">
+          <div class="proc-num">1</div>
+          <div><div class="proc-t">Contact Us</div><div class="proc-b">Email <a href="mailto:refunds@mombo.in" style="color:var(--teal)">refunds@mombo.in</a> or message your Care Coordinator on WhatsApp with the subject line "Refund Request — [Your Name]".</div></div>
+        </div>
+        <div class="proc-step">
+          <div class="proc-num">2</div>
+          <div><div class="proc-t">Provide Details</div><div class="proc-b">Include: your registered name, phone number, subscription plan name, reason for refund, any supporting documentation (if applicable — e.g., medical certificate, death certificate, etc.).</div></div>
+        </div>
+        <div class="proc-step">
+          <div class="proc-num">3</div>
+          <div><div class="proc-t">Acknowledgement</div><div class="proc-b">We will acknowledge your refund request within <strong>2 business days</strong> and confirm the refund amount based on this policy.</div></div>
+        </div>
+        <div class="proc-step">
+          <div class="proc-num">4</div>
+          <div><div class="proc-t">Processing</div><div class="proc-b">Approved refunds are processed within <strong>5–7 business days</strong> of approval. Bereavement refunds (Section 05) are prioritised and processed within 5 business days.</div></div>
+        </div>
+        <div class="proc-step">
+          <div class="proc-num">5</div>
+          <div><div class="proc-t">Credit to Account</div><div class="proc-b">Depending on your bank and payment method, credit to your account may take an additional 2–5 business days after processing. UPI refunds are typically faster than card refunds.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- R12 -->
+    <div class="section-block" id="r12">
+      <div class="sec-header">
+        <div class="sec-ico">🏛️</div>
+        <div><div class="sec-num">Section 12</div><div class="sec-title">Disputes & Escalations</div></div>
+      </div>
+      <p>If you disagree with Mombo's refund decision:</p>
+      <ol>
+        <li>Escalate to our <strong>Grievance Officer</strong> at <a href="mailto:grievance@mombo.in" style="color:var(--teal)">grievance@mombo.in</a> with full details of the dispute. Grievances are responded to within <strong>3 business days</strong> and resolved within <strong>30 days</strong>.</li>
+        <li>If the grievance is not resolved to your satisfaction, you may approach the <strong>Consumer Disputes Redressal Commission</strong> (Consumer Forum) under the Consumer Protection Act, 2019 in your jurisdiction.</li>
+        <li>For payment-related disputes, you may also raise a complaint with your bank's payment grievance mechanism.</li>
+      </ol>
+      <p>Mombo is committed to resolving refund disputes fairly and without requiring customers to resort to formal proceedings. We will always try to find a reasonable middle ground.</p>
+    </div>
+
+    <!-- R13 -->
+    <div class="section-block" id="r13">
+      <div class="sec-header">
+        <div class="sec-ico">📞</div>
+        <div><div class="sec-num">Section 13</div><div class="sec-title">Contact for Refunds</div></div>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="label">Refund Email</div>
+          <div class="val"><a href="mailto:refunds@mombo.in">refunds@mombo.in</a></div>
+        </div>
+        <div class="contact-card">
+          <div class="label">General Email</div>
+          <div class="val"><a href="mailto:contact@mombo.in">contact@mombo.in</a></div>
+        </div>
+        <div class="contact-card">
+          <div class="label">Grievance Officer</div>
+          <div class="val"><a href="mailto:grievance@mombo.in">grievance@mombo.in</a></div>
+        </div>
+        <div class="contact-card">
+          <div class="label">Response Time</div>
+          <div class="val">Acknowledgement within 2 business days</div>
+        </div>
+      </div>
+      <p style="margin-top:16px;">Our refund team operates <strong>Monday to Saturday, 9 AM – 7 PM IST</strong>. We aim to make every refund experience straightforward and respectful — because you trusted us with something that matters deeply.</p>
+    </div>
+
+  </main>
+</div>
+
+<div class="policy-footer">
+  <div class="pf-inner">
+    <div class="pf-brand">Mombo Companion Care</div>
+    <div class="pf-sub">A brand of Rocketwave Ventures LLP · Bengaluru, India</div>
+    <div class="pf-links">
+      <a href="mombo_privacy_policy.html">Privacy Policy</a>
+      <a href="mombo_terms_conditions.html">Terms & Conditions</a>
+      <a href="mombo_refund_policy.html">Refund Policy</a>
+      <a href="mailto:contact@mombo.in">Contact Us</a>
+    </div>
+    <div class="pf-copy">© 2025 Rocketwave Ventures LLP. All rights reserved.</div>
+  </div>
+</div>
+
+<script>
+const sections = document.querySelectorAll('.section-block[id]');
+const tocLinks = document.querySelectorAll('.toc-list a');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      tocLinks.forEach(l => l.classList.remove('active'));
+      const active = document.querySelector(`.toc-list a[href="#${entry.target.id}"]`);
+      if (active) active.classList.add('active');
+    }
+  });
+}, { threshold: 0.3 });
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>

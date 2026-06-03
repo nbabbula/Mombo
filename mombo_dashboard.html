@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mombo — Care Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#0D9E8C; --teal-dark:#097A6C; --teal-light:#E4F7F5; --teal-mid:#A8DDD8;
+  --navy:#1B3A5C; --navy-light:#EBF0F6; --navy-deep:#142D48;
+  --gold:#E8861A; --gold-light:#FEF0E0; --gold-mid:#F5C98C; --gold-dark:#9A5500;
+  --coral:#E05C4B; --coral-light:#FDECEA; --coral-dark:#8A2315;
+  --sage:#5B8A6F; --sage-light:#EAF3ED; --sage-dark:#2D5C40;
+  --cream:#FDFAF5; --off-white:#F7FDFC; --white:#FFFFFF;
+  --text:#1A2B3C; --text-mid:#4A5568; --text-light:#7A8899;
+  --border:#E0EEEB; --border-soft:#EEF5F4;
+  --r-sm:10px; --r-md:16px; --r-lg:24px; --r-xl:34px;
+  --font-d:'DM Serif Display',Georgia,serif;
+  --font-b:'DM Sans',system-ui,sans-serif;
+  --sh-sm:0 2px 14px rgba(13,158,140,.09);
+  --sh-md:0 6px 28px rgba(13,158,140,.13);
+  --sh-lg:0 16px 56px rgba(27,58,92,.13);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--font-b);background:var(--off-white);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;}
+::-webkit-scrollbar{width:9px;height:9px;}
+::-webkit-scrollbar-track{background:var(--teal-light);}
+::-webkit-scrollbar-thumb{background:var(--teal-mid);border-radius:5px;border:2px solid var(--teal-light);}
+::-webkit-scrollbar-thumb:hover{background:var(--teal);}
+button{font-family:inherit;cursor:pointer;border:none;}
+input,select,textarea{font-family:inherit;font-size:.92rem;color:var(--text);}
+a{color:inherit;text-decoration:none;}
+.hidden{display:none !important;}
+
+/* ─── BRAND MARK ─── */
+.brand{display:flex;align-items:center;gap:11px;}
+.brand-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(150deg,var(--teal),var(--teal-dark));display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 5px 16px rgba(13,158,140,.32);position:relative;}
+.brand-mark svg{width:23px;height:23px;}
+.brand-word{font-family:var(--font-d);font-size:1.5rem;color:var(--navy);letter-spacing:-.5px;line-height:1;}
+.brand-word .dot{color:var(--teal);}
+
+/* ════════════════ AUTH ════════════════ */
+.auth-wrap{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;}
+.auth-aside{
+  background:linear-gradient(150deg,#0E5C53 0%,#0D9E8C 48%,#11B89F 100%);
+  position:relative;overflow:hidden;padding:54px 56px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;
+}
+.auth-aside::before{content:'';position:absolute;top:-140px;right:-120px;width:460px;height:460px;background:radial-gradient(circle,rgba(255,255,255,.16) 0%,transparent 62%);}
+.auth-aside::after{content:'';position:absolute;bottom:-120px;left:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(232,134,26,.22) 0%,transparent 62%);}
+.aa-brand .brand-word{color:#fff;}
+.aa-brand .brand-word .dot{color:var(--gold-mid);}
+.aa-brand .brand-mark{background:rgba(255,255,255,.16);box-shadow:none;backdrop-filter:blur(4px);}
+.aa-mid{position:relative;z-index:2;}
+.aa-eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);padding:6px 15px;border-radius:50px;margin-bottom:24px;}
+.aa-title{font-family:var(--font-d);font-size:2.6rem;line-height:1.16;margin-bottom:18px;}
+.aa-title em{font-style:italic;color:var(--gold-mid);}
+.aa-sub{font-size:1.02rem;font-weight:300;color:rgba(255,255,255,.85);max-width:400px;line-height:1.7;}
+.aa-trust{position:relative;z-index:2;display:flex;flex-direction:column;gap:13px;}
+.aa-tc{display:flex;align-items:center;gap:12px;font-size:.9rem;font-weight:400;color:rgba(255,255,255,.9);}
+.aa-tc-ic{width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+
+.auth-main{display:flex;align-items:center;justify-content:center;padding:48px 40px;background:var(--off-white);overflow-y:auto;}
+.auth-card{width:100%;max-width:418px;}
+.auth-card>.brand{display:none;margin-bottom:30px;}
+.auth-head{margin-bottom:26px;}
+.auth-h{font-family:var(--font-d);font-size:1.95rem;color:var(--navy);line-height:1.1;margin-bottom:7px;}
+.auth-p{font-size:.93rem;color:var(--text-mid);}
+.auth-p a{color:var(--teal);font-weight:600;}
+.fgroup{margin-bottom:15px;}
+.fgroup.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.flabel{display:block;font-size:.78rem;font-weight:600;color:var(--navy);margin-bottom:6px;letter-spacing:.01em;}
+.fctrl{width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:var(--r-sm);background:#fff;transition:border-color .18s,box-shadow .18s;}
+.fctrl:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px rgba(13,158,140,.1);}
+textarea.fctrl{resize:vertical;min-height:90px;line-height:1.6;}
+.fhint{font-size:.74rem;color:var(--text-light);margin-top:5px;}
+.auth-btn{width:100%;padding:13px;border-radius:50px;background:var(--teal);color:#fff;font-weight:600;font-size:.97rem;box-shadow:0 5px 18px rgba(13,158,140,.34);transition:all .2s;margin-top:6px;}
+.auth-btn:hover{background:var(--teal-dark);transform:translateY(-1px);box-shadow:0 8px 24px rgba(13,158,140,.44);}
+.auth-divider{display:flex;align-items:center;gap:14px;margin:22px 0;color:var(--text-light);font-size:.78rem;}
+.auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:var(--border);}
+.auth-alt{width:100%;padding:12px;border-radius:50px;border:1.5px solid var(--border);background:#fff;color:var(--navy);font-weight:600;font-size:.92rem;display:flex;align-items:center;justify-content:center;gap:9px;transition:all .18s;}
+.auth-alt:hover{border-color:var(--teal-mid);background:var(--teal-light);}
+.auth-foot{margin-top:22px;font-size:.85rem;color:var(--text-mid);text-align:center;}
+.auth-foot a{color:var(--teal);font-weight:600;cursor:pointer;}
+.terms{font-size:.74rem;color:var(--text-light);margin-top:14px;line-height:1.55;}
+.terms a{color:var(--teal);}
+
+/* ════════════════ APP SHELL ════════════════ */
+.app{display:none;}
+.app.active{
+  display:grid;
+  grid-template-columns:262px 1fr;
+  min-height:100vh;
+  width:100%;
+}
+
+/* Sidebar */
+.sidebar{
+  background:#fff;
+  border-right:1px solid var(--border);
+  display:flex;
+  flex-direction:column;
+  position:sticky;
+  top:0;
+  height:100vh;
+  overflow:hidden;
+  grid-column:1;
+}
+.sb-top{padding:22px 22px 16px;border-bottom:1px solid var(--border-soft);flex-shrink:0;}
+.sb-nav{flex:1;padding:16px 14px;overflow-y:auto;}
+.sb-label{font-size:.68rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--text-light);padding:0 12px;margin:6px 0 10px;}
+.sb-item{display:flex;align-items:center;gap:13px;width:100%;padding:11px 13px;border-radius:12px;background:transparent;color:var(--text-mid);font-size:.92rem;font-weight:500;text-align:left;transition:all .16s;margin-bottom:3px;}
+.sb-item svg{width:19px;height:19px;flex-shrink:0;color:var(--text-light);transition:color .16s;}
+.sb-item:hover{background:var(--teal-light);color:var(--navy);}
+.sb-item:hover svg{color:var(--teal);}
+.sb-item.active{background:var(--teal);color:#fff;box-shadow:0 5px 16px rgba(13,158,140,.3);}
+.sb-item.active svg{color:#fff;}
+.sb-badge{margin-left:auto;font-size:.68rem;font-weight:700;background:var(--gold);color:#fff;padding:1px 8px;border-radius:50px;}
+.sb-item.active .sb-badge{background:rgba(255,255,255,.25);}
+.sb-foot{padding:14px;border-top:1px solid var(--border-soft);flex-shrink:0;}
+.sb-user{display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:12px;background:var(--cream);}
+.sb-avatar{width:38px;height:38px;border-radius:11px;background:linear-gradient(140deg,var(--navy),#2C5680);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.92rem;flex-shrink:0;}
+.sb-user-name{font-size:.85rem;font-weight:600;color:var(--navy);line-height:1.2;}
+.sb-user-plan{font-size:.72rem;color:var(--teal-dark);font-weight:600;}
+
+/* Main — takes the right column */
+.main{
+  display:flex;
+  flex-direction:column;
+  grid-column:2;
+  min-width:0;
+  min-height:100vh;
+  overflow-y:auto;
+}
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:30;
+  background:rgba(247,253,252,.97);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+  padding:16px 34px;
+  display:flex;
+  align-items:center;
+  gap:20px;
+  flex-shrink:0;
+  width:100%;
+}
+.tb-title h1{font-family:var(--font-d);font-size:1.5rem;color:var(--navy);line-height:1.1;}
+.tb-title p{font-size:.83rem;color:var(--text-light);}
+.tb-right{margin-left:auto;display:flex;align-items:center;gap:12px;}
+.tb-wallet{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--border);border-radius:50px;padding:7px 16px 7px 12px;box-shadow:var(--sh-sm);cursor:pointer;}
+.tb-wallet .ic{width:30px;height:30px;border-radius:9px;background:var(--teal-light);display:flex;align-items:center;justify-content:center;}
+.tb-wallet .ic svg{width:16px;height:16px;color:var(--teal);}
+.tb-wallet-lbl{font-size:.66rem;color:var(--text-light);font-weight:600;text-transform:uppercase;letter-spacing:.06em;line-height:1;}
+.tb-wallet-amt{font-size:.98rem;font-weight:700;color:var(--navy);line-height:1.2;}
+.tb-icon-btn{width:42px;height:42px;border-radius:12px;background:#fff;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text-mid);transition:all .16s;position:relative;}
+.tb-icon-btn:hover{border-color:var(--teal-mid);color:var(--teal);}
+.tb-icon-btn svg{width:19px;height:19px;}
+.tb-icon-btn .dot{position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--coral);border:2px solid #fff;}
+.content{padding:30px 34px 60px;flex:1;}
+.view{display:none;animation:fade .45s ease both;}
+.view.active{display:block;}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* Generic cards / components */
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--r-md);box-shadow:var(--sh-sm);}
+.card-pad{padding:24px;}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap;}
+.section-head h2{font-family:var(--font-d);font-size:1.3rem;color:var(--navy);}
+.section-head p{font-size:.85rem;color:var(--text-light);}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-dark);background:var(--teal-light);border:1px solid var(--teal-mid);padding:4px 12px;border-radius:50px;margin-bottom:12px;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 22px;border-radius:50px;font-size:.9rem;font-weight:600;transition:all .2s;}
+.btn svg{width:17px;height:17px;}
+.btn-primary{background:var(--teal);color:#fff;box-shadow:0 5px 16px rgba(13,158,140,.32);}
+.btn-primary:hover{background:var(--teal-dark);transform:translateY(-1px);}
+.btn-navy{background:var(--navy);color:#fff;}
+.btn-navy:hover{background:var(--navy-deep);transform:translateY(-1px);}
+.btn-ghost{background:#fff;border:1.5px solid var(--border);color:var(--navy);}
+.btn-ghost:hover{border-color:var(--teal-mid);color:var(--teal);background:var(--teal-light);}
+.btn-gold{background:var(--gold);color:#fff;box-shadow:0 5px 16px rgba(232,134,26,.3);}
+.btn-gold:hover{background:#cf7510;transform:translateY(-1px);}
+.btn-sm{padding:8px 16px;font-size:.82rem;}
+.btn-danger{background:var(--coral-light);color:var(--coral-dark);}
+.btn-danger:hover{background:#f9d9d4;}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:600;padding:4px 11px;border-radius:50px;}
+.pill-teal{background:var(--teal-light);color:var(--teal-dark);}
+.pill-gold{background:var(--gold-light);color:var(--gold-dark);}
+.pill-sage{background:var(--sage-light);color:var(--sage-dark);}
+.pill-coral{background:var(--coral-light);color:var(--coral-dark);}
+.pill-navy{background:var(--navy-light);color:var(--navy);}
+.pill-dot{width:7px;height:7px;border-radius:50%;background:currentColor;}
+
+/* ─── PROFILE ─── */
+.profile-banner{background:linear-gradient(135deg,var(--navy) 0%,#234D74 100%);border-radius:var(--r-lg);padding:30px 32px;display:flex;align-items:center;gap:22px;position:relative;overflow:hidden;margin-bottom:24px;}
+.profile-banner::after{content:'';position:absolute;top:-80px;right:-40px;width:280px;height:280px;background:radial-gradient(circle,rgba(13,158,140,.4) 0%,transparent 65%);}
+.pb-avatar{width:84px;height:84px;border-radius:24px;background:linear-gradient(140deg,var(--teal),var(--teal-dark));display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-size:2rem;color:#fff;flex-shrink:0;position:relative;z-index:2;box-shadow:0 8px 24px rgba(0,0,0,.25);}
+.pb-info{position:relative;z-index:2;color:#fff;}
+.pb-info h2{font-family:var(--font-d);font-size:1.7rem;line-height:1.1;}
+.pb-info .meta{font-size:.88rem;color:rgba(255,255,255,.7);margin-top:4px;display:flex;gap:16px;flex-wrap:wrap;}
+.pb-info .meta span{display:flex;align-items:center;gap:6px;}
+.pb-tag{position:relative;z-index:2;margin-left:auto;text-align:right;}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start;}
+.field-display{display:flex;flex-direction:column;gap:14px;}
+.fd-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid var(--border-soft);}
+.fd-row:last-child{border-bottom:none;}
+.fd-k{font-size:.78rem;color:var(--text-light);font-weight:600;text-transform:uppercase;letter-spacing:.04em;}
+.fd-v{font-size:.95rem;font-weight:500;color:var(--navy);}
+.card-title{font-family:var(--font-d);font-size:1.15rem;color:var(--navy);margin-bottom:4px;display:flex;align-items:center;gap:9px;}
+.card-title svg{width:19px;height:19px;color:var(--teal);}
+.card-sub{font-size:.82rem;color:var(--text-light);margin-bottom:18px;}
+
+/* ─── GET CARE ─── */
+.care-types{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:6px;}
+.care-type{border:1.5px solid var(--border);border-radius:var(--r-md);padding:16px 14px;background:#fff;text-align:left;transition:all .18s;position:relative;}
+.care-type:hover{border-color:var(--teal-mid);transform:translateY(-2px);box-shadow:var(--sh-sm);}
+.care-type.sel{border-color:var(--teal);background:var(--teal-light);box-shadow:0 0 0 3px rgba(13,158,140,.12);}
+.ct-ico{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.35rem;margin-bottom:11px;}
+.ct-t{font-weight:700;color:var(--navy);font-size:.92rem;}
+.ct-d{font-size:.76rem;color:var(--text-mid);line-height:1.45;margin-top:3px;}
+.ct-check{position:absolute;top:13px;right:13px;width:20px;height:20px;border-radius:50%;background:var(--teal);color:#fff;display:none;align-items:center;justify-content:center;font-size:.7rem;}
+.care-type.sel .ct-check{display:flex;}
+.estimate{background:linear-gradient(135deg,var(--teal-light),#fff);border:1px solid var(--teal-mid);border-radius:var(--r-md);padding:20px 22px;}
+.est-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;font-size:.88rem;color:var(--text-mid);}
+.est-row.total{border-top:1px dashed var(--teal-mid);margin-top:8px;padding-top:14px;font-size:1.05rem;font-weight:700;color:var(--navy);}
+.est-row.total .amt{font-family:var(--font-d);font-size:1.5rem;color:var(--teal);}
+
+/* ─── BOOKINGS ─── */
+.booking{border:1px solid var(--border);border-radius:var(--r-md);background:#fff;box-shadow:var(--sh-sm);margin-bottom:18px;overflow:hidden;transition:box-shadow .2s;}
+.booking:hover{box-shadow:var(--sh-md);}
+.bk-head{display:flex;align-items:center;gap:18px;padding:20px 22px;}
+.bk-comp-av{width:56px;height:56px;border-radius:16px;background:linear-gradient(140deg,var(--sage),var(--sage-dark));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.2rem;flex-shrink:0;}
+.bk-main{flex:1;min-width:0;}
+.bk-title{font-weight:700;color:var(--navy);font-size:1.02rem;display:flex;align-items:center;gap:9px;flex-wrap:wrap;}
+.bk-meta{font-size:.82rem;color:var(--text-light);margin-top:3px;display:flex;gap:14px;flex-wrap:wrap;}
+.bk-meta span{display:flex;align-items:center;gap:5px;}
+.bk-right{text-align:right;flex-shrink:0;}
+.bk-stars{color:var(--gold);font-size:.95rem;letter-spacing:1px;}
+.bk-rate-link{font-size:.8rem;color:var(--teal);font-weight:600;cursor:pointer;}
+.bk-expand{padding:0 22px 4px;}
+.bk-toggle{display:flex;align-items:center;gap:7px;color:var(--teal);font-weight:600;font-size:.83rem;background:transparent;padding:10px 0;}
+.bk-toggle svg{width:15px;height:15px;transition:transform .2s;}
+.bk-toggle.open svg{transform:rotate(180deg);}
+.bk-detail{display:none;padding:4px 22px 22px;border-top:1px dashed var(--border);margin-top:4px;}
+.bk-detail.open{display:block;}
+.detail-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:16px;}
+.dg-block{background:var(--cream);border-radius:var(--r-sm);padding:15px 17px;}
+.dg-block.full{grid-column:1/-1;}
+.dg-t{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--text-light);margin-bottom:9px;display:flex;align-items:center;gap:7px;}
+.dg-t svg{width:14px;height:14px;color:var(--teal);}
+.dg-line{display:flex;justify-content:space-between;font-size:.85rem;padding:3px 0;color:var(--text-mid);}
+.dg-line b{color:var(--navy);font-weight:600;}
+.bgv-line{display:flex;align-items:center;gap:9px;font-size:.85rem;padding:5px 0;color:var(--text-mid);}
+.bgv-check{width:18px;height:18px;border-radius:50%;background:var(--sage-light);color:var(--sage-dark);display:flex;align-items:center;justify-content:center;font-size:.65rem;flex-shrink:0;}
+.feedback-quote{font-style:italic;color:var(--text-mid);font-size:.88rem;line-height:1.6;border-left:3px solid var(--teal);padding-left:14px;}
+
+/* ─── WALLET ─── */
+.wallet-hero{background:linear-gradient(135deg,#0E5C53 0%,#0D9E8C 55%,#11B89F 100%);border-radius:var(--r-lg);padding:30px 32px;color:#fff;position:relative;overflow:hidden;}
+.wallet-hero::after{content:'';position:absolute;bottom:-90px;right:-50px;width:300px;height:300px;background:radial-gradient(circle,rgba(232,134,26,.32) 0%,transparent 65%);}
+.wh-lbl{font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.78);position:relative;z-index:2;}
+.wh-amt{font-family:var(--font-d);font-size:3rem;line-height:1.05;margin:6px 0 4px;position:relative;z-index:2;}
+.wh-sub{font-size:.85rem;color:rgba(255,255,255,.78);position:relative;z-index:2;}
+.wh-btns{display:flex;gap:11px;margin-top:22px;position:relative;z-index:2;}
+.wh-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:50px;font-weight:600;font-size:.9rem;transition:all .18s;}
+.wh-btn svg{width:17px;height:17px;}
+.wh-btn.add{background:#fff;color:var(--teal-dark);}
+.wh-btn.add:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.18);}
+.wh-btn.withdraw{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.3);}
+.wh-btn.withdraw:hover{background:rgba(255,255,255,.26);}
+.txn{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--border-soft);}
+.txn:last-child{border-bottom:none;}
+.txn-ic{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+.txn-main{flex:1;min-width:0;}
+.txn-t{font-weight:600;color:var(--navy);font-size:.9rem;}
+.txn-d{font-size:.76rem;color:var(--text-light);}
+.txn-amt{font-weight:700;font-size:.98rem;text-align:right;flex-shrink:0;}
+.txn-amt.in{color:var(--sage-dark);}
+.txn-amt.out{color:var(--coral-dark);}
+.txn-receipt{font-size:.72rem;color:var(--teal);font-weight:600;cursor:pointer;display:block;text-align:right;margin-top:2px;}
+
+/* Plans */
+.plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.plan{border:1.5px solid var(--border);border-radius:var(--r-lg);padding:26px 22px;background:#fff;position:relative;transition:all .22s;}
+.plan:hover{box-shadow:var(--sh-md);transform:translateY(-3px);}
+.plan.current{border-color:var(--teal);box-shadow:0 8px 30px rgba(13,158,140,.16);}
+.plan.feat{border-color:var(--gold-mid);}
+.plan-flag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);font-size:.66rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:4px 14px;border-radius:50px;white-space:nowrap;}
+.plan-flag.cur{background:var(--teal);color:#fff;}
+.plan-flag.pop{background:var(--gold);color:#fff;}
+.plan-name{font-weight:700;color:var(--navy);font-size:1rem;margin-bottom:7px;}
+.plan-amt{font-family:var(--font-d);font-size:1.9rem;color:var(--teal);line-height:1;}
+.plan-per{font-size:.78rem;color:var(--text-light);margin:5px 0 16px;}
+.plan-list{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:20px;}
+.plan-list li{display:flex;gap:9px;font-size:.83rem;color:var(--text-mid);line-height:1.45;}
+.plan-list li::before{content:'✓';color:var(--teal);font-weight:700;flex-shrink:0;}
+.plan-cta{display:block;width:100%;text-align:center;padding:11px;border-radius:50px;font-weight:600;font-size:.88rem;transition:all .18s;}
+
+/* ─── SUPPORT ─── */
+.support-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:26px;}
+.sup-card{border:1px solid var(--border);border-radius:var(--r-md);padding:22px;background:#fff;box-shadow:var(--sh-sm);transition:all .2s;cursor:pointer;}
+.sup-card:hover{border-color:var(--teal-mid);transform:translateY(-3px);box-shadow:var(--sh-md);}
+.sup-ic{width:48px;height:48px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:13px;}
+.sup-t{font-weight:700;color:var(--navy);font-size:.98rem;margin-bottom:5px;}
+.sup-d{font-size:.82rem;color:var(--text-mid);line-height:1.55;}
+.ticket{display:flex;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid var(--border-soft);}
+.ticket:last-child{border-bottom:none;}
+.ticket-id{font-size:.74rem;font-weight:700;color:var(--teal);background:var(--teal-light);padding:4px 10px;border-radius:8px;flex-shrink:0;}
+.ticket-main{flex:1;min-width:0;}
+.ticket-t{font-weight:600;color:var(--navy);font-size:.9rem;}
+.ticket-d{font-size:.76rem;color:var(--text-light);}
+.faq{border-bottom:1px solid var(--border-soft);}
+.faq:last-child{border-bottom:none;}
+.faq-q{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:16px 0;text-align:left;font-weight:600;color:var(--navy);font-size:.92rem;background:transparent;}
+.faq-q svg{width:17px;height:17px;color:var(--teal);transition:transform .2s;flex-shrink:0;}
+.faq-q.open svg{transform:rotate(45deg);}
+.faq-a{display:none;font-size:.87rem;color:var(--text-mid);line-height:1.65;padding:0 0 16px;}
+.faq-a.open{display:block;}
+
+/* ─── MODAL ─── */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(20,45,72,.5);backdrop-filter:blur(4px);z-index:100;align-items:center;justify-content:center;padding:24px;animation:fade .25s ease both;}
+.modal-bg.active{display:flex;}
+.modal{background:#fff;border-radius:var(--r-lg);width:100%;max-width:460px;max-height:90vh;overflow-y:auto;box-shadow:var(--sh-lg);animation:pop .3s cubic-bezier(.2,.9,.3,1.3) both;}
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-head{padding:24px 26px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:14px;}
+.modal-head h3{font-family:var(--font-d);font-size:1.35rem;color:var(--navy);line-height:1.15;}
+.modal-head p{font-size:.83rem;color:var(--text-light);margin-top:3px;}
+.modal-close{width:34px;height:34px;border-radius:10px;background:var(--cream);color:var(--text-mid);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.1rem;transition:all .15s;}
+.modal-close:hover{background:var(--coral-light);color:var(--coral-dark);}
+.modal-body{padding:20px 26px 26px;}
+.quick-amts{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:10px 0 16px;}
+.quick-amt{padding:11px;border:1.5px solid var(--border);border-radius:12px;background:#fff;font-weight:600;font-size:.88rem;color:var(--navy);transition:all .15s;}
+.quick-amt:hover,.quick-amt.sel{border-color:var(--teal);background:var(--teal-light);color:var(--teal-dark);}
+
+/* rating stars */
+.rate-stars{display:flex;gap:8px;justify-content:center;margin:16px 0;}
+.rate-star{font-size:2.2rem;color:var(--border);cursor:pointer;transition:transform .12s,color .12s;line-height:1;}
+.rate-star:hover{transform:scale(1.15);}
+.rate-star.on{color:var(--gold);}
+
+/* toast */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--navy);color:#fff;padding:14px 24px;border-radius:50px;font-size:.9rem;font-weight:500;box-shadow:var(--sh-lg);z-index:200;display:flex;align-items:center;gap:10px;opacity:0;transition:all .35s cubic-bezier(.2,.9,.3,1.2);}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+.toast .ic{color:var(--teal-mid);font-size:1.1rem;}
+
+/* receipt */
+.receipt{font-family:var(--font-b);}
+.rcpt-head{text-align:center;border-bottom:2px dashed var(--border);padding-bottom:16px;margin-bottom:16px;}
+.rcpt-row{display:flex;justify-content:space-between;font-size:.86rem;padding:6px 0;color:var(--text-mid);}
+.rcpt-row b{color:var(--navy);}
+.rcpt-total{border-top:2px dashed var(--border);margin-top:10px;padding-top:12px;font-size:1.1rem;font-weight:700;color:var(--navy);}
+
+/* responsive */
+@media(max-width:1100px){.grid-2{grid-template-columns:1fr;}.care-types,.plan-grid,.support-grid{grid-template-columns:1fr 1fr;}.detail-grid{grid-template-columns:1fr;}}
+@media(max-width:920px){
+  .auth-wrap{grid-template-columns:1fr;}.auth-aside{display:none;}
+  .auth-card>.brand{display:flex;}
+  .app.active{grid-template-columns:1fr;}
+  .sidebar{position:fixed;left:0;top:0;z-index:60;transform:translateX(-100%);transition:transform .25s;width:280px;box-shadow:var(--sh-lg);height:100vh;}
+  .sidebar.open{transform:translateX(0);}
+  .main{grid-column:1;}
+  .menu-btn{display:flex !important;}
+}
+@media(min-width:921px){.menu-btn{display:none;}}
+@media(max-width:680px){
+  .care-types,.plan-grid,.support-grid,.quick-amts{grid-template-columns:1fr 1fr;}
+  .content{padding:22px 18px 50px;}.topbar{padding:14px 18px;}
+  .tb-wallet-lbl,.tb-title p{display:none;}
+  .profile-banner,.wallet-hero{flex-direction:column;text-align:center;}
+  .pb-tag{margin:14px 0 0;text-align:center;}
+}
+.menu-btn{display:none;width:42px;height:42px;border-radius:12px;background:#fff;border:1px solid var(--border);align-items:center;justify-content:center;color:var(--navy);}
+.menu-btn svg{width:20px;height:20px;}
+/* Scrim is always fixed — never a grid item */
+.scrim{display:none;position:fixed;inset:0;background:rgba(20,45,72,.4);z-index:55;}
+.scrim.show{display:block;}
+
+/* Ensure only sidebar and main are grid children */
+.app.active > .sidebar { grid-column: 1; grid-row: 1; }
+.app.active > .main    { grid-column: 2; grid-row: 1; }
+</style>
+</head>
+<body>
+
+<!-- ════════════════ AUTH SCREEN ════════════════ -->
+<div class="auth-wrap" id="authScreen">
+  <aside class="auth-aside">
+    <div class="aa-brand brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7.5-4.6-7.5-10A4.5 4.5 0 0 1 12 7.8 4.5 4.5 0 0 1 19.5 11c0 5.4-7.5 10-7.5 10Z" fill="#fff"/><circle cx="12" cy="10.5" r="2.2" fill="#0D9E8C"/></svg>
+      </span>
+      <span class="brand-word">Mombo<span class="dot">.</span></span>
+    </div>
+    <div class="aa-mid">
+      <span class="aa-eyebrow">✦ Companion Care</span>
+      <h2 class="aa-title">Trusted care,<br><em>when you can't<br>be there.</em></h2>
+      <p class="aa-sub">Book police-verified care companions for your parents — manage bookings, wallet, and care plans, all in one place.</p>
+    </div>
+    <div class="aa-trust">
+      <div class="aa-tc"><span class="aa-tc-ic">🛡️</span> Police-verified, trained companions</div>
+      <div class="aa-tc"><span class="aa-tc-ic">📍</span> Live GPS tracking on every visit</div>
+      <div class="aa-tc"><span class="aa-tc-ic">⚡</span> 2-hour booking response guarantee</div>
+    </div>
+  </aside>
+
+  <main class="auth-main">
+    <!-- SIGN IN -->
+    <div class="auth-card" id="signinCard">
+      <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7.5-4.6-7.5-10A4.5 4.5 0 0 1 12 7.8 4.5 4.5 0 0 1 19.5 11c0 5.4-7.5 10-7.5 10Z" fill="#fff"/><circle cx="12" cy="10.5" r="2.2" fill="#0D9E8C"/></svg></span><span class="brand-word">Mombo<span class="dot">.</span></span></div>
+      <div class="auth-head">
+        <h1 class="auth-h">Welcome back</h1>
+        <p class="auth-p">Sign in to manage care for your family.</p>
+      </div>
+      <div class="fgroup">
+        <label class="flabel">Email or Mobile</label>
+        <input class="fctrl" type="text" placeholder="aarav.sharma@email.com" value="aarav.sharma@email.com">
+      </div>
+      <div class="fgroup">
+        <label class="flabel">Password</label>
+        <input class="fctrl" type="password" placeholder="••••••••" value="mombo123">
+      </div>
+      <div style="text-align:right;margin-bottom:6px;"><a style="font-size:.8rem;color:var(--teal);font-weight:600;cursor:pointer">Forgot password?</a></div>
+      <button class="auth-btn" onclick="login()">Sign In</button>
+      <div class="auth-divider">or continue with</div>
+      <button class="auth-alt" onclick="login()">
+        <svg width="17" height="17" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1Z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23Z"/><path fill="#FBBC05" d="M5.84 14.1a6.6 6.6 0 0 1 0-4.2V7.06H2.18a11 11 0 0 0 0 9.88l3.66-2.84Z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84C6.71 7.3 9.14 5.38 12 5.38Z"/></svg>
+        Sign in with Google
+      </button>
+      <p class="auth-foot">New to Mombo? <a onclick="showSignup()">Create an account</a></p>
+    </div>
+
+    <!-- SIGN UP -->
+    <div class="auth-card hidden" id="signupCard">
+      <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7.5-4.6-7.5-10A4.5 4.5 0 0 1 12 7.8 4.5 4.5 0 0 1 19.5 11c0 5.4-7.5 10-7.5 10Z" fill="#fff"/><circle cx="12" cy="10.5" r="2.2" fill="#0D9E8C"/></svg></span><span class="brand-word">Mombo<span class="dot">.</span></span></div>
+      <div class="auth-head">
+        <h1 class="auth-h">Create your account</h1>
+        <p class="auth-p">Set up care for your loved ones in minutes.</p>
+      </div>
+      <div class="fgroup row2">
+        <div><label class="flabel">First Name</label><input class="fctrl" type="text" placeholder="Aarav"></div>
+        <div><label class="flabel">Last Name</label><input class="fctrl" type="text" placeholder="Sharma"></div>
+      </div>
+      <div class="fgroup">
+        <label class="flabel">Email Address</label>
+        <input class="fctrl" type="email" placeholder="you@email.com">
+      </div>
+      <div class="fgroup">
+        <label class="flabel">Mobile Number</label>
+        <input class="fctrl" type="tel" placeholder="+91 98XXX XXXXX">
+        <div class="fhint">We'll send an OTP to verify this number.</div>
+      </div>
+      <div class="fgroup">
+        <label class="flabel">Password</label>
+        <input class="fctrl" type="password" placeholder="Create a strong password">
+      </div>
+      <div class="fgroup">
+        <label class="flabel">City</label>
+        <select class="fctrl"><option>Bengaluru</option><option>Mumbai (coming soon)</option><option>Other</option></select>
+      </div>
+      <button class="auth-btn" onclick="login()">Create Account</button>
+      <p class="terms">By creating an account you agree to Mombo's <a>Terms of Service</a> and <a>Privacy Policy</a>.</p>
+      <p class="auth-foot">Already have an account? <a onclick="showSignin()">Sign in</a></p>
+    </div>
+  </main>
+</div>
+
+<!-- ════════════════ DASHBOARD APP ════════════════ -->
+<div class="app" id="app">
+  <!-- Scrim is position:fixed so it never affects grid layout -->
+  <div class="scrim" id="scrim" onclick="toggleSidebar(false)"></div>
+
+  <!-- SIDEBAR — grid column 1 -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-top">
+      <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7.5-4.6-7.5-10A4.5 4.5 0 0 1 12 7.8 4.5 4.5 0 0 1 19.5 11c0 5.4-7.5 10-7.5 10Z" fill="#fff"/><circle cx="12" cy="10.5" r="2.2" fill="#0D9E8C"/></svg></span><span class="brand-word">Mombo<span class="dot">.</span></span></div>
+    </div>
+    <nav class="sb-nav">
+      <div class="sb-label">Care</div>
+      <button class="sb-item active" data-view="getcare" onclick="nav('getcare')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+        Get Care</button>
+      <button class="sb-item" data-view="bookings" onclick="nav('bookings')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>
+        My Bookings <span class="sb-badge">3</span></button>
+      <button class="sb-item" data-view="wallet" onclick="nav('wallet')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M16 12h.01M2 10h20"/></svg>
+        Wallet &amp; Plans</button>
+      <div class="sb-label" style="margin-top:16px">Account</div>
+      <button class="sb-item" data-view="profile" onclick="nav('profile')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+        My Profile</button>
+      <button class="sb-item" data-view="support" onclick="nav('support')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 2.5M12 17h.01"/></svg>
+        Help &amp; Support</button>
+      <button class="sb-item" onclick="logout()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+        Logout</button>
+    </nav>
+    <div class="sb-foot">
+      <div class="sb-user">
+        <div class="sb-avatar" id="sbAvatar">AS</div>
+        <div>
+          <div class="sb-user-name" id="sbUserName">Aarav Sharma</div>
+          <div class="sb-user-plan">★ Care Plus member</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-btn" onclick="toggleSidebar(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <div class="tb-title">
+        <h1 id="tbTitle">Get Care</h1>
+        <p id="tbSub">Book a verified companion for your family</p>
+      </div>
+      <div class="tb-right">
+        <div class="tb-wallet" onclick="nav('wallet')" style="cursor:pointer">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M16 12h.01"/></svg></span>
+          <div><div class="tb-wallet-lbl">Wallet</div><div class="tb-wallet-amt" id="tbWallet">₹4,250</div></div>
+        </div>
+        <button class="tb-icon-btn"><span class="dot"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></button>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- ───────── GET CARE ───────── -->
+      <section class="view active" id="view-getcare">
+        <span class="eyebrow">✦ New Booking</span>
+        <div class="grid-2">
+          <div>
+            <div class="card card-pad" style="margin-bottom:22px">
+              <div class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>What do you need help with?</div>
+              <div class="card-sub">Select the type of care companion service.</div>
+              <div class="care-types" id="careTypes">
+                <button class="care-type sel" data-rate="299" onclick="selCare(this)"><div class="ct-ico ic-teal" style="background:var(--teal-light)">🏥</div><div class="ct-t">Medical Visit</div><div class="ct-d">Hospital, clinic &amp; checkup escort</div><span class="ct-check">✓</span></button>
+                <button class="care-type" data-rate="249" onclick="selCare(this)"><div class="ct-ico" style="background:var(--gold-light)">🛒</div><div class="ct-t">Daily Errands</div><div class="ct-d">Groceries, banking, pharmacy</div><span class="ct-check">✓</span></button>
+                <button class="care-type" data-rate="229" onclick="selCare(this)"><div class="ct-ico" style="background:var(--sage-light)">💬</div><div class="ct-t">Companionship</div><div class="ct-d">Conversation &amp; quality time</div><span class="ct-check">✓</span></button>
+                <button class="care-type" data-rate="349" onclick="selCare(this)"><div class="ct-ico" style="background:var(--coral-light)">🚨</div><div class="ct-t">Emergency</div><div class="ct-d">Urgent on-call assistance</div><span class="ct-check">✓</span></button>
+                <button class="care-type" data-rate="279" onclick="selCare(this)"><div class="ct-ico" style="background:var(--navy-light)">🧘</div><div class="ct-t">Physio / Wellness</div><div class="ct-d">Exercise &amp; therapy support</div><span class="ct-check">✓</span></button>
+                <button class="care-type" data-rate="319" onclick="selCare(this)"><div class="ct-ico" style="background:#F0EEFF">🛕</div><div class="ct-t">Outing</div><div class="ct-d">Temple, park &amp; social visits</div><span class="ct-check">✓</span></button>
+              </div>
+            </div>
+
+            <div class="card card-pad">
+              <div class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Schedule &amp; details</div>
+              <div class="card-sub">Tell us when and where the companion is needed.</div>
+              <div class="fgroup row2">
+                <div><label class="flabel">Date</label><input class="fctrl" type="date" id="careDate"></div>
+                <div><label class="flabel">Start time</label><input class="fctrl" type="time" id="careTime" value="10:00"></div>
+              </div>
+              <div class="fgroup row2">
+                <div><label class="flabel">Duration</label>
+                  <select class="fctrl" id="careDur" onchange="updEstimate()">
+                    <option value="2">2 hours</option><option value="3">3 hours</option><option value="4" selected>4 hours</option><option value="6">6 hours</option><option value="8">8 hours (full day)</option>
+                  </select></div>
+                <div><label class="flabel">Care for</label>
+                  <select class="fctrl"><option>Lakshmi Sharma (Mother)</option><option>Ramesh Sharma (Father)</option><option>+ Add a family member</option></select></div>
+              </div>
+              <div class="fgroup">
+                <label class="flabel">Location / Address</label>
+                <input class="fctrl" type="text" placeholder="House no, street, area, landmark" value="42, Jayanagar 4th Block, Bengaluru 560011">
+              </div>
+              <div class="fgroup">
+                <label class="flabel">Companion preference <span style="font-weight:400;color:var(--text-light)">(optional)</span></label>
+                <select class="fctrl"><option>No preference</option><option>Female companion</option><option>Male companion</option><option>Kannada speaking</option><option>Hindi speaking</option><option>Previous companion — Priya Nair</option></select>
+              </div>
+              <div class="fgroup" style="margin-bottom:0">
+                <label class="flabel">Notes for the companion</label>
+                <textarea class="fctrl" placeholder="E.g. Mother uses a walking stick, prefers to leave by 9:30am, carry her medical file...">Mother has a 11am appointment with Dr. Rao at Apollo. She prefers Kannada. Please carry her BP monitor.</textarea>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="estimate" style="margin-bottom:18px">
+              <div style="font-family:var(--font-d);font-size:1.15rem;color:var(--navy);margin-bottom:10px">Booking estimate</div>
+              <div class="est-row"><span>Service · <span id="estService">Medical Visit</span></span><span id="estRate">₹299 / hr</span></div>
+              <div class="est-row"><span>Duration</span><span id="estDur">4 hours</span></div>
+              <div class="est-row"><span>Plan benefit (Care Plus)</span><span style="color:var(--sage-dark);font-weight:600">−1 free outing</span></div>
+              <div class="est-row total"><span>Estimated total</span><span class="amt" id="estTotal">₹1,196</span></div>
+              <p style="font-size:.74rem;color:var(--text-mid);margin-top:10px;line-height:1.5">On-the-job expenses (auto, medicines etc.) are paid from your wallet with receipts.</p>
+            </div>
+            <button class="btn btn-primary" style="width:100%;margin-bottom:10px" onclick="bookCare()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Confirm Booking</button>
+            <button class="btn btn-ghost" style="width:100%" onclick="nav('bookings')">View past bookings</button>
+            <div class="card card-pad" style="margin-top:18px;background:var(--cream)">
+              <div style="font-size:.82rem;font-weight:700;color:var(--navy);margin-bottom:10px;display:flex;align-items:center;gap:8px">🛡️ Every companion is</div>
+              <div class="bgv-line"><span class="bgv-check">✓</span> Police &amp; ID verified</div>
+              <div class="bgv-line"><span class="bgv-check">✓</span> Background-checked &amp; trained</div>
+              <div class="bgv-line"><span class="bgv-check">✓</span> Tracked live via GPS</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────── MY BOOKINGS ───────── -->
+      <section class="view" id="view-bookings">
+        <div class="section-head">
+          <div><span class="eyebrow">✦ History</span><h2>Your bookings</h2><p>Past &amp; upcoming companion visits.</p></div>
+          <button class="btn btn-primary btn-sm" onclick="nav('getcare')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>New booking</button>
+        </div>
+        <div id="bookingList"></div>
+      </section>
+
+      <!-- ───────── WALLET & PLANS ───────── -->
+      <section class="view" id="view-wallet">
+        <span class="eyebrow">✦ Wallet</span>
+        <div class="grid-2" style="grid-template-columns:1fr 1fr;align-items:stretch;margin-bottom:24px">
+          <div class="wallet-hero">
+            <div class="wh-lbl">Available Balance</div>
+            <div class="wh-amt" id="walletBig">₹4,250</div>
+            <div class="wh-sub">For on-the-job expenses — auto fare, medicines, groceries &amp; more.</div>
+            <div class="wh-btns">
+              <button class="wh-btn add" onclick="openModal('addModal')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Add Money</button>
+              <button class="wh-btn withdraw" onclick="openModal('withdrawModal')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l-7 7 7 7"/></svg>Withdraw</button>
+            </div>
+          </div>
+          <div class="card card-pad">
+            <div class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18"/></svg>How the wallet works</div>
+            <div style="display:flex;flex-direction:column;gap:13px;margin-top:6px">
+              <div style="display:flex;gap:12px"><div style="width:30px;height:30px;border-radius:9px;background:var(--teal-light);color:var(--teal-dark);display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;font-size:.8rem">1</div><div style="font-size:.86rem;color:var(--text-mid)"><b style="color:var(--navy)">Top up once.</b> Your companion spends from it for job needs — no repeated follow-ups.</div></div>
+              <div style="display:flex;gap:12px"><div style="width:30px;height:30px;border-radius:9px;background:var(--teal-light);color:var(--teal-dark);display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;font-size:.8rem">2</div><div style="font-size:.86rem;color:var(--text-mid)"><b style="color:var(--navy)">Every expense logged.</b> A receipt is generated for each spend, visible below.</div></div>
+              <div style="display:flex;gap:12px"><div style="width:30px;height:30px;border-radius:9px;background:var(--teal-light);color:var(--teal-dark);display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;font-size:.8rem">3</div><div style="font-size:.86rem;color:var(--text-mid)"><b style="color:var(--navy)">Withdraw anytime.</b> Unused balance returns to your bank account instantly.</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-pad" style="margin-bottom:24px">
+          <div class="section-head" style="margin-bottom:6px">
+            <div class="card-title" style="margin:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Transactions &amp; receipts</div>
+          </div>
+          <div id="txnList"></div>
+        </div>
+
+        <!-- Plans -->
+        <div class="section-head">
+          <div><span class="eyebrow">✦ Care Plans</span><h2>Your plan &amp; benefits</h2><p>You're on <b style="color:var(--teal-dark)">Care Plus</b> — renews 14 Jun 2026.</p></div>
+        </div>
+        <div class="plan-grid">
+          <div class="plan">
+            <div class="plan-name">Essential</div>
+            <div class="plan-amt">₹7,999</div>
+            <div class="plan-per">per month · billed monthly</div>
+            <ul class="plan-list"><li>4 assisted outings (max 2 hr)</li><li>Verified companion matching</li><li>Live GPS tracking</li><li>WhatsApp support</li></ul>
+            <a class="plan-cta btn-ghost" onclick="changePlan('Essential')">Switch to Essential</a>
+          </div>
+          <div class="plan current feat">
+            <div class="plan-flag cur">✓ Your current plan</div>
+            <div class="plan-name">Care Plus</div>
+            <div class="plan-amt">₹15,999</div>
+            <div class="plan-per">per month · billed monthly</div>
+            <ul class="plan-list"><li><b>8 assisted outings</b> (max 2 hr)</li><li>All Essential features</li><li>Monthly health check-in call</li><li>Dedicated care coordinator</li><li>Lifetime validity, never expires</li></ul>
+            <a class="plan-cta btn-primary" style="background:var(--teal-light);color:var(--teal-dark)" onclick="showToast('You\'re already on Care Plus ✓')">Current plan</a>
+          </div>
+          <div class="plan">
+            <div class="plan-flag pop">★ Most benefits</div>
+            <div class="plan-name">Premium</div>
+            <div class="plan-amt">₹29,999</div>
+            <div class="plan-per">per month · billed monthly</div>
+            <ul class="plan-list"><li><b>20 assisted outings</b> (max 2 hr)</li><li>Priority 2-hr booking SLA</li><li>Weekly wellness report</li><li>Preferred named companion</li><li>Priority emergency escalation</li></ul>
+            <a class="plan-cta btn-gold" onclick="changePlan('Premium')">Upgrade to Premium</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────── MY PROFILE ───────── -->
+      <section class="view" id="view-profile">
+        <span class="eyebrow">✦ Account</span>
+        <div class="profile-banner">
+          <div class="pb-avatar">AS</div>
+          <div class="pb-info">
+            <h2>Aarav Sharma</h2>
+            <div class="meta">
+              <span>📧 aarav.sharma@email.com</span>
+              <span>📱 +91 98450 12345</span>
+              <span>📍 Bengaluru</span>
+            </div>
+          </div>
+          <div class="pb-tag"><span class="pill pill-gold">★ Care Plus member</span><div style="font-size:.76rem;color:rgba(255,255,255,.6);margin-top:8px">Member since Jan 2026</div></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card card-pad">
+            <div class="section-head" style="margin-bottom:8px">
+              <div class="card-title" style="margin:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile details</div>
+              <button class="btn btn-ghost btn-sm" id="editToggle" onclick="toggleEdit()">Edit</button>
+            </div>
+            <!-- view mode -->
+            <div class="field-display" id="profileView">
+              <div class="fd-row"><span class="fd-k">Full Name</span><span class="fd-v">Aarav Sharma</span></div>
+              <div class="fd-row"><span class="fd-k">Email Address</span><span class="fd-v">aarav.sharma@email.com</span></div>
+              <div class="fd-row"><span class="fd-k">Mobile Number</span><span class="fd-v">+91 98450 12345</span></div>
+              <div class="fd-row"><span class="fd-k">City</span><span class="fd-v">Bengaluru</span></div>
+              <div class="fd-row"><span class="fd-k">Caring for</span><span class="fd-v">Lakshmi Sharma (Mother)</span></div>
+            </div>
+            <!-- edit mode -->
+            <div id="profileEdit" class="hidden">
+              <div class="fgroup row2">
+                <div><label class="flabel">First Name</label><input class="fctrl" value="Aarav"></div>
+                <div><label class="flabel">Last Name</label><input class="fctrl" value="Sharma"></div>
+              </div>
+              <div class="fgroup"><label class="flabel">Email Address</label><input class="fctrl" value="aarav.sharma@email.com"></div>
+              <div class="fgroup"><label class="flabel">Mobile Number</label><input class="fctrl" value="+91 98450 12345"></div>
+              <div class="fgroup"><label class="flabel">City</label><select class="fctrl"><option>Bengaluru</option><option>Mumbai</option></select></div>
+              <div style="display:flex;gap:10px;margin-top:6px">
+                <button class="btn btn-primary btn-sm" onclick="saveProfile()">Save changes</button>
+                <button class="btn btn-ghost btn-sm" onclick="toggleEdit()">Cancel</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card card-pad">
+            <div class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Change password</div>
+            <div class="card-sub">Use 8+ characters with a mix of letters &amp; numbers.</div>
+            <div class="fgroup"><label class="flabel">Current Password</label><input class="fctrl" type="password" id="curPass" placeholder="••••••••"></div>
+            <div class="fgroup"><label class="flabel">New Password</label><input class="fctrl" type="password" id="newPass" placeholder="New password" oninput="checkStrength()"></div>
+            <div id="strengthBar" style="height:5px;border-radius:3px;background:var(--border);margin-bottom:6px;overflow:hidden"><div id="strengthFill" style="height:100%;width:0;background:var(--coral);transition:all .25s"></div></div>
+            <div class="fhint" id="strengthTxt" style="margin-top:0;margin-bottom:12px">Password strength</div>
+            <div class="fgroup"><label class="flabel">Confirm New Password</label><input class="fctrl" type="password" id="confPass" placeholder="Re-enter new password"></div>
+            <button class="btn btn-navy btn-sm" style="margin-top:4px" onclick="changePassword()">Update password</button>
+
+            <div style="border-top:1px solid var(--border-soft);margin-top:22px;padding-top:18px">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+                <div><div style="font-weight:600;color:var(--navy);font-size:.9rem">Two-factor authentication</div><div class="fhint" style="margin:0">Extra security via OTP on login.</div></div>
+                <span class="pill pill-sage"><span class="pill-dot"></span>Enabled</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────── HELP & SUPPORT ───────── -->
+      <section class="view" id="view-support">
+        <div class="section-head">
+          <div><span class="eyebrow">✦ Support</span><h2>Help &amp; support</h2><p>We respond within 1 hour, 7 days a week.</p></div>
+        </div>
+        <div class="support-grid">
+          <div class="sup-card" onclick="openModal('queryModal')"><div class="sup-ic" style="background:var(--teal-light)">📝</div><div class="sup-t">Raise a query</div><div class="sup-d">Log a question or issue and track its resolution.</div></div>
+          <div class="sup-card" onclick="showToast('Connecting you on WhatsApp…')"><div class="sup-ic" style="background:var(--sage-light)">💬</div><div class="sup-t">Chat on WhatsApp</div><div class="sup-d">Instant help from our care support team.</div></div>
+          <div class="sup-card" onclick="showToast('Dialing +91 98000 00000…')"><div class="sup-ic" style="background:var(--gold-light)">📞</div><div class="sup-t">Call us</div><div class="sup-d">Speak to a coordinator for urgent matters.</div></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card card-pad">
+            <div class="section-head" style="margin-bottom:8px"><div class="card-title" style="margin:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>Your support tickets</div><button class="btn btn-primary btn-sm" onclick="openModal('queryModal')">New ticket</button></div>
+            <div id="ticketList"></div>
+          </div>
+
+          <div class="card card-pad">
+            <div class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 2.5M12 17h.01"/></svg>Frequently asked</div>
+            <div class="card-sub">Quick answers to common questions.</div>
+            <div id="faqList"></div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ MODALS ════════════════ -->
+<div class="modal-bg" id="addModal">
+  <div class="modal">
+    <div class="modal-head"><div><h3>Add money to wallet</h3><p>Available for any on-the-job expenses.</p></div><button class="modal-close" onclick="closeModal('addModal')">✕</button></div>
+    <div class="modal-body">
+      <label class="flabel">Choose amount</label>
+      <div class="quick-amts" id="quickAmts">
+        <button class="quick-amt" onclick="setAmt(this,500)">₹500</button>
+        <button class="quick-amt sel" onclick="setAmt(this,1000)">₹1,000</button>
+        <button class="quick-amt" onclick="setAmt(this,2000)">₹2,000</button>
+        <button class="quick-amt" onclick="setAmt(this,5000)">₹5,000</button>
+      </div>
+      <label class="flabel">Or enter custom amount</label>
+      <input class="fctrl" type="number" id="addAmt" value="1000" oninput="clearAmtSel()">
+      <label class="flabel" style="margin-top:14px">Pay using</label>
+      <select class="fctrl"><option>UPI — Google Pay / PhonePe</option><option>Debit / Credit Card ····4521</option><option>Net Banking</option></select>
+      <button class="btn btn-primary" style="width:100%;margin-top:18px" onclick="addMoney()">Add money</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="withdrawModal">
+  <div class="modal">
+    <div class="modal-head"><div><h3>Withdraw to bank</h3><p>Unused balance, transferred instantly.</p></div><button class="modal-close" onclick="closeModal('withdrawModal')">✕</button></div>
+    <div class="modal-body">
+      <label class="flabel">Amount to withdraw</label>
+      <input class="fctrl" type="number" id="wdAmt" placeholder="Enter amount">
+      <div class="fhint">Available: <b id="wdAvail">₹4,250</b></div>
+      <label class="flabel" style="margin-top:14px">To bank account</label>
+      <select class="fctrl"><option>HDFC Bank ····8842 (Primary)</option><option>+ Add bank account</option></select>
+      <button class="btn btn-navy" style="width:100%;margin-top:18px" onclick="withdrawMoney()">Withdraw now</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="rateModal">
+  <div class="modal">
+    <div class="modal-head"><div><h3>Rate your companion</h3><p id="rateName">How was your experience?</p></div><button class="modal-close" onclick="closeModal('rateModal')">✕</button></div>
+    <div class="modal-body">
+      <div class="rate-stars" id="rateStars">
+        <span class="rate-star" data-v="1" onclick="setRating(1)">★</span>
+        <span class="rate-star" data-v="2" onclick="setRating(2)">★</span>
+        <span class="rate-star" data-v="3" onclick="setRating(3)">★</span>
+        <span class="rate-star" data-v="4" onclick="setRating(4)">★</span>
+        <span class="rate-star" data-v="5" onclick="setRating(5)">★</span>
+      </div>
+      <label class="flabel">Share your feedback <span style="font-weight:400;color:var(--text-light)">(optional)</span></label>
+      <textarea class="fctrl" id="rateText" placeholder="What went well? Anything we can improve?"></textarea>
+      <button class="btn btn-primary" style="width:100%;margin-top:16px" onclick="submitRating()">Submit rating</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="bgvModal">
+  <div class="modal">
+    <div class="modal-head"><div><h3>Background verification</h3><p id="bgvName">Verification report</p></div><button class="modal-close" onclick="closeModal('bgvModal')">✕</button></div>
+    <div class="modal-body" id="bgvBody"></div>
+  </div>
+</div>
+
+<div class="modal-bg" id="receiptModal">
+  <div class="modal">
+    <div class="modal-head"><div><h3>Expense receipt</h3><p>Mombo Companion Care</p></div><button class="modal-close" onclick="closeModal('receiptModal')">✕</button></div>
+    <div class="modal-body receipt" id="receiptBody"></div>
+  </div>
+</div>
+
+<div class="modal-bg" id="queryModal">
+  <div class="modal">
+    <div class="modal-head"><div><h3>Raise a query</h3><p>Tell us how we can help.</p></div><button class="modal-close" onclick="closeModal('queryModal')">✕</button></div>
+    <div class="modal-body">
+      <label class="flabel">Category</label>
+      <select class="fctrl" id="qCat"><option>Booking issue</option><option>Companion feedback</option><option>Wallet / Payment</option><option>Plan &amp; billing</option><option>Other</option></select>
+      <label class="flabel" style="margin-top:12px">Subject</label>
+      <input class="fctrl" id="qSubj" placeholder="Brief summary of your query">
+      <label class="flabel" style="margin-top:12px">Describe your query</label>
+      <textarea class="fctrl" id="qDesc" placeholder="Share as much detail as you can…"></textarea>
+      <button class="btn btn-primary" style="width:100%;margin-top:16px" onclick="submitQuery()">Submit query</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span class="ic">✓</span><span id="toastMsg">Done</span></div>
+
+<script>
+/* ════════ STATE ════════ */
+let wallet = 4250;
+let activeRateId = null, rating = 0;
+
+const bookings = [
+  {id:'MB-2418', service:'Medical Visit', icon:'🏥', when:'18 May 2026', bookedOn:'15 May 2026, 9:12 PM', duration:'4 hours', loc:'Apollo Hospital, Bannerghatta Rd', forWhom:'Lakshmi Sharma (Mother)',
+   comp:{name:'Priya Nair', init:'PN', age:34, exp:'6 yrs', langs:'Kannada, Hindi, English', rating:'4.9'},
+   job:'Escorted to cardiology appointment with Dr. Rao, managed reports, picked up prescribed medicines.',
+   cost:'₹1,196', rated:5, feedback:'Priya was wonderful — kept us updated with photos and handled mother\'s anxiety so gently.',
+   bgv:{police:'Verified · Mar 2026', aadhaar:'Verified', address:'Verified', police_station:'Jayanagar PS', criminal:'No records found', training:'Eldercare Level 2 certified'}},
+  {id:'MB-2390', service:'Daily Errands', icon:'🛒', when:'9 May 2026', bookedOn:'8 May 2026, 11:40 AM', duration:'3 hours', loc:'Jayanagar 4th Block', forWhom:'Lakshmi Sharma (Mother)',
+   comp:{name:'Rahul Verma', init:'RV', age:29, exp:'4 yrs', langs:'Hindi, English, Kannada', rating:'4.7'},
+   job:'Grocery shopping, bank passbook update, pharmacy refill. All receipts uploaded to wallet.',
+   cost:'₹747', rated:4, feedback:'Efficient and polite. Took a little longer at the bank but kept us informed.',
+   bgv:{police:'Verified · Feb 2026', aadhaar:'Verified', address:'Verified', police_station:'Jayanagar PS', criminal:'No records found', training:'Eldercare Level 1 certified'}},
+  {id:'MB-2351', service:'Companionship', icon:'💬', when:'28 Apr 2026', bookedOn:'26 Apr 2026, 6:05 PM', duration:'4 hours', loc:'Home · Jayanagar', forWhom:'Lakshmi Sharma (Mother)',
+   comp:{name:'Meena Iyer', init:'MI', age:41, exp:'9 yrs', langs:'Tamil, Kannada, English', rating:'5.0'},
+   job:'Afternoon companionship — tea, conversation, a short walk in the park and help with a video call to family abroad.',
+   cost:'₹916', rated:0, feedback:'', 
+   bgv:{police:'Verified · Jan 2026', aadhaar:'Verified', address:'Verified', police_station:'Jayanagar PS', criminal:'No records found', training:'Senior Companion certified'}}
+];
+
+const txns = [
+  {t:'Wallet top-up', d:'20 May 2026 · UPI', amt:2000, dir:'in', icon:'⬆️', bg:'var(--sage-light)'},
+  {t:'Medicines — Apollo Pharmacy', d:'18 May 2026 · MB-2418', amt:485, dir:'out', icon:'💊', bg:'var(--coral-light)', receipt:{vendor:'Apollo Pharmacy, Bannerghatta', items:[['Telmisartan 40mg ×2','₹240'],['Calcium D3 ×1','₹185'],['Service'],['Glucose strips','₹60']], total:485, comp:'Priya Nair', date:'18 May 2026, 12:40 PM'}},
+  {t:'Auto fare — to hospital', d:'18 May 2026 · MB-2418', amt:160, dir:'out', icon:'🛺', bg:'var(--gold-light)', receipt:{vendor:'Auto rickshaw (metered)', items:[['Jayanagar → Apollo','₹95'],['Apollo → Jayanagar','₹65']], total:160, comp:'Priya Nair', date:'18 May 2026, 4:10 PM'}},
+  {t:'Groceries — More Supermarket', d:'9 May 2026 · MB-2390', amt:642, dir:'out', icon:'🛒', bg:'var(--coral-light)', receipt:{vendor:'More Supermarket, Jayanagar', items:[['Atta, dal, rice','₹410'],['Vegetables & fruit','₹178'],['Misc household','₹54']], total:642, comp:'Rahul Verma', date:'9 May 2026, 11:30 AM'}},
+  {t:'Wallet top-up', d:'1 May 2026 · Card ····4521', amt:3000, dir:'in', icon:'⬆️', bg:'var(--sage-light)'},
+];
+
+const tickets = [
+  {id:'TKT-771', t:'Receipt missing for auto fare', d:'Raised 19 May · In progress', status:'gold', stxt:'In progress'},
+  {id:'TKT-742', t:'Request same companion for next visit', d:'Raised 10 May · Resolved', status:'sage', stxt:'Resolved'},
+  {id:'TKT-708', t:'Plan upgrade billing question', d:'Raised 2 May · Resolved', status:'sage', stxt:'Resolved'},
+];
+
+const faqs = [
+  ['How are companions verified?','Every Mombo companion undergoes police verification, Aadhaar & address checks, a criminal-record screen, and structured eldercare training. You can view the full report on each booking.'],
+  ['What is the wallet used for?','The wallet pays for on-the-job expenses like auto fare, medicines or groceries — so your companion never has to chase you for money mid-visit. Each spend generates a receipt.'],
+  ['Can I withdraw unused wallet money?','Yes. Any unused balance can be withdrawn to your linked bank account instantly, anytime, with no charges.'],
+  ['How quickly can I get a companion?','On Care Plus we aim to confirm a booking within a few hours. Premium members get a guaranteed 2-hour response SLA.'],
+  ['Can I request the same companion again?','Absolutely — select your preferred companion under "Companion preference" while booking, or raise a request via support.']
+];
+
+/* ════════ AUTH ════════ */
+function showSignup(){document.getElementById('signinCard').classList.add('hidden');document.getElementById('signupCard').classList.remove('hidden');}
+function showSignin(){document.getElementById('signupCard').classList.add('hidden');document.getElementById('signinCard').classList.remove('hidden');}
+function login(){
+  document.getElementById('authScreen').style.display='none';
+  document.getElementById('app').classList.add('active');
+  renderAll();
+  window.scrollTo(0,0);
+}
+function logout(){
+  localStorage.removeItem('mombo_token');
+  localStorage.removeItem('mombo_user_id');
+  localStorage.removeItem('mombo_email');
+  localStorage.removeItem('mombo_name');
+  window.location.href='mombo_login.html';
+}
+
+/* ════════ NAV ════════ */
+const titles={getcare:['Get Care','Book a verified companion for your family'],bookings:['My Bookings','Your past & upcoming companion visits'],wallet:['Wallet & Plans','Manage funds, receipts & your care plan'],profile:['My Profile','Your account details & security'],support:['Help & Support','We\'re here for you, 7 days a week']};
+function nav(v){
+  document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
+  document.getElementById('view-'+v).classList.add('active');
+  document.querySelectorAll('.sb-item').forEach(x=>x.classList.toggle('active',x.dataset.view===v));
+  document.getElementById('tbTitle').textContent=titles[v][0];
+  document.getElementById('tbSub').textContent=titles[v][1];
+  toggleSidebar(false);
+  document.querySelector('.content').scrollTo?.(0,0);
+  window.scrollTo(0,0);
+}
+function toggleSidebar(open){document.getElementById('sidebar').classList.toggle('open',open);document.getElementById('scrim').classList.toggle('show',open);}
+
+/* ════════ GET CARE ════════ */
+function selCare(el){
+  document.querySelectorAll('.care-type').forEach(x=>x.classList.remove('sel'));
+  el.classList.add('sel');
+  document.getElementById('estService').textContent=el.querySelector('.ct-t').textContent;
+  document.getElementById('estRate').textContent='₹'+el.dataset.rate+' / hr';
+  updEstimate();
+}
+function updEstimate(){
+  const sel=document.querySelector('.care-type.sel');
+  const rate=parseInt(sel.dataset.rate);
+  const dur=parseInt(document.getElementById('careDur').value);
+  document.getElementById('estDur').textContent=dur+' hours';
+  document.getElementById('estTotal').textContent='₹'+(rate*dur).toLocaleString('en-IN');
+}
+function bookCare(){
+  const sel=document.querySelector('.care-type.sel');
+  showToast('Booking confirmed! Finding your companion…');
+  setTimeout(()=>nav('bookings'),900);
+}
+
+/* ════════ BOOKINGS ════════ */
+function renderBookings(){
+  const wrap=document.getElementById('bookingList');
+  wrap.innerHTML=bookings.map((b,i)=>`
+    <div class="booking">
+      <div class="bk-head">
+        <div class="bk-comp-av">${b.comp.init}</div>
+        <div class="bk-main">
+          <div class="bk-title">${b.service} <span class="pill pill-teal">${b.icon} ${b.id}</span></div>
+          <div class="bk-meta"><span>📅 ${b.when}</span><span>⏱️ ${b.duration}</span><span>👤 ${b.comp.name}</span></div>
+        </div>
+        <div class="bk-right">
+          ${b.rated>0?`<div class="bk-stars">${'★'.repeat(b.rated)}${'☆'.repeat(5-b.rated)}</div><div style="font-size:.74rem;color:var(--text-light)">You rated</div>`
+            :`<span class="bk-rate-link" onclick="openRate(${i})">★ Rate companion</span>`}
+        </div>
+      </div>
+      <div class="bk-expand">
+        <button class="bk-toggle" onclick="toggleBk(${i})" id="bktog-${i}">View full details
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+      </div>
+      <div class="bk-detail" id="bkdet-${i}">
+        <div class="detail-grid">
+          <div class="dg-block">
+            <div class="dg-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18"/></svg>Booking</div>
+            <div class="dg-line"><span>Booked on</span><b>${b.bookedOn}</b></div>
+            <div class="dg-line"><span>Visit date</span><b>${b.when}</b></div>
+            <div class="dg-line"><span>Duration</span><b>${b.duration}</b></div>
+            <div class="dg-line"><span>For</span><b>${b.forWhom}</b></div>
+            <div class="dg-line"><span>Location</span><b style="text-align:right;max-width:55%">${b.loc}</b></div>
+            <div class="dg-line"><span>Total paid</span><b style="color:var(--teal-dark)">${b.cost}</b></div>
+          </div>
+          <div class="dg-block">
+            <div class="dg-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Companion</div>
+            <div class="dg-line"><span>Name</span><b>${b.comp.name}</b></div>
+            <div class="dg-line"><span>Age</span><b>${b.comp.age} yrs</b></div>
+            <div class="dg-line"><span>Experience</span><b>${b.comp.exp}</b></div>
+            <div class="dg-line"><span>Languages</span><b style="text-align:right;max-width:55%">${b.comp.langs}</b></div>
+            <div class="dg-line"><span>Avg rating</span><b style="color:var(--gold)">★ ${b.comp.rating}</b></div>
+            <button class="btn btn-ghost btn-sm" style="width:100%;margin-top:10px" onclick="openBgv(${i})">🛡️ View verification report</button>
+          </div>
+          <div class="dg-block full">
+            <div class="dg-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/></svg>Job summary</div>
+            <div style="font-size:.86rem;color:var(--text-mid);line-height:1.6">${b.job}</div>
+          </div>
+          <div class="dg-block full" id="fbblock-${i}">
+            ${b.feedback?`<div class="dg-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>Your feedback ${b.rated?`· <span style="color:var(--gold)">${'★'.repeat(b.rated)}</span>`:''}</div><div class="feedback-quote">"${b.feedback}"</div>`
+              :`<div class="dg-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>Feedback</div><div style="font-size:.85rem;color:var(--text-light)">You haven't rated this companion yet. <a style="color:var(--teal);font-weight:600;cursor:pointer" onclick="openRate(${i})">Rate now →</a></div>`}
+          </div>
+        </div>
+      </div>
+    </div>`).join('');
+}
+function toggleBk(i){
+  document.getElementById('bkdet-'+i).classList.toggle('open');
+  document.getElementById('bktog-'+i).classList.toggle('open');
+}
+function openBgv(i){
+  const b=bookings[i];
+  document.getElementById('bgvName').textContent=b.comp.name+' · '+b.comp.init;
+  document.getElementById('bgvBody').innerHTML=`
+    <div style="display:flex;align-items:center;gap:14px;background:var(--sage-light);border-radius:12px;padding:14px 16px;margin-bottom:16px">
+      <div style="width:44px;height:44px;border-radius:12px;background:var(--sage);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.3rem">🛡️</div>
+      <div><div style="font-weight:700;color:var(--sage-dark)">Fully Verified</div><div style="font-size:.78rem;color:var(--text-mid)">All checks cleared · Mombo Trust Score 98/100</div></div>
+    </div>
+    ${[['Police verification',b.bgv.police],['Aadhaar / ID',b.bgv.aadhaar],['Address proof',b.bgv.address],['Registered police station',b.bgv.police_station],['Criminal record check',b.bgv.criminal],['Training & certification',b.bgv.training]]
+      .map(r=>`<div class="bgv-line" style="justify-content:space-between;border-bottom:1px solid var(--border-soft)"><span style="display:flex;align-items:center;gap:9px"><span class="bgv-check">✓</span>${r[0]}</span><b style="color:var(--navy);font-size:.83rem">${r[1]}</b></div>`).join('')}
+    <button class="btn btn-ghost btn-sm" style="width:100%;margin-top:16px" onclick="showToast('Report downloaded as PDF')">⬇️ Download full report (PDF)</button>`;
+  openModal('bgvModal');
+}
+
+/* ════════ RATING ════════ */
+function openRate(i){activeRateId=i;rating=0;document.getElementById('rateName').textContent='How was your visit with '+bookings[i].comp.name+'?';document.getElementById('rateText').value='';setRating(0);openModal('rateModal');}
+function setRating(v){rating=v;document.querySelectorAll('#rateStars .rate-star').forEach(s=>s.classList.toggle('on',parseInt(s.dataset.v)<=v));}
+function submitRating(){
+  if(rating===0){showToast('Please select a star rating');return;}
+  const b=bookings[activeRateId];
+  b.rated=rating;
+  b.feedback=document.getElementById('rateText').value||'Thank you, '+b.comp.name+'!';
+  renderBookings();
+  closeModal('rateModal');
+  showToast('Thanks for rating '+b.comp.name+'! ★'.repeat(1));
+}
+
+/* ════════ WALLET ════════ */
+function renderTxns(){
+  document.getElementById('txnList').innerHTML=txns.map((t,i)=>`
+    <div class="txn">
+      <div class="txn-ic" style="background:${t.bg}">${t.icon}</div>
+      <div class="txn-main"><div class="txn-t">${t.t}</div><div class="txn-d">${t.d}</div></div>
+      <div><div class="txn-amt ${t.dir}">${t.dir==='in'?'+':'−'}₹${t.amt.toLocaleString('en-IN')}</div>
+      ${t.receipt?`<span class="txn-receipt" onclick="openReceipt(${i})">View receipt →</span>`:''}</div>
+    </div>`).join('');
+}
+function updWallet(){
+  const f='₹'+wallet.toLocaleString('en-IN');
+  document.getElementById('walletBig').textContent=f;
+  document.getElementById('tbWallet').textContent=f;
+  document.getElementById('wdAvail').textContent=f;
+}
+let pendingAmt=1000;
+function setAmt(el,v){document.querySelectorAll('.quick-amt').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');document.getElementById('addAmt').value=v;pendingAmt=v;}
+function clearAmtSel(){document.querySelectorAll('.quick-amt').forEach(x=>x.classList.remove('sel'));pendingAmt=parseInt(document.getElementById('addAmt').value)||0;}
+function addMoney(){
+  const amt=parseInt(document.getElementById('addAmt').value)||0;
+  if(amt<=0){showToast('Enter a valid amount');return;}
+  wallet+=amt;updWallet();
+  txns.unshift({t:'Wallet top-up',d:new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})+' · UPI',amt:amt,dir:'in',icon:'⬆️',bg:'var(--sage-light)'});
+  renderTxns();closeModal('addModal');showToast('₹'+amt.toLocaleString('en-IN')+' added to wallet ✓');
+}
+function withdrawMoney(){
+  const amt=parseInt(document.getElementById('wdAmt').value)||0;
+  if(amt<=0){showToast('Enter a valid amount');return;}
+  if(amt>wallet){showToast('Amount exceeds available balance');return;}
+  wallet-=amt;updWallet();
+  txns.unshift({t:'Withdrawal to HDFC ····8842',d:new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})+' · Bank',amt:amt,dir:'out',icon:'🏦',bg:'var(--navy-light)'});
+  renderTxns();closeModal('withdrawModal');document.getElementById('wdAmt').value='';showToast('₹'+amt.toLocaleString('en-IN')+' withdrawn to your bank ✓');
+}
+function openReceipt(i){
+  const r=txns[i].receipt;
+  document.getElementById('receiptBody').innerHTML=`
+    <div class="rcpt-head"><div style="font-family:var(--font-d);font-size:1.2rem;color:var(--teal)">Mombo<span style="color:var(--gold)">.</span></div><div style="font-size:.78rem;color:var(--text-light);margin-top:2px">${r.vendor}</div><div style="font-size:.74rem;color:var(--text-light)">${r.date} · Paid by ${r.comp}</div></div>
+    ${r.items.filter(x=>x[1]).map(x=>`<div class="rcpt-row"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}
+    <div class="rcpt-row rcpt-total"><span>Total</span><span>₹${r.total}</span></div>
+    <div style="text-align:center;font-size:.74rem;color:var(--text-light);margin-top:14px">Deducted from wallet · GST invoice available</div>
+    <button class="btn btn-ghost btn-sm" style="width:100%;margin-top:14px" onclick="showToast('Receipt downloaded')">⬇️ Download receipt</button>`;
+  openModal('receiptModal');
+}
+function changePlan(name){showToast(name==='Premium'?'Redirecting to upgrade to Premium…':'Switching you to '+name+' plan…');}
+
+/* ════════ PROFILE ════════ */
+function toggleEdit(){
+  document.getElementById('profileView').classList.toggle('hidden');
+  document.getElementById('profileEdit').classList.toggle('hidden');
+  const b=document.getElementById('editToggle');
+  b.textContent=b.textContent==='Edit'?'Viewing':'Edit';
+  if(b.textContent==='Viewing')b.textContent='Edit';
+}
+function saveProfile(){toggleEdit();showToast('Profile updated successfully ✓');}
+function checkStrength(){
+  const v=document.getElementById('newPass').value;
+  let s=0;if(v.length>=8)s++;if(/[A-Z]/.test(v))s++;if(/[0-9]/.test(v))s++;if(/[^A-Za-z0-9]/.test(v))s++;
+  const pct=[0,25,55,80,100][s];
+  const col=s<=1?'var(--coral)':s===2?'var(--gold)':s===3?'#7BBF6A':'var(--sage)';
+  const txt=v===''?'Password strength':['Too weak','Weak','Fair','Good','Strong'][s];
+  document.getElementById('strengthFill').style.width=pct+'%';
+  document.getElementById('strengthFill').style.background=col;
+  document.getElementById('strengthTxt').textContent=txt;
+}
+function changePassword(){
+  const c=document.getElementById('curPass').value,n=document.getElementById('newPass').value,cf=document.getElementById('confPass').value;
+  if(!c||!n||!cf){showToast('Please fill all password fields');return;}
+  if(n.length<8){showToast('New password must be 8+ characters');return;}
+  if(n!==cf){showToast('New passwords do not match');return;}
+  document.getElementById('curPass').value='';document.getElementById('newPass').value='';document.getElementById('confPass').value='';checkStrength();
+  showToast('Password updated successfully ✓');
+}
+
+/* ════════ SUPPORT ════════ */
+function renderTickets(){
+  document.getElementById('ticketList').innerHTML=tickets.map(t=>`
+    <div class="ticket"><span class="ticket-id">${t.id}</span>
+      <div class="ticket-main"><div class="ticket-t">${t.t}</div><div class="ticket-d">${t.d}</div></div>
+      <span class="pill pill-${t.status}"><span class="pill-dot"></span>${t.stxt}</span></div>`).join('');
+}
+function renderFaqs(){
+  document.getElementById('faqList').innerHTML=faqs.map((f,i)=>`
+    <div class="faq">
+      <button class="faq-q" onclick="toggleFaq(${i})" id="faqq-${i}">${f[0]}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+      <div class="faq-a" id="faqa-${i}">${f[1]}</div>
+    </div>`).join('');
+}
+function toggleFaq(i){document.getElementById('faqa-'+i).classList.toggle('open');document.getElementById('faqq-'+i).classList.toggle('open');}
+function submitQuery(){
+  const subj=document.getElementById('qSubj').value||document.getElementById('qCat').value;
+  const id='TKT-'+(780+Math.floor(Math.random()*99));
+  tickets.unshift({id:id,t:subj,d:'Raised just now · Open',status:'gold',stxt:'Open'});
+  renderTickets();document.getElementById('qSubj').value='';document.getElementById('qDesc').value='';
+  closeModal('queryModal');showToast('Query raised — '+id+'. We\'ll respond within 1 hour.');
+}
+
+/* ════════ MODALS / TOAST ════════ */
+function openModal(id){document.getElementById(id).classList.add('active');}
+function closeModal(id){document.getElementById(id).classList.remove('active');}
+document.querySelectorAll('.modal-bg').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('active');}));
+let toastT;
+function showToast(msg){clearTimeout(toastT);document.getElementById('toastMsg').textContent=msg;const t=document.getElementById('toast');t.classList.add('show');toastT=setTimeout(()=>t.classList.remove('show'),3200);}
+
+/* ════════ INIT ════════ */
+function renderAll(){renderBookings();renderTxns();renderTickets();renderFaqs();updWallet();}
+document.getElementById('careDate').value=new Date(Date.now()+86400000).toISOString().split('T')[0];
+updEstimate();
+
+/* ════════ INIT — runs after all functions are defined ════════ */
+// Auth guard: redirect to login if no token
+if(!localStorage.getItem('mombo_token')){
+  window.location.href='mombo_login.html';
+} else {
+  // Remove auth screen from DOM entirely so it can't affect layout
+  const authScreen = document.getElementById('authScreen');
+  if(authScreen) authScreen.remove();
+
+  // Show app shell
+  const appEl = document.getElementById('app');
+  if(appEl){
+    appEl.classList.add('active');
+    renderAll();
+  }
+
+  // Populate sidebar with logged-in user's name
+  const name = localStorage.getItem('mombo_name');
+  if(name){
+    const initials = name.split(' ').map(n=>n[0]).join('').toUpperCase().slice(0,2);
+    const nameEl   = document.getElementById('sbUserName');
+    const avatarEl = document.getElementById('sbAvatar');
+    if(nameEl)   nameEl.textContent   = name;
+    if(avatarEl) avatarEl.textContent = initials;
+  }
+}
+</script>
+</body>
+</html>

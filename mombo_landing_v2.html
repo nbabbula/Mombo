@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mombo Companion Care — Trusted Care, When You Can't Be There</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal:        #0D9E8C;
+  --teal-dark:   #097A6C;
+  --teal-light:  #E4F7F5;
+  --teal-mid:    #A8DDD8;
+  --navy:        #1B3A5C;
+  --navy-light:  #EBF0F6;
+  --gold:        #E8861A;
+  --gold-light:  #FEF0E0;
+  --gold-mid:    #F5C98C;
+  --coral:       #E05C4B;
+  --coral-light: #FDECEA;
+  --sage:        #5B8A6F;
+  --sage-light:  #EAF3ED;
+  --cream:       #FDFAF5;
+  --off-white:   #F7FDFC;
+  --white:       #FFFFFF;
+  --text:        #1A2B3C;
+  --text-mid:    #4A5568;
+  --text-light:  #7A8899;
+  --border:      #E0EEEB;
+  --r-sm: 10px; --r-md: 16px; --r-lg: 24px; --r-xl: 36px;
+  --font-d: 'DM Serif Display', Georgia, serif;
+  --font-b: 'DM Sans', system-ui, sans-serif;
+  --sh-sm: 0 2px 14px rgba(13,158,140,.09);
+  --sh-md: 0 6px 28px rgba(13,158,140,.13);
+  --sh-lg: 0 16px 56px rgba(27,58,92,.13);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-b); background: var(--off-white); color: var(--text); line-height: 1.65; overflow-x: hidden; }
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--teal-light); }
+::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 3px; }
+/* ─── UTILS ─── */
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+.sec { padding: 90px 0; }
+.sec-alt { background: var(--cream); }
+.tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 600; letter-spacing: .11em; text-transform: uppercase;
+  color: var(--teal); background: var(--teal-light);
+  padding: 5px 14px; border-radius: 50px; border: 1px solid var(--teal-mid);
+}
+.tag-gold { color: #9A5500; background: var(--gold-light); border-color: var(--gold-mid); }
+.tag-navy { color: var(--navy); background: var(--navy-light); border-color: #BDD0E6; }
+.tag-coral { color: #8A2315; background: var(--coral-light); border-color: #F0A89E; }
+.tag-sage { color: #2D5C40; background: var(--sage-light); border-color: #A8CEB5; }
+h2.sh {
+  font-family: var(--font-d); font-size: clamp(1.9rem,3.2vw,2.75rem);
+  color: var(--navy); line-height: 1.18; margin: 14px 0 12px;
+}
+p.sb { font-size: 1.05rem; color: var(--text-mid); max-width: 560px; line-height: 1.72; font-weight: 300; }
+.ctr { text-align: center; }
+.ctr .sb { margin: 0 auto; }
+
+/* ─── NAV ─── */
+nav {
+  position: sticky; top: 0; z-index: 200;
+  background: rgba(255,255,255,.96); backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-in {
+  max-width: 100%; margin: 0; padding: 0 28px 0 0;
+  display: flex; align-items: center; justify-content: space-between; height: 70px;
+}
+.nav-in > a { display: flex; align-items: center; }
+.logo-img { height: 150px; width: auto; object-fit: contain; background: transparent; display: inline-block; padding: 20px; border-radius: 6px; }
+/* Hide any existing embedded data-URI logos (we'll add local image files below) */
+.nav-in img[src^="data:"] { display: none; }
+.foot-brand img[src^="data:"] { display: none; }
+/* Ensure footer logo has a white background too */
+.logo-img-footer { background: #fff; display: inline-block; padding: 4px; border-radius: 6px; }
+.nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+.nav-links a { font-size: .9rem; font-weight: 500; color: var(--text-mid); text-decoration: none; transition: color .2s; }
+.nav-links a:hover { color: var(--teal); }
+.nav-cta {
+  background: var(--teal) !important; color: white !important;
+  padding: 9px 22px; border-radius: 50px;
+  font-weight: 600 !important; box-shadow: 0 4px 14px rgba(13,158,140,.32);
+  transition: all .2s !important;
+}
+.nav-cta:hover { background: var(--teal-dark) !important; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(13,158,140,.42) !important; }
+
+/* ─── BUTTONS ─── */
+.btn {
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 14px 28px; border-radius: 50px;
+  font-size: .95rem; font-weight: 600; font-family: var(--font-b);
+  text-decoration: none; border: none; cursor: pointer; transition: all .22s;
+}
+.btn-primary { background: var(--teal); color: white; box-shadow: 0 5px 20px rgba(13,158,140,.38); }
+.btn-primary:hover { background: var(--teal-dark); transform: translateY(-2px); box-shadow: 0 9px 28px rgba(13,158,140,.48); }
+.btn-wa { background: #25D366; color: white; box-shadow: 0 5px 18px rgba(37,211,102,.32); }
+.btn-wa:hover { background: #1db954; transform: translateY(-2px); }
+.btn-ghost { background: transparent; color: var(--navy); border: 2px solid var(--border); }
+.btn-ghost:hover { border-color: var(--teal); color: var(--teal); }
+.btn-navy { background: var(--navy); color: white; box-shadow: 0 5px 18px rgba(27,58,92,.28); }
+.btn-navy:hover { background: #142D48; transform: translateY(-2px); }
+
+/* ─── HERO ─── */
+.hero {
+  background: linear-gradient(155deg, #EFF9F7 0%, #F5FBFA 45%, #FEF8F0 100%);
+  padding: 80px 0 72px; overflow: hidden; position: relative;
+}
+.hero::before {
+  content: ''; position: absolute; top: -120px; right: -120px;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(13,158,140,.07) 0%, transparent 60%);
+  pointer-events: none;
+}
+.hero::after {
+  content: ''; position: absolute; bottom: -80px; left: 20%;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(232,134,26,.05) 0%, transparent 60%);
+  pointer-events: none;
+}
+.hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; position: relative; z-index: 1; }
+.hero-eyebrow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+.hero-title { font-family: var(--font-d); font-size: clamp(2.3rem,4.2vw,3.5rem); color: var(--navy); line-height: 1.11; margin-bottom: 20px; }
+.hero-title em { color: var(--teal); font-style: italic; }
+.hero-body { font-size: 1.08rem; color: var(--text-mid); font-weight: 300; line-height: 1.78; max-width: 470px; margin-bottom: 36px; }
+.hero-btns { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 44px; }
+.hero-trust { display: flex; flex-wrap: wrap; gap: 18px; }
+.tc { display: flex; align-items: center; gap: 7px; font-size: .82rem; font-weight: 500; color: var(--text-mid); }
+.tc-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); flex-shrink: 0; }
+
+/* Hero illustration */
+.hero-vis { position: relative; }
+.hero-scene-card {
+  background: white; border-radius: var(--r-xl); overflow: hidden;
+  box-shadow: var(--sh-lg); border: 1px solid rgba(13,158,140,.1);
+}
+.hero-scene-svg { width: 100%; display: block; }
+
+/* Floating badges */
+.fbadge {
+  position: absolute; background: white; border-radius: var(--r-md);
+  padding: 11px 15px; box-shadow: var(--sh-md);
+  display: flex; align-items: center; gap: 10px;
+  border: 1px solid var(--border);
+}
+.fb1 { top: 65px; right: -20px; animation: floatA 4s ease-in-out infinite; }
+.fb2 { bottom: 32px; right: -22px; animation: floatB 4.5s ease-in-out infinite; }
+.fb3 { bottom: 32px; left: -22px; animation: floatA 3.8s ease-in-out infinite .6s; }
+@keyframes floatA { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-9px)} }
+@keyframes floatB { 0%,100%{transform:translateY(0)} 50%{transform:translateY(8px)} }
+.fb-ico { font-size: 1.35rem; }
+.fb-t { font-size: .78rem; font-weight: 700; color: var(--navy); }
+.fb-s { font-size: .7rem; color: var(--text-light); }
+
+/* ─── STATS ─── */
+.stats-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; margin-top: 52px; }
+.sc {
+  background: white; border: 1px solid var(--border); border-radius: var(--r-md);
+  padding: 30px 22px; text-align: center; position: relative; overflow: hidden;
+  transition: box-shadow .2s, transform .2s;
+}
+.sc::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background: linear-gradient(90deg, var(--teal), #0FBF9F); }
+.sc:hover { box-shadow: var(--sh-md); transform: translateY(-3px); }
+.sc-n { font-family: var(--font-d); font-size: 2.5rem; color: var(--teal); line-height: 1; margin-bottom: 7px; }
+.sc-l { font-size: .83rem; color: var(--text-mid); font-weight: 500; line-height: 1.45; }
+
+/* ─── HOW IT WORKS ─── */
+.steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 0; position: relative; margin-top: 52px; }
+.steps::before {
+  content:''; position:absolute; top: 44px; left: 12.5%; right: 12.5%;
+  height: 2px; background: linear-gradient(90deg, var(--teal-mid), var(--teal), var(--teal-mid));
+  z-index: 0;
+}
+.step { display:flex; flex-direction:column; align-items:center; text-align:center; padding:0 16px; position:relative; z-index:1; }
+.step-ring {
+  width: 88px; height: 88px; border-radius: 50%;
+  background: white; border: 3px solid var(--teal);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  margin-bottom: 20px; box-shadow: 0 4px 18px rgba(13,158,140,.14);
+  transition: all .25s;
+}
+.step:hover .step-ring { background: var(--teal); transform: scale(1.07); box-shadow: 0 8px 26px rgba(13,158,140,.32); }
+.step-ico { font-size: 1.6rem; }
+.step-nb { font-size: .62rem; font-weight: 700; letter-spacing: .1em; color: var(--teal); text-transform: uppercase; margin-top: 2px; transition: color .25s; }
+.step:hover .step-nb { color: rgba(255,255,255,.7); }
+.step:hover .step-ico { filter: brightness(0) invert(1); }
+.step-t { font-weight: 700; color: var(--navy); font-size: .98rem; margin-bottom: 8px; }
+.step-b { font-size: .85rem; color: var(--text-mid); line-height: 1.62; }
+
+/* ─── SERVICES ─── */
+.svc-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; margin-top: 52px; }
+.svc-card {
+  background: white; border: 1px solid var(--border); border-radius: var(--r-md);
+  padding: 28px 24px; transition: all .25s; position: relative; overflow: hidden;
+}
+.svc-card::after { content:''; position:absolute; bottom:0; left:0; right:0; height:3px; background:var(--teal); transform:scaleX(0); transform-origin:left; transition:transform .3s; }
+.svc-card:hover { box-shadow: var(--sh-md); transform: translateY(-4px); border-color: var(--teal-mid); }
+.svc-card:hover::after { transform: scaleX(1); }
+.svc-ico { width: 52px; height: 52px; border-radius: var(--r-sm); display:flex; align-items:center; justify-content:center; font-size:1.6rem; margin-bottom:16px; }
+.ic-teal { background: var(--teal-light); }
+.ic-gold { background: var(--gold-light); }
+.ic-navy { background: var(--navy-light); }
+.ic-sage { background: var(--sage-light); }
+.ic-coral { background: var(--coral-light); }
+.ic-lavender { background: #F0EEFF; }
+.svc-t { font-weight: 700; color: var(--navy); font-size: 1rem; margin-bottom: 10px; }
+.svc-b { font-size: .85rem; color: var(--text-mid); line-height: 1.65; }
+.svc-chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:14px; }
+.chip { font-size:.72rem; font-weight:500; background:var(--teal-light); color:var(--teal-dark); padding:3px 10px; border-radius:50px; }
+
+/* ─── TRUST / WHY US ─── */
+.trust-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 52px; align-items: center; margin-top: 52px; }
+.trust-items { display:flex; flex-direction:column; gap:20px; }
+.ti {
+  display:flex; gap:16px; align-items:flex-start;
+  padding: 22px 20px; background: white;
+  border-radius: var(--r-md); border: 1px solid var(--border); transition: all .2s;
+}
+.ti:hover { border-color: var(--teal-mid); box-shadow: var(--sh-sm); }
+.ti-ico { width:46px; height:46px; border-radius:var(--r-sm); display:flex; align-items:center; justify-content:center; font-size:1.3rem; flex-shrink:0; }
+.ti-t { font-weight:700; color:var(--navy); font-size:.97rem; margin-bottom:5px; }
+.ti-b { font-size:.85rem; color:var(--text-mid); line-height:1.62; }
+
+.trust-vis {
+  position: relative;
+  background: linear-gradient(140deg, var(--teal-light) 0%, white 100%);
+  border-radius: var(--r-xl); padding: 36px;
+  border: 1px solid var(--teal-mid);
+}
+.qblock {
+  background: white; border-radius: var(--r-md); padding: 26px 24px;
+  box-shadow: var(--sh-sm); border-left: 4px solid var(--teal); margin-bottom: 18px;
+}
+.qblock-gold { border-left-color: var(--gold); }
+.qstars { color: #F5A623; font-size: .95rem; letter-spacing: 2px; margin-bottom: 8px; }
+.qt { font-family: var(--font-d); font-size: 1.05rem; color: var(--navy); font-style: italic; line-height: 1.55; margin-bottom: 12px; }
+.qa { font-size: .8rem; color: var(--text-mid); font-weight: 600; }
+.stat-pill {
+  background: var(--teal); border-radius: var(--r-md); padding: 20px 22px;
+  display:flex; gap:16px; align-items:center;
+}
+.sp-n { font-family: var(--font-d); font-size: 2.2rem; color: white; line-height: 1; }
+.sp-l strong { color: white; display:block; font-size:.95rem; }
+.sp-l { font-size:.82rem; color: rgba(255,255,255,.75); }
+
+/* ─── SEGMENTS ─── */
+.seg-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:52px; }
+.seg-card { background:white; border-radius:var(--r-md); border:1px solid var(--border); padding:28px 22px; transition:all .25s; }
+.seg-card:hover { border-color:var(--teal-mid); box-shadow:var(--sh-md); transform:translateY(-3px); }
+.seg-ico { font-size:2.2rem; margin-bottom:14px; }
+.seg-t { font-weight:700; color:var(--navy); font-size:1.02rem; margin-bottom:8px; }
+.seg-b { font-size:.86rem; color:var(--text-mid); line-height:1.65; }
+.seg-hl { display:inline-block; margin-top:12px; font-size:.75rem; font-weight:600; color:var(--teal-dark); background:var(--teal-light); padding:3px 12px; border-radius:50px; }
+
+/* ─── COMPANIONS ─── */
+.comp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 52px; align-items: center; margin-top: 52px; }
+.comp-badges { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.comp-badge {
+  background: white; border: 1px solid var(--border); border-radius: var(--r-md);
+  padding: 22px 18px; text-align: center; transition: all .2s;
+}
+.comp-badge:hover { border-color: var(--teal-mid); box-shadow: var(--sh-sm); transform: translateY(-2px); }
+.comp-badge-ico { font-size: 2rem; margin-bottom: 10px; }
+.comp-badge-t { font-weight: 700; color: var(--navy); font-size: .9rem; margin-bottom: 6px; }
+.comp-badge-b { font-size: .78rem; color: var(--text-mid); line-height: 1.55; }
+.lang-chips { display:flex; flex-wrap:wrap; gap:7px; margin-top:18px; }
+.lang-chip { font-size:.8rem; font-weight:500; padding:5px 14px; border-radius:50px; background:var(--navy-light); color:var(--navy); border:1px solid #BDD0E6; }
+
+/* ─── PRICING ─── */
+.price-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:52px; align-items:start; }
+.pc {
+  background:white; border:1.5px solid var(--border); border-radius:var(--r-lg);
+  padding:32px 26px; transition:all .25s; position:relative;
+}
+.pc:hover { box-shadow:var(--sh-lg); transform:translateY(-4px); }
+.pc-feat { border-color: var(--teal); box-shadow: 0 8px 38px rgba(13,158,140,.18); }
+.pc-badge { position:absolute; top:-13px; left:50%; transform:translateX(-50%); background:var(--teal); color:white; font-size:.7rem; font-weight:700; letter-spacing:.08em; padding:5px 16px; border-radius:50px; white-space:nowrap; }
+.pc-name { font-weight:700; color:var(--navy); font-size:1rem; margin-bottom:8px; }
+.pc-amt { font-family:var(--font-d); font-size:2.35rem; color:var(--teal); line-height:1; margin-bottom:4px; }
+.pc-amt-sub { display:block; font-size:0.75em; color:inherit; margin-top:6px; }
+.pc-per { font-size:.82rem; color:var(--text-light); margin-bottom:20px; }
+.pc-div { height:1px; background:var(--border); margin:20px 0; }
+.pc-list { list-style:none; display:flex; flex-direction:column; gap:10px; }
+.pc-list li { display:flex; align-items:flex-start; gap:10px; font-size:.86rem; color:var(--text-mid); line-height:1.5; }
+.pc-list li::before { content:'✓'; color:var(--teal); font-weight:700; flex-shrink:0; margin-top:1px; }
+.pc-cta { display:block; margin-top:24px; text-align:center; padding:12px; border-radius:50px; font-weight:600; font-size:.9rem; text-decoration:none; transition:all .2s; }
+.pc-out { border:2px solid var(--teal); color:var(--teal); background:transparent; }
+.pc-out:hover { background:var(--teal); color:white; }
+.pc-sol { background:var(--teal); color:white; box-shadow:0 4px 16px rgba(13,158,140,.32); }
+.pc-sol:hover { background:var(--teal-dark); }
+
+/* ─── CTA SECTION ─── */
+.cta-sec {
+  background: linear-gradient(135deg, var(--navy) 0%, #1E3F64 55%, #172F4E 100%);
+  padding: 90px 0; position: relative; overflow: hidden;
+}
+.cta-sec::before { content:''; position:absolute; top:-100px; left:-100px; width:500px; height:500px; background:radial-gradient(circle, rgba(13,158,140,.14) 0%, transparent 60%); }
+.cta-sec::after { content:''; position:absolute; bottom:-80px; right:-80px; width:420px; height:420px; background:radial-gradient(circle, rgba(232,134,26,.11) 0%, transparent 60%); }
+.cta-in { text-align:center; position:relative; z-index:1; }
+.cta-t { font-family:var(--font-d); font-size:clamp(1.9rem,3.2vw,2.9rem); color:white; line-height:1.18; margin:14px 0 16px; }
+.cta-t em { color: #72EAE0; font-style:italic; }
+.cta-s { font-size:1rem; color:rgba(255,255,255,.62); font-weight:300; max-width:480px; margin:0 auto 40px; }
+.cta-btns { display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin-bottom:44px; }
+.cc-grid { display:flex; flex-wrap:wrap; gap:14px; justify-content:center; }
+.cc {
+  background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.16);
+  border-radius:var(--r-md); padding:15px 22px;
+  display:flex; align-items:center; gap:12px;
+  color:white; text-decoration:none; transition:all .2s; font-size:.88rem;
+}
+.cc:hover { background:rgba(255,255,255,.16); transform:translateY(-2px); }
+.cc-ico { font-size:1.25rem; }
+.cc-lbl { font-size:.7rem; color:rgba(255,255,255,.5); display:block; }
+.cc-val { font-weight:600; font-size:.9rem; }
+
+/* ─── FOOTER ─── */
+footer { background: #0F1C2D; padding: 52px 0 32px; color:rgba(255,255,255,.55); }
+.foot-in { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:48px; margin-bottom:40px; }
+.foot-brand .logo-img-footer { height: 36px; width: auto; filter: brightness(0) invert(1) sepia(0.2) hue-rotate(165deg) saturate(0.8); margin-bottom: 14px; display:block; }
+.foot-tag { font-size:.85rem; color:rgba(255,255,255,.4); line-height:1.65; max-width:230px; margin-top:8px; }
+.fcol-t { font-size:.75rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.85); margin-bottom:16px; }
+.flinks { list-style:none; display:flex; flex-direction:column; gap:8px; }
+.flinks a { color:rgba(255,255,255,.45); text-decoration:none; font-size:.87rem; transition:color .2s; }
+.flinks a:hover { color:#72EAE0; }
+.foot-bot { border-top:1px solid rgba(255,255,255,.08); padding-top:24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+.fc { font-size:.8rem; color:rgba(255,255,255,.28); }
+.fl { display:flex; gap:20px; }
+.fl a { font-size:.8rem; color:rgba(255,255,255,.28); text-decoration:none; transition:color .2s; }
+.fl a:hover { color:rgba(255,255,255,.55); }
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.6} }
+@keyframes slideRight { from{width:0} to{width:100%} }
+@keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+@keyframes heartbeat { 0%,100%{transform:scale(1)} 30%{transform:scale(1.12)} 60%{transform:scale(.95)} }
+.fu { animation: fadeUp .6s ease both; }
+.d1{animation-delay:.1s} .d2{animation-delay:.22s} .d3{animation-delay:.34s} .d4{animation-delay:.46s}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr} .hero-vis{display:none}
+  .stats-row{grid-template-columns:1fr 1fr}
+  .svc-grid{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr} .steps::before{display:none}
+  .trust-grid,.comp-grid{grid-template-columns:1fr}
+  .seg-grid{grid-template-columns:1fr 1fr}
+  .price-grid{grid-template-columns:1fr}
+  .foot-in{grid-template-columns:1fr 1fr}
+  .nav-links{display:none}
+}
+@media(max-width:600px){
+  .stats-row{grid-template-columns:1fr}
+  .svc-grid{grid-template-columns:1fr}
+  .seg-grid{grid-template-columns:1fr}
+  .foot-in{grid-template-columns:1fr}
+  .hero-btns{flex-direction:column}
+  .comp-badges{grid-template-columns:1fr}
+}
+
+/* ─── SCROLL REVEAL ─── */
+.reveal { opacity:0; transform:translateY(20px); transition:opacity .55s ease, transform .55s ease; }
+.reveal.vis { opacity:1; transform:translateY(0); }
+
+/* ─── ANIMATED COUNTER ─── */
+.count-anim { display:inline-block; }
+
+/* ─── LANGUAGE TICKER ─── */
+@keyframes ticker { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+.ticker-track { display:flex; gap:40px; animation:ticker 18s linear infinite; white-space:nowrap; }
+.ticker-wrap { overflow:hidden; padding: 14px 0; }
+
+/* ─── WAVE DIVIDER ─── */
+.wave-top svg, .wave-bot svg { display:block; width:100%; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-in">
+    <a href="#"><img src="Gemini_Generated_Image_wxsnrmwxsnrmwxsn-Picsart-BackgroundRemover.png" alt="Mombo Logo" class="logo-img"></a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#how-it-works">How It Works</a></li>
+      <li><a href="#companions">Our Companions</a></li>
+      <li><a href="#why-us">Why Mombo</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#contact" class="nav-cta" onclick="window.location.href='mombo_login.html';return false;">Get Care Now</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-eyebrow fu">
+          <span class="tag">🇮🇳 Made for Indian Families</span>
+          <span class="tag tag-gold">✦ COMPANION CARE</span>
+        </div>
+        <h1 class="hero-title fu d1">
+          Trusted Care,<br>
+          <em>When You Can't<br>Be There.</em>
+        </h1>
+        <p class="hero-body fu d2">
+          Mombo connects your family with professionally trained, police-verified care companions — for elderly parents, hospital visits, daily errands, and everything in between. Because your loved ones deserve more than just help.
+        </p>
+        <div class="hero-btns fu d3">
+          <a href="mailto:contact@mombo.in" class="btn btn-primary">📧 Email Us</a>
+          <a href="https://wa.me/919800000000?text=Hi%20Mombo%2C%20I%20need%20care%20support%20for%20my%20family" class="btn btn-wa" target="_blank">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            WhatsApp Us
+          </a>
+          <a href="tel:+919800000000" class="btn btn-ghost">📞 Call Us</a>
+        </div>
+        <div class="hero-trust fu d4">
+          <div class="tc"><div class="tc-dot"></div> Police-verified companions</div>
+          <div class="tc"><div class="tc-dot"></div> 2-hr response SLA</div>
+          <div class="tc"><div class="tc-dot"></div> Live GPS tracking</div>
+        </div>
+      </div>
+
+      <!-- Hero illustration - Indian household scene -->
+      <div class="hero-vis fu d2">
+        <div class="hero-scene-card">
+          <svg viewBox="0 0 520 390" xmlns="http://www.w3.org/2000/svg" class="hero-scene-svg">
+            <!-- Room background - warm cream -->
+            <rect width="520" height="390" fill="#FDF8F0"/>
+            <!-- Wall -->
+            <rect width="520" height="240" fill="#F5EFE4"/>
+            <!-- Floor -->
+            <rect y="240" width="520" height="150" fill="#E8DDD0"/>
+            <!-- Floor pattern -->
+            <rect y="240" width="520" height="4" fill="#D4C8B8"/>
+            <!-- Window -->
+            <rect x="340" y="30" width="120" height="90" rx="6" fill="#D0EAF5" stroke="#B8D4E8" stroke-width="1.5"/>
+            <line x1="400" y1="30" x2="400" y2="120" stroke="#B8D4E8" stroke-width="1.5"/>
+            <line x1="340" y1="75" x2="460" y2="75" stroke="#B8D4E8" stroke-width="1.5"/>
+            <!-- Curtain left -->
+            <path d="M 340 28 Q 320 75 335 120" stroke="#E8A87C" stroke-width="8" fill="none" stroke-linecap="round"/>
+            <!-- Curtain right -->
+            <path d="M 460 28 Q 480 75 465 120" stroke="#E8A87C" stroke-width="8" fill="none" stroke-linecap="round"/>
+            <!-- Plant pot -->
+            <ellipse cx="478" cy="242" rx="18" ry="6" fill="#C4A882"/>
+            <rect x="462" y="200" width="32" height="44" rx="4" fill="#D4B990"/>
+            <path d="M 478 200 Q 462 170 450 155" stroke="#5B8A6F" stroke-width="3" fill="none"/>
+            <ellipse cx="450" cy="152" rx="12" ry="9" fill="#5B8A6F" transform="rotate(-20 450 152)"/>
+            <path d="M 478 190 Q 492 168 502 160" stroke="#5B8A6F" stroke-width="3" fill="none"/>
+            <ellipse cx="504" cy="157" rx="11" ry="8" fill="#6A9E7F" transform="rotate(15 504 157)"/>
+            <path d="M 478 185 Q 470 162 468 148" stroke="#4A7860" stroke-width="2.5" fill="none"/>
+            <ellipse cx="466" cy="144" rx="10" ry="8" fill="#5B8A6F" transform="rotate(-10 466 144)"/>
+            <!-- Photo frames on wall -->
+            <rect x="42" y="30" width="60" height="48" rx="3" fill="white" stroke="#D4C0A8" stroke-width="2"/>
+            <rect x="45" y="33" width="54" height="42" rx="2" fill="#B8D4C8"/>
+            <ellipse cx="72" cy="48" rx="10" ry="12" fill="#E8C4A0"/>
+            <ellipse cx="72" cy="42" rx="8" ry="8" fill="#C8905C"/>
+            <rect x="62" y="55" width="20" height="15" rx="2" fill="#D4956A"/>
+            <rect x="116" y="34" width="52" height="42" rx="3" fill="white" stroke="#D4C0A8" stroke-width="2"/>
+            <rect x="119" y="37" width="46" height="36" rx="2" fill="#E8D4C4"/>
+            <ellipse cx="142" cy="50" rx="8" ry="10" fill="#E8C4A0"/>
+            <ellipse cx="142" cy="44" rx="6" ry="6" fill="#C8905C"/>
+            <!-- Sofa -->
+            <rect x="40" y="195" width="280" height="75" rx="12" fill="#D4826A"/>
+            <rect x="40" y="180" width="280" height="30" rx="8" fill="#C47060"/>
+            <!-- Sofa cushion left -->
+            <rect x="50" y="185" width="90" height="60" rx="8" fill="#E89070"/>
+            <!-- Sofa cushion right -->
+            <rect x="220" y="185" width="90" height="60" rx="8" fill="#E89070"/>
+            <!-- Sofa back left arm -->
+            <rect x="30" y="175" width="25" height="95" rx="8" fill="#C47060"/>
+            <!-- Sofa back right arm -->
+            <rect x="305" y="175" width="25" height="95" rx="8" fill="#C47060"/>
+            <!-- Small table -->
+            <rect x="328" y="230" width="80" height="8" rx="4" fill="#C4A882"/>
+            <rect x="338" y="238" width="8" height="32" rx="4" fill="#B89870"/>
+            <rect x="390" y="238" width="8" height="32" rx="4" fill="#B89870"/>
+            <!-- Tea cup on table -->
+            <ellipse cx="370" cy="228" rx="12" ry="5" fill="#F5E8D0"/>
+            <rect x="358" y="220" width="24" height="10" rx="3" fill="white"/>
+            <path d="M 382 222 Q 390 225 382 228" stroke="#D4C0A8" stroke-width="1.5" fill="none"/>
+            <!-- Steam from tea -->
+            <path d="M 365 218 Q 362 212 365 206" stroke="rgba(200,200,200,0.6)" stroke-width="1.5" fill="none" stroke-linecap="round">
+              <animate attributeName="opacity" values="0.6;0;0.6" dur="2s" repeatCount="indefinite"/>
+              <animate attributeName="d" values="M 365 218 Q 362 212 365 206;M 365 218 Q 368 212 365 206;M 365 218 Q 362 212 365 206" dur="2s" repeatCount="indefinite"/>
+            </path>
+            <path d="M 372 217 Q 375 211 372 205" stroke="rgba(200,200,200,0.5)" stroke-width="1.5" fill="none" stroke-linecap="round">
+              <animate attributeName="opacity" values="0;0.5;0" dur="2s" begin="0.7s" repeatCount="indefinite"/>
+            </path>
+
+            <!-- ELDERLY WOMAN (sari) sitting left on sofa -->
+            <!-- Legs -->
+            <ellipse cx="115" cy="272" rx="18" ry="8" fill="#C8905C"/>
+            <!-- Sari body - sage green with gold border -->
+            <path d="M 88 200 Q 85 235 88 270 Q 105 275 140 270 Q 143 235 140 200 Z" fill="#5B8A6F"/>
+            <!-- Sari pallu drape -->
+            <path d="M 88 200 Q 100 195 120 198 Q 130 202 140 200" stroke="#4A7A5E" stroke-width="3" fill="none"/>
+            <!-- Gold border on sari -->
+            <path d="M 88 200 Q 85 235 88 270" stroke="#E8861A" stroke-width="2" fill="none"/>
+            <!-- Blouse -->
+            <ellipse cx="114" cy="205" rx="22" ry="18" fill="#8B5A4A"/>
+            <!-- Head -->
+            <ellipse cx="114" cy="175" rx="22" ry="24" fill="#C8905C"/>
+            <!-- White hair bun -->
+            <ellipse cx="114" cy="155" rx="14" ry="10" fill="#E8E0D8"/>
+            <ellipse cx="120" cy="153" rx="8" ry="6" fill="#D8D0C8"/>
+            <!-- Face details -->
+            <circle cx="107" cy="172" r="2.5" fill="#7A5038"/>
+            <circle cx="121" cy="172" r="2.5" fill="#7A5038"/>
+            <path d="M 108 182 Q 114 186 120 182" stroke="#8A5040" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <!-- Bindi -->
+            <circle cx="114" cy="163" r="3" fill="#E05C4B"/>
+            <!-- Neck & gold necklace -->
+            <rect x="107" y="192" width="14" height="12" rx="3" fill="#C8905C"/>
+            <path d="M 104 194 Q 114 200 124 194" stroke="#E8C44A" stroke-width="2" fill="none"/>
+            <!-- Left arm raised - holding tablet -->
+            <path d="M 92 210 Q 78 225 68 240" stroke="#C8905C" stroke-width="12" fill="none" stroke-linecap="round"/>
+            <!-- Right arm pointing at tablet -->
+            <path d="M 136 210 Q 148 218 156 228" stroke="#C8905C" stroke-width="12" fill="none" stroke-linecap="round"/>
+
+            <!-- TABLET -->
+            <rect x="62" y="228" width="84" height="58" rx="6" fill="#2C3E50" stroke="#445566" stroke-width="1"/>
+            <rect x="66" y="232" width="76" height="50" rx="4" fill="#3498DB"/>
+            <!-- Video call on tablet -->
+            <circle cx="104" cy="250" r="14" fill="#2ECC71"/>
+            <ellipse cx="104" cy="246" rx="8" ry="9" fill="#C8905C"/>
+            <rect x="96" y="254" width="16" height="10" rx="3" fill="#E8861A"/>
+            <text x="104" y="274" font-family="Arial" font-size="6" fill="white" text-anchor="middle">Son calling...</text>
+            <!-- Tablet home button -->
+            <circle cx="104" cy="284" r="3" fill="#445566"/>
+
+            <!-- COMPANION WOMAN (kurta) sitting right -->
+            <!-- Legs -->
+            <ellipse cx="210" cy="272" rx="18" ry="8" fill="#D4A882"/>
+            <!-- Kurta - navy blue -->
+            <path d="M 185 205 Q 182 238 185 270 Q 200 275 235 270 Q 238 238 235 205 Z" fill="#1B3A5C"/>
+            <!-- Churidar legs showing -->
+            <path d="M 185 255 Q 182 270 185 280" stroke="#2C4F7A" stroke-width="8" fill="none" stroke-linecap="round"/>
+            <path d="M 235 255 Q 238 270 235 280" stroke="#2C4F7A" stroke-width="8" fill="none" stroke-linecap="round"/>
+            <!-- Kurta neckline -->
+            <path d="M 198 205 Q 210 215 222 205" stroke="#0D9E8C" stroke-width="2" fill="none"/>
+            <!-- Head -->
+            <ellipse cx="210" cy="177" rx="23" ry="25" fill="#C89060"/>
+            <!-- Dark hair -->
+            <path d="M 188 172 Q 192 148 210 148 Q 228 148 232 172" fill="#2C1810"/>
+            <path d="M 188 172 Q 186 185 188 195" fill="#2C1810"/>
+            <path d="M 232 172 Q 234 185 232 195" fill="#2C1810"/>
+            <!-- Hair bun back -->
+            <ellipse cx="210" cy="152" rx="16" ry="8" fill="#2C1810"/>
+            <!-- Face -->
+            <circle cx="203" cy="175" r="2.5" fill="#5A3018"/>
+            <circle cx="217" cy="175" r="2.5" fill="#5A3018"/>
+            <path d="M 204 185 Q 210 189 216 185" stroke="#8A4030" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <!-- Smile -->
+            <path d="M 202 183 Q 210 189 218 183" stroke="#C87060" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <!-- Neck -->
+            <rect x="203" y="195" width="14" height="10" rx="3" fill="#C89060"/>
+            <!-- Right arm around/gesturing -->
+            <path d="M 185 215 Q 170 225 165 235" stroke="#C89060" stroke-width="11" fill="none" stroke-linecap="round"/>
+            <!-- Left arm pointing at screen -->
+            <path d="M 235 215 Q 248 220 255 228" stroke="#C89060" stroke-width="11" fill="none" stroke-linecap="round"/>
+
+            <!-- Mombo ID badge on companion -->
+            <rect x="195" y="218" width="30" height="20" rx="3" fill="white" stroke="#0D9E8C" stroke-width="1.5"/>
+            <rect x="197" y="220" width="26" height="6" rx="2" fill="#0D9E8C"/>
+            <text x="210" y="225" font-family="Arial" font-size="4" fill="white" text-anchor="middle" font-weight="bold">MOMBO</text>
+            <circle cx="206" cy="233" r="3" fill="#E8861A"/>
+            <rect x="211" y="230" width="10" height="2" rx="1" fill="#E0EEEB"/>
+            <rect x="211" y="234" width="8" height="2" rx="1" fill="#E0EEEB"/>
+
+            <!-- Teal accent line at bottom -->
+            <rect x="0" y="382" width="520" height="8" fill="#0D9E8C"/>
+
+            <!-- Animated heart near companion -->
+            <text x="255" y="198" font-family="Arial" font-size="16" fill="#E05C4B" text-anchor="middle" opacity="0.85">
+              ♥
+              <animate attributeName="opacity" values="0.85;0.3;0.85" dur="2.5s" repeatCount="indefinite"/>
+              <animateTransform attributeName="transform" type="translate" values="0,0;0,-4;0,0" dur="2.5s" repeatCount="indefinite"/>
+            </text>
+
+            <!-- Top label -->
+            <rect x="0" y="0" width="520" height="28" fill="rgba(13,158,140,0.9)"/>
+            <text x="260" y="18" font-family="Arial" font-size="11" font-weight="bold" fill="white" text-anchor="middle">Mombo companion visiting a family in Bengaluru</text>
+          </svg>
+        </div>
+        <div class="fbadge fb1">
+          <div class="fb-ico">✅</div>
+          <div><div class="fb-t">Police Verified</div><div class="fb-s">Every companion</div></div>
+        </div>
+        <div class="fbadge fb2">
+          <div class="fb-ico">⭐</div>
+          <div><div class="fb-t">94% Satisfaction</div><div class="fb-s">Families love us</div></div>
+        </div>
+        <div class="fbadge fb3">
+          <div class="fb-ico">📍</div>
+          <div><div class="fb-t">Live Tracking</div><div class="fb-s">Family always knows</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="sec" id="traction">
+  <div class="wrap">
+    <div class="ctr">
+      <span class="tag">Our Proof</span>
+      <h2 class="sh">Numbers That Speak<br>for Themselves</h2>
+      <p class="sb">Real outcomes from families who trusted us first.</p>
+    </div>
+    <div class="stats-row">
+      <div class="sc reveal">
+        <div class="sc-n" data-target="94" data-suffix="%">0%</div>
+        <div class="sc-l">User satisfaction score — families rate us excellent</div>
+      </div>
+      <div class="sc reveal">
+        <div class="sc-n" data-target="62" data-suffix="%">0%</div>
+        <div class="sc-l">Repeat booking rate — families keep coming back</div>
+      </div>
+      <div class="sc reveal">
+        <div class="sc-n" data-target="3.2" data-suffix="×" data-decimal="1">0×</div>
+        <div class="sc-l">Higher NPS vs. unverified local caregivers</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LANGUAGE TICKER -->
+<div style="background:var(--navy); padding:16px 0; overflow:hidden;">
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <span style="color:rgba(255,255,255,.7);font-size:.88rem;font-weight:500;">🗣️ English</span>
+      <span style="color:var(--teal-mid);font-size:1rem;">✦</span>
+      <span style="color:rgba(255,255,255,.7);font-size:.88rem;font-weight:500;">🗣️ Kannada</span>
+      <span style="color:var(--teal-mid);font-size:1rem;">✦</span>
+      <span style="color:rgba(255,255,255,.7);font-size:.88rem;font-weight:500;">🗣️ Telugu</span>
+      <span style="color:var(--teal-mid);font-size:1rem;">✦</span>
+      <span style="color:rgba(255,255,255,.7);font-size:.88rem;font-weight:500;">🗣️ Hindi</span>
+      <span style="color:var(--teal-mid);font-size:1rem;">✦</span>
+      <span style="color:rgba(255,255,255,.7);font-size:.88rem;font-weight:500;">🗣️ Launching soon in more languages</span>
+      <span style="color:var(--teal-mid);font-size:1rem;">✦</span>
+      <!-- duplicate for seamless loop -->
+      <span style="color:rgba(255,255,255,.7);font-size:.88rem;font-weight:500;">🗣️ English</span>
+      <span style="color:var(--teal-mid);font-size:1rem;">✦</span>
+      <span style="color:rgba(255,255,255,.7);font-size:.88rem;font-weight:500;">🗣️ Kannada</span>
+      <span style="color:var(--teal-mid);font-size:1rem;">✦</span>
+      <span style="color:rgba(255,255,255,.7);font-size:.88rem;font-weight:500;">🗣️ Telugu</span>
+      <span style="color:var(--teal-mid);font-size:1rem;">✦</span>
+      <span style="color:rgba(255,255,255,.7);font-size:.88rem;font-weight:500;">🗣️ Hindi</span>
+      <span style="color:var(--teal-mid);font-size:1rem;">✦</span>
+      <span style="color:rgba(255,255,255,.7);font-size:.88rem;font-weight:500;">🗣️ Launching soon in more languages</span>
+      <span style="color:var(--teal-mid);font-size:1rem;">✦</span>
+    </div>
+  </div>
+  <p style="text-align:center;color:rgba(255,255,255,.45);font-size:.8rem;margin-top:6px;">Companions speak your family's language</p>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="sec sec-alt" id="how-it-works">
+  <div class="wrap">
+    <div class="ctr">
+      <span class="tag">Simple & Transparent</span>
+      <h2 class="sh">How Mombo Works</h2>
+      <p class="sb">From booking to care — everything is clear, tracked, and in your hands.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-ring"><span class="step-ico">📞</span><span class="step-nb">Step 1</span></div>
+        <div class="step-t">Book Your Care</div>
+        <div class="step-b">Tell us what your loved one needs—via call, WhatsApp, or online booking.</div>
+      </div>
+      <div class="step reveal">
+        <div class="step-ring"><span class="step-ico">🔍</span><span class="step-nb">Step 2</span></div>
+        <div class="step-t">Get your Companion </div>
+        <div class="step-b">We assign a trusted, professionally trained companion and a dedicated Care Leader to oversee the experience.</div>
+      </div>
+      <div class="step reveal">
+        <div class="step-ring"><span class="step-ico">📍</span><span class="step-nb">Step 3</span></div>
+        <div class="step-t">Stay Connected </div>
+        <div class="step-b">Receive real-time updates and complete visibility while care is being delivered.</div>
+      </div>
+      <div class="step reveal">
+        <div class="step-ring"><span class="step-ico">💬</span><span class="step-nb">Step 4</span></div>
+        <div class="step-t">Peace of Mind</div>
+        <div class="step-b">Get a detailed visit summary, wellness update, and the confidence that your loved one is in safe hands.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec" id="services">
+  <div class="wrap">
+    <span class="tag">What We Do</span>
+    <h2 class="sh" style="margin-top:14px;">Everything Your Loved One<br>Needs, Done with Care</h2>
+    <p class="sb">From a hospital visit to an evening walk — our companions are trained, trusted, and there.</p>
+    <div class="svc-grid">
+      <div class="svc-card reveal">
+        <div class="svc-ico ic-teal">🏥</div>
+        <div class="svc-t">Medical Assistance</div>
+        <div class="svc-b">Our companions accompany seniors to hospitals, clinics, and diagnostic centres, manage prescription pickups, and coordinate teleconsultations with care and patience.</div>
+        <div class="svc-chips"><span class="chip">Hospital escort</span><span class="chip">Lab visits</span><span class="chip">Teleconsult</span><span class="chip">Prescription</span></div>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-ico ic-gold">🛒</div>
+        <div class="svc-t">Daily Errands</div>
+        <div class="svc-b">Grocery runs, medicine delivery, utility bill payments, and domestic task support — all the day-to-day tasks that pile up when the family isn't around.</div>
+        <div class="svc-chips"><span class="chip">Groceries</span><span class="chip">Medicine delivery</span><span class="chip">Utility bills</span><span class="chip">Home tasks</span></div>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-ico ic-navy">🏦</div>
+        <div class="svc-t">Financial & Documentation</div>
+        <div class="svc-b">Bank visits, government offices, Aadhaar/PAN assistance, and insurance claim support — our companions patiently navigate complex paperwork alongside your parent.</div>
+        <div class="svc-chips"><span class="chip">Bank visits</span><span class="chip">Govt offices</span><span class="chip">Aadhaar/PAN</span><span class="chip">Insurance</span></div>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-ico ic-sage">🚑</div>
+        <div class="svc-t">Wellness</div>
+        <div class="svc-b">Daily check-in calls, evening walks, festival company, and emotional wellness support. Because loneliness is a health issue — and a warm presence makes all the difference.</div>
+        <div class="svc-chips"><span class="chip">Check-in calls</span><span class="chip">Evening walks</span><span class="chip">Festival company</span><span class="chip">Wellness</span></div>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-ico ic-teal">🎒</div>
+        <div class="svc-t">Kids Classes</div>
+        <div class="svc-b">Busy at work and can't make it to your child's class? Mombo can safely accompany them, stay engaged, and bring them back home.</div>
+        <div class="svc-b">We cheer them on, just like you would.</div>
+        <div class="svc-chips"><span class="chip">Sports Classes</span><span class="chip">Summer Camps</span><span class="chip"> Music & Dance Lessons</span><span class="chip">Training Programs</span></div>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-ico ic-coral">💛</div>
+        <div class="svc-t">Accompany Your Loved Ones</div>
+        <div class="svc-b">Can't make it to an important occasion? Mombo can accompany your loved ones, ensuring they feel cared for, supported, and never alone. An extension of your presence when you can't be there.</div>
+        <div class="svc-chips"><span class="chip">Family Functions</span><span class="chip">Social Gatherings</span><span class="chip">Parties & Celebrations</span><span class="chip">Outings & Events</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO WE SERVE -->
+<section class="sec sec-alt">
+  <div class="wrap">
+    <div class="ctr">
+      <span class="tag tag-navy">Who We Serve</span>
+      <h2 class="sh">Care That Fits<br>Every Family's Story</h2>
+      <p class="sb">Mombo is built for modern Indian families — wherever they are, whatever their need.</p>
+    </div>
+    <div class="seg-grid">
+      <div class="seg-card reveal">
+        <div class="seg-ico">👨‍👩‍👧</div>
+        <div class="seg-t">Urban Families</div>
+        <div class="seg-b">Dual-income households in metros with elderly parents at home. Get professional care for your parent without taking the day off work.</div>
+        <span class="seg-hl">Most common use case</span>
+      </div>
+      <div class="seg-card reveal">
+        <div class="seg-ico">🌏</div>
+        <div class="seg-t">NRI & Diaspora</div>
+        <div class="seg-b">Indians abroad who need a dependable, transparent solution to care for parents back home — across time zones, with real-time peace of mind.</div>
+        <span class="seg-hl">12M+ NRI families</span>
+      </div>
+      <div class="seg-card reveal">
+        <div class="seg-ico">👴👵</div>
+        <div class="seg-t">Senior Citizens</div>
+        <div class="seg-b">Elderly individuals who want independence without isolation. Book via a simple phone call or WhatsApp message — no smartphone required.</div>
+        <span class="seg-hl">No smartphone needed</span>
+      </div>
+      <div class="seg-card reveal">
+        <div class="seg-ico">♿</div>
+        <div class="seg-t">Disability & Recovery</div>
+        <div class="seg-b">Post-surgery recovery, mobility assistance, or chronic condition support — trained companion care for all ages and all kinds of needs.</div>
+        <span class="seg-hl">All ages welcome</span>
+      </div>
+      <div class="seg-card reveal">
+        <div class="seg-ico">🏢</div>
+        <div class="seg-t">Corporates & Insurers</div>
+        <div class="seg-b">Employee Assistance Programs with elder care benefits. Insurer tie-ups for last-mile care delivery — a low-CAC B2B channel with strong retention.</div>
+        <span class="seg-hl">B2B partnerships open</span>
+      </div>
+      <div class="seg-card reveal">
+        <div class="seg-ico">🏥</div>
+        <div class="seg-t">Hospitals & RWAs</div>
+        <div class="seg-b">Discharge planning, OPD continuity, and resident welfare partnerships. We integrate seamlessly into the care chain with a revenue-share model.</div>
+        <span class="seg-hl">Revenue share model</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUR COMPANIONS -->
+<section class="sec" id="companions">
+  <div class="wrap">
+    <div class="comp-grid">
+      <!-- Left: illustration -->
+      <div>
+<div>
+  <img src="Gemini_Generated_Image_7cdpuo7cdpuo7cdp.jpeg" alt="Companion Certification illustration" style="width:100%;height:380px;object-fit:cover;border-radius:24px;box-shadow:0 16px 56px rgba(27,58,92,.13);display:block;margin:20px auto 0; margin-top:150px;">
+</div>
+      </div>
+      <!-- Right: text -->
+      <div>
+        <span class="tag tag-sage">Our Companions</span>
+        <h2 class="sh" style="margin-top:14px;">Rigorously Trained.<br><em style="color:var(--teal);">Deeply Trustworthy.</em></h2>
+        <p class="sb" style="margin-bottom:28px;">We don't just background-check — we build capable professionals who can handle complex, sensitive care with dignity and warmth.</p>
+        <div class="comp-badges">
+          <div class="comp-badge reveal">
+            <div class="comp-badge-ico">🔐</div>
+            <div class="comp-badge-t">Police Verified</div>
+            <div class="comp-badge-b">Full criminal record check, reference verification & medical fitness before joining</div>
+          </div>
+          <div class="comp-badge reveal">
+            <div class="comp-badge-ico">🎓</div>
+            <div class="comp-badge-t"> 2-month rigorous Training</div>
+            <div class="comp-badge-b">Elder care sensitivity, first-aid, communication, safety protocols & privacy</div>
+          </div>
+          <div class="comp-badge reveal">
+            <div class="comp-badge-ico">🔄</div>
+            <div class="comp-badge-t">Annual Re-certification</div>
+            <div class="comp-badge-b">Skills are refreshed & reassessed every year. Standards never slip</div>
+          </div>
+          <div class="comp-badge reveal">
+            <div class="comp-badge-ico">🏅</div>
+            <div class="comp-badge-t">Dedicated Care Leader</div>
+            <div class="comp-badge-b">Every booking includes a dedicated Care Leader to oversee the experience and ensure everything runs smoothly.</div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY MOMBO / TRUST -->
+<section class="sec sec-alt" id="why-us">
+  <div class="wrap">
+    <div class="trust-grid">
+      <div>
+        <span class="tag tag-coral">Why Mombo</span>
+        <h2 class="sh" style="margin-top:14px;">Built on Trust.<br>Delivered with Dignity.</h2>
+        <p class="sb" style="margin-bottom:28px;">We don't just send help — we send someone you can trust with someone you love.</p>
+        <div class="trust-items">
+          <div class="ti reveal">
+            <div class="ti-ico ic-teal">🔐</div>
+            <div>
+              <div class="ti-t">Verified & Trained — Every Single Time</div>
+              <div class="ti-b">Every companion undergoes police verification, reference checks, medical fitness clearance, and a 2-month certified care curriculum before their first assignment. Non-negotiable. </div>
+            </div>
+          </div>
+          <div class="ti reveal">
+            <div class="ti-ico ic-gold">📱</div>
+            <div>
+              <div class="ti-t">Book the Way Your Family is Comfortable</div>
+              <div class="ti-b">WhatsApp or phone call — in English or regional languages. No smartphone barrier. We meet every family exactly where they are, with no tech anxiety. </div>
+            </div>
+          </div>
+          <div class="ti reveal">
+            <div class="ti-ico ic-navy">👁️</div>
+            <div>
+              <div class="ti-t">Total Transparency for Your Peace of Mind</div>
+              <div class="ti-b">Live GPS tracking, real-time task updates, digital receipts, and monthly wellness reports. NRI families can remotely manage everything from anywhere in the world. </div>
+            </div>
+          </div>
+          <div class="ti reveal">
+            <div class="ti-ico ic-coral">🛡️</div>
+            <div>
+              <div class="ti-t">Safety Layers You Can Count On</div>
+              <div class="ti-b">Dedicated Care leader, family SOS alerts, post-visit auto-call, task-level insurance coverage, and a zero-tolerance misconduct policy. Safety is our foundation, not a feature.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="trust-vis">
+        <!-- Animated trust graphic + testimonials -->
+        <div style="text-align:center;margin-bottom:22px;">
+          <svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:280px;">
+            <rect width="280" height="120" rx="16" fill="#E4F7F5"/>
+            <!-- Family chain illustration -->
+            <!-- Senior left -->
+            <ellipse cx="50" cy="42" rx="16" ry="18" fill="#C89060"/>
+            <path d="M 36 32 Q 40 16 50 16 Q 60 16 64 32" fill="#E8E0D8"/>
+            <circle cx="50" cy="28" r="2" fill="#E05C4B"/>
+            <rect x="34" y="53" width="32" height="28" rx="4" fill="#5B8A6F"/>
+            <!-- Arrow + heart -->
+            <path d="M 78 58 L 100 58" stroke="#0D9E8C" stroke-width="2" stroke-dasharray="4,3"/>
+            <text x="89" y="54" font-family="Arial" font-size="12" fill="#E05C4B" text-anchor="middle">
+              ♥
+              <animate attributeName="opacity" values="1;0.4;1" dur="2s" repeatCount="indefinite"/>
+            </text>
+            <!-- Companion middle -->
+            <ellipse cx="140" cy="42" rx="16" ry="18" fill="#A87850"/>
+            <path d="M 126 32 Q 130 14 140 14 Q 150 14 154 32" fill="#2C1810"/>
+            <rect x="124" y="53" width="32" height="28" rx="4" fill="#0D9E8C"/>
+            <rect x="128" y="58" width="20" height="12" rx="2" fill="white" stroke="#E8861A" stroke-width="1"/>
+            <text x="138" y="67" font-family="Arial" font-size="5" fill="#0D9E8C" text-anchor="middle" font-weight="bold">MOMBO</text>
+            <!-- Arrow -->
+            <path d="M 168 58 L 192 58" stroke="#0D9E8C" stroke-width="2" stroke-dasharray="4,3"/>
+            <text x="180" y="54" font-family="Arial" font-size="12" fill="#E05C4B" text-anchor="middle">
+              ♥
+              <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite"/>
+            </text>
+            <!-- Family member right -->
+            <ellipse cx="230" cy="42" rx="16" ry="18" fill="#C89060"/>
+            <path d="M 216 32 Q 220 16 230 16 Q 240 16 244 32" fill="#2C1810"/>
+            <rect x="214" y="53" width="32" height="28" rx="4" fill="#1B3A5C"/>
+            <!-- Phone icon -->
+            <rect x="222" y="57" width="16" height="20" rx="3" fill="#E4F7F5"/>
+            <rect x="224" y="60" width="12" height="14" rx="1" fill="#0D9E8C" opacity="0.3"/>
+            <!-- Labels -->
+            <text x="50" y="96" font-family="Arial" font-size="8" fill="#2C4A60" text-anchor="middle" font-weight="bold">Your Parent</text>
+            <text x="140" y="96" font-family="Arial" font-size="8" fill="#0D9E8C" text-anchor="middle" font-weight="bold">Mombo</text>
+            <text x="230" y="96" font-family="Arial" font-size="8" fill="#2C4A60" text-anchor="middle" font-weight="bold">You / Family</text>
+            <text x="140" y="112" font-family="Arial" font-size="7" fill="#5A7A8A" text-anchor="middle">Connected. Transparent. Trusted.</text>
+          </svg>
+        </div>
+        <div class="qblock reveal">
+          <div class="qstars">★★★★★</div>
+          <div class="qt">"Mombo gave me my independence back. I no longer wait for my son to visit to go to the doctor."</div>
+          <div class="qa">— Savitha Rao, 71 · Bengaluru</div>
+        </div>
+        <div class="qblock qblock-gold reveal">
+          <div class="qstars">★★★★★</div>
+          <div class="qt">"I live in the US. Having Mombo meant I stopped losing sleep over whether my mother was okay."</div>
+          <div class="qa">— Vikram S., NRI · San Jose, California</div>
+        </div>
+        <div class="stat-pill">
+          <div class="sp-n">62%</div>
+          <div class="sp-l"><strong>Repeat Booking Rate</strong>Once they try Mombo, families keep coming back.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="sec" id="pricing">
+  <div class="wrap">
+    <div class="ctr">
+      <span class="tag">Transparent Pricing</span>
+      <h2 class="sh">Simple Plans, No Surprises</h2>
+      <p class="sb">Every plan includes verified companions, family tracking, and our full safety guarantee.</p>
+    </div>
+    <div class="price-grid">
+      <div class="pc reveal">
+        <div class="pc-name">Essential</div>
+        <div class="pc-amt">₹5,999 <span class="pc-amt-sub">(&lt; ₹3000 per visit)</span></div>
+        <div class="pc-per">per month · billed monthly</div>
+        <div class="pc-div"></div>
+        <ul class="pc-list">
+          <li>2 assisted outings (max 2 hr each)</li>
+          <li>Grocery & medicine delivery</li>
+          <li>Standard 4-hr booking SLA</li>
+          <li>Standard 4-hr booking SLA</li>
+          <li>Phone & WhatsApp booking</li>
+          <li>Digital receipts & billing</li>
+        </ul>
+        <a href="mailto:contact@mombo.in?subject=Essential Plan Enquiry" class="pc-cta pc-out">Get Started</a>
+      </div>
+      <div class="pc pc-feat reveal">
+        <div class="pc-badge">★ Most Popular</div>
+        <div class="pc-name">Care Plus</div>
+        <div class="pc-amt">₹15,999 (< ₹2000 per visit)</div>
+        <div class="pc-per">per month · billed monthly</div>
+        <div class="pc-div"></div>
+        <ul class="pc-list">
+          <li>8 assisted outings (max 2 hr each)</li>
+          <li>All Essential features included</li>
+          <li>Monthly health check-in call</li>
+          <li>Dedicated care coordinator</li>
+          <li>Lifetime validity. Plan doesn’t expire</li>
+        </ul>
+        <a href="https://wa.me/919800000000?text=Hi%20Mombo%2C%20Care%20Plus%20plan%20enquiry" class="pc-cta pc-sol" target="_blank">WhatsApp to Book</a>
+      </div>
+      <div class="pc reveal">
+        <div class="pc-name">Premium</div>
+        <div class="pc-amt">₹29,999 (< ₹1500 per visit)</div>
+        <div class="pc-per">per month · billed monthly</div>
+        <div class="pc-div"></div>
+        <ul class="pc-list">
+          <li>20 assisted outings (max 2 hr each)</li>
+          <li>Priority 2-hr booking SLA</li>
+          <li>Weekly wellness report</li>
+          <li>Dedicated care coordinator</li>
+          <li>You get preferred named companion</li>
+          <li>Priority emergency escalation</li>
+        </ul>
+        <a href="mailto:contact@mombo.in?subject=Premium Plan Enquiry" class="pc-cta pc-out">Get Started</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA SECTION -->
+<section class="cta-sec" id="contact">
+  <div class="wrap">
+    <div class="cta-in">
+      <span class="tag" style="background:rgba(13,158,140,.2);border-color:rgba(13,158,140,.3);color:#72EAE0;">Reach Out</span>
+      <h2 class="cta-t">Your Parents Deserve<br><em>Care Without Compromise.</em></h2>
+      <p class="cta-s">Reach out in the way that works best for you — email, WhatsApp, or call. We'll respond within the hour.</p>
+      <div class="cta-btns">
+        <a href="mailto:contact@mombo.in" class="btn btn-primary">📧 Email Us</a>
+        <a href="https://wa.me/919800000000?text=Hi%20Mombo%2C%20I%20need%20care%20support" class="btn btn-wa" target="_blank">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          WhatsApp Us
+        </a>
+        <a href="tel:+919800000000" class="btn" style="background:rgba(255,255,255,.12);color:white;border:1.5px solid rgba(255,255,255,.3);">📞 Call Us</a>
+      </div>
+      <div class="cc-grid">
+        <a href="mailto:contact@mombo.in" class="cc">
+          <span class="cc-ico">📧</span>
+          <div><span class="cc-lbl">Email</span><span class="cc-val">contact@mombo.in</span></div>
+        </a>
+        <a href="https://wa.me/919800000000" class="cc" target="_blank">
+          <span class="cc-ico">💬</span>
+          <div><span class="cc-lbl">WhatsApp</span><span class="cc-val">+91-98XX-XXXXXX</span></div>
+        </a>
+        <div class="cc">
+          <span class="cc-ico">📍</span>
+          <div><span class="cc-lbl">Serving</span><span class="cc-val">Bengaluru · Mumbai soon</span></div>
+        </div>
+        <div class="cc">
+          <span class="cc-ico">⏰</span>
+          <div><span class="cc-lbl">Response time</span><span class="cc-val">Within 1 hour, 7 days</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-in">
+      <div class="foot-brand">
+        <img src="Gemini_Generated_Image_wxsnrmwxsnrmwxsn-Picsart-BackgroundRemover.png" alt="Mombo Logo" class="logo-img-footer">
+        <p class="foot-tag">Professional care companions for modern Indian families. Trust-first. Dignity always.</p>
+      </div>
+      <div>
+        <div class="fcol-t">Services</div>
+        <ul class="flinks">
+          <li><a href="#">Medical Assistance</a></li>
+          <li><a href="#">Daily Errands</a></li>
+          <li><a href="#">Companionship</a></li>
+          <li><a href="#">NRI Remote Care</a></li>
+          <li><a href="#">Emergency Support</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="fcol-t">Company</div>
+        <ul class="flinks">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">How It Works</a></li>
+          <li><a href="#">Pricing</a></li>
+          <li><a href="#">Become a Companion</a></li>
+          <li><a href="#">Partner with Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="fcol-t">Contact</div>
+        <ul class="flinks">
+          <li><a href="mailto:contact@mombo.in">contact@mombo.in</a></li>
+          <li><a href="#">WhatsApp</a></li>
+          <li><a href="#">Bengaluru Office</a></li>
+          <li><a href="#">Grievance Redressal</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <div class="fc">© 2026 Mombo Companion Care Pvt. Ltd. · ESIC & PF Compliant from Day 1</div>
+      <div class="fl">
+        <a href="#" onclick="openPolicy('privacy'); return false;">Privacy Policy</a>
+        <a href="#" onclick="openPolicy('terms'); return false;">Terms of Service</a>
+        <a href="#" onclick="openPolicy('refund'); return false;">Refund Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+function openPolicy(type) {
+  const map = {
+    privacy: 'mombo_privacy_policy.html',
+    terms: 'mombo_terms_conditions.html',
+    refund: 'mombo_refund_policy.html'
+  };
+  const url = map[type] || '#';
+  // Navigate to the local policy page (replace paths if you host them elsewhere)
+  window.location.href = url;
+}
+// Scroll reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('vis'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// Counter animation
+function animateCount(el) {
+  const target = parseFloat(el.dataset.target);
+  const suffix = el.dataset.suffix || '';
+  const dec = parseInt(el.dataset.decimal) || 0;
+  const dur = 1800;
+  const start = performance.now();
+  function tick(now) {
+    const p = Math.min((now - start) / dur, 1);
+    const ease = 1 - Math.pow(1 - p, 3);
+    const val = target * ease;
+    el.textContent = (dec ? val.toFixed(dec) : Math.round(val)) + suffix;
+    if(p < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+const cObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      animateCount(e.target);
+      cObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-target]').forEach(el => cObs.observe(el));
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const id = a.getAttribute('href');
+    if(id === '#') return;
+    const el = document.querySelector(id);
+    if(el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+});
+</script>
+</body>
+</html>
+
+

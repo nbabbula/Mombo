@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mombo — Sign In</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#0D9E8C; --teal-dark:#097A6C; --teal-light:#E4F7F5; --teal-mid:#A8DDD8;
+  --navy:#1B3A5C; --navy-light:#EBF0F6; --navy-deep:#142D48;
+  --gold:#E8861A; --gold-light:#FEF0E0; --gold-mid:#F5C98C; --gold-dark:#9A5500;
+  --coral:#E05C4B; --coral-light:#FDECEA; --coral-dark:#8A2315;
+  --sage:#5B8A6F; --sage-light:#EAF3ED; --sage-dark:#2D5C40;
+  --cream:#FDFAF5; --off-white:#F7FDFC; --white:#FFFFFF;
+  --text:#1A2B3C; --text-mid:#4A5568; --text-light:#7A8899;
+  --border:#E0EEEB; --border-soft:#EEF5F4;
+  --r-sm:10px; --r-md:16px; --r-lg:24px; --r-xl:34px;
+  --font-d:'DM Serif Display',Georgia,serif;
+  --font-b:'DM Sans',system-ui,sans-serif;
+  --sh-sm:0 2px 14px rgba(13,158,140,.09);
+  --sh-md:0 6px 28px rgba(13,158,140,.13);
+  --sh-lg:0 16px 56px rgba(27,58,92,.13);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--font-b);background:var(--off-white);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;}
+::-webkit-scrollbar{width:9px;height:9px;}
+::-webkit-scrollbar-track{background:var(--teal-light);}
+::-webkit-scrollbar-thumb{background:var(--teal-mid);border-radius:5px;border:2px solid var(--teal-light);}
+::-webkit-scrollbar-thumb:hover{background:var(--teal);}
+button{font-family:inherit;cursor:pointer;border:none;}
+input,select,textarea{font-family:inherit;font-size:.92rem;color:var(--text);}
+a{color:inherit;text-decoration:none;}
+
+/* ─── BRAND ─── */
+.brand{display:flex;align-items:center;gap:11px;}
+.brand-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(150deg,var(--teal),var(--teal-dark));display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 5px 16px rgba(13,158,140,.32);}
+.brand-mark svg{width:23px;height:23px;}
+.brand-word{font-family:var(--font-d);font-size:1.5rem;color:var(--navy);letter-spacing:-.5px;line-height:1;}
+.brand-word .dot{color:var(--teal);}
+
+/* ─── AUTH LAYOUT ─── */
+.auth-wrap{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;}
+
+.auth-aside{
+  background:linear-gradient(150deg,#0E5C53 0%,#0D9E8C 48%,#11B89F 100%);
+  position:relative;overflow:hidden;padding:54px 56px;
+  display:flex;flex-direction:column;justify-content:space-between;color:#fff;
+}
+.auth-aside::before{content:'';position:absolute;top:-140px;right:-120px;width:460px;height:460px;background:radial-gradient(circle,rgba(255,255,255,.16) 0%,transparent 62%);}
+.auth-aside::after{content:'';position:absolute;bottom:-120px;left:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(232,134,26,.22) 0%,transparent 62%);}
+
+.aa-brand .brand-word{color:#fff;}
+.aa-brand .brand-word .dot{color:var(--gold-mid);}
+.aa-brand .brand-mark{background:rgba(255,255,255,.16);box-shadow:none;backdrop-filter:blur(4px);}
+
+.aa-mid{position:relative;z-index:2;}
+.aa-eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);padding:6px 15px;border-radius:50px;margin-bottom:24px;}
+.aa-title{font-family:var(--font-d);font-size:2.6rem;line-height:1.16;margin-bottom:18px;}
+.aa-title em{font-style:italic;color:var(--gold-mid);}
+.aa-sub{font-size:1.02rem;font-weight:300;color:rgba(255,255,255,.85);max-width:400px;line-height:1.7;}
+
+.aa-trust{position:relative;z-index:2;display:flex;flex-direction:column;gap:13px;}
+.aa-tc{display:flex;align-items:center;gap:12px;font-size:.9rem;font-weight:400;color:rgba(255,255,255,.9);}
+.aa-tc-ic{width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+
+/* ─── AUTH FORM SIDE ─── */
+.auth-main{display:flex;align-items:center;justify-content:center;padding:48px 40px;background:var(--off-white);overflow-y:auto;}
+.auth-card{width:100%;max-width:418px;}
+.auth-card>.brand{display:none;margin-bottom:30px;}
+
+.auth-head{margin-bottom:26px;}
+.auth-h{font-family:var(--font-d);font-size:1.95rem;color:var(--navy);line-height:1.1;margin-bottom:7px;}
+.auth-p{font-size:.93rem;color:var(--text-mid);}
+.auth-p a{color:var(--teal);font-weight:600;cursor:pointer;}
+
+.fgroup{margin-bottom:15px;}
+.flabel{display:block;font-size:.78rem;font-weight:600;color:var(--navy);margin-bottom:6px;letter-spacing:.01em;}
+.fctrl{width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:var(--r-sm);background:#fff;transition:border-color .18s,box-shadow .18s;}
+.fctrl:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px rgba(13,158,140,.1);}
+.fctrl.error{border-color:var(--coral);}
+
+.pw-wrap{position:relative;}
+.pw-wrap .fctrl{padding-right:44px;}
+.pw-toggle{position:absolute;right:13px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--text-light);padding:4px;display:flex;align-items:center;}
+.pw-toggle:hover{color:var(--teal);}
+.pw-toggle svg{width:18px;height:18px;}
+
+.forgot-row{text-align:right;margin-bottom:6px;}
+.forgot-row a{font-size:.8rem;color:var(--teal);font-weight:600;cursor:pointer;}
+
+.auth-btn{width:100%;padding:13px;border-radius:50px;background:var(--teal);color:#fff;font-weight:600;font-size:.97rem;box-shadow:0 5px 18px rgba(13,158,140,.34);transition:all .2s;margin-top:6px;display:flex;align-items:center;justify-content:center;gap:9px;}
+.auth-btn:hover:not(:disabled){background:var(--teal-dark);transform:translateY(-1px);box-shadow:0 8px 24px rgba(13,158,140,.44);}
+.auth-btn:disabled{opacity:.65;cursor:not-allowed;transform:none;}
+
+.auth-divider{display:flex;align-items:center;gap:14px;margin:22px 0;color:var(--text-light);font-size:.78rem;}
+.auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:var(--border);}
+
+.auth-alt{width:100%;padding:12px;border-radius:50px;border:1.5px solid var(--border);background:#fff;color:var(--navy);font-weight:600;font-size:.92rem;display:flex;align-items:center;justify-content:center;gap:9px;transition:all .18s;cursor:pointer;}
+.auth-alt:hover{border-color:var(--teal-mid);background:var(--teal-light);}
+
+.auth-foot{margin-top:22px;font-size:.85rem;color:var(--text-mid);text-align:center;}
+.auth-foot a{color:var(--teal);font-weight:600;cursor:pointer;}
+
+.terms{font-size:.74rem;color:var(--text-light);margin-top:14px;line-height:1.55;}
+.terms a{color:var(--teal);}
+
+/* ─── ERROR / SUCCESS ALERT ─── */
+.alert{display:none;padding:12px 16px;border-radius:var(--r-sm);font-size:.85rem;font-weight:500;margin-bottom:16px;align-items:center;gap:10px;}
+.alert.show{display:flex;}
+.alert-error{background:var(--coral-light);color:var(--coral-dark);border:1px solid #f0a89e;}
+.alert-success{background:var(--sage-light);color:var(--sage-dark);border:1px solid #a8ceb5;}
+.alert svg{width:17px;height:17px;flex-shrink:0;}
+
+/* ─── SPINNER ─── */
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.spinner{width:18px;height:18px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;flex-shrink:0;}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:920px){
+  .auth-wrap{grid-template-columns:1fr;}
+  .auth-aside{display:none;}
+  .auth-card>.brand{display:flex;}
+}
+</style>
+</head>
+<body>
+
+<div class="auth-wrap">
+  <!-- LEFT PANEL -->
+  <aside class="auth-aside">
+    <div class="aa-brand brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7.5-4.6-7.5-10A4.5 4.5 0 0 1 12 7.8 4.5 4.5 0 0 1 19.5 11c0 5.4-7.5 10-7.5 10Z" fill="#fff"/><circle cx="12" cy="10.5" r="2.2" fill="#0D9E8C"/></svg>
+      </span>
+      <span class="brand-word">Mombo<span class="dot">.</span></span>
+    </div>
+    <div class="aa-mid">
+      <span class="aa-eyebrow">✦ Companion Care</span>
+      <h2 class="aa-title">Trusted care,<br><em>when you can't<br>be there.</em></h2>
+      <p class="aa-sub">Book police-verified care companions for your parents — manage bookings, wallet, and care plans, all in one place.</p>
+    </div>
+    <div class="aa-trust">
+      <div class="aa-tc"><span class="aa-tc-ic">🛡️</span> Police-verified, trained companions</div>
+      <div class="aa-tc"><span class="aa-tc-ic">📍</span> Live GPS tracking on every visit</div>
+      <div class="aa-tc"><span class="aa-tc-ic">⚡</span> 2-hour booking response guarantee</div>
+    </div>
+  </aside>
+
+  <!-- RIGHT PANEL — LOGIN FORM -->
+  <main class="auth-main">
+    <div class="auth-card">
+      <!-- Mobile brand -->
+      <div class="brand">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7.5-4.6-7.5-10A4.5 4.5 0 0 1 12 7.8 4.5 4.5 0 0 1 19.5 11c0 5.4-7.5 10-7.5 10Z" fill="#fff"/><circle cx="12" cy="10.5" r="2.2" fill="#0D9E8C"/></svg>
+        </span>
+        <span class="brand-word">Mombo<span class="dot">.</span></span>
+      </div>
+
+      <div class="auth-head">
+        <h1 class="auth-h">Welcome back</h1>
+        <p class="auth-p">Sign in to manage care for your family.</p>
+      </div>
+
+      <!-- Alert box -->
+      <div class="alert alert-error" id="alertBox">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span id="alertMsg">Invalid email or password.</span>
+      </div>
+
+      <form id="loginForm" onsubmit="handleLogin(event)" novalidate>
+        <div class="fgroup">
+          <label class="flabel" for="loginEmail">Email Address</label>
+          <input class="fctrl" type="email" id="loginEmail" placeholder="you@email.com" required autocomplete="email">
+        </div>
+        <div class="fgroup">
+          <label class="flabel" for="loginPassword">Password</label>
+          <div class="pw-wrap">
+            <input class="fctrl" type="password" id="loginPassword" placeholder="••••••••" required autocomplete="current-password">
+            <button type="button" class="pw-toggle" onclick="togglePw('loginPassword',this)" aria-label="Show password">
+              <svg id="eyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="forgot-row"><a onclick="forgotPassword()">Forgot password?</a></div>
+
+        <button class="auth-btn" type="submit" id="loginBtn">
+          <span id="loginBtnText">Sign In</span>
+        </button>
+      </form>
+
+      <div class="auth-divider">or continue with</div>
+      <button class="auth-alt" onclick="googleSignIn()">
+        <svg width="17" height="17" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1Z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23Z"/><path fill="#FBBC05" d="M5.84 14.1a6.6 6.6 0 0 1 0-4.2V7.06H2.18a11 11 0 0 0 0 9.88l3.66-2.84Z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84C6.71 7.3 9.14 5.38 12 5.38Z"/></svg>
+        Continue with Google
+      </button>
+
+      <div class="auth-foot">
+        Don't have an account? <a href="mombo_signup.html">Create one</a>
+      </div>
+      <p class="terms">By signing in you agree to our <a href="mombo_terms_conditions.html">Terms</a> and <a href="mombo_privacy_policy.html">Privacy Policy</a>.</p>
+    </div>
+  </main>
+</div>
+
+<script>
+// ─── CONFIG ───────────────────────────────────────────────────────────────────
+const API_BASE = 'http://localhost:3000/api';
+
+// ─── HELPERS ─────────────────────────────────────────────────────────────────
+function showAlert(msg, type = 'error') {
+  const box = document.getElementById('alertBox');
+  const txt = document.getElementById('alertMsg');
+  box.className = `alert show alert-${type}`;
+  txt.textContent = msg;
+}
+function hideAlert() {
+  document.getElementById('alertBox').classList.remove('show');
+}
+function setLoading(loading) {
+  const btn  = document.getElementById('loginBtn');
+  const text = document.getElementById('loginBtnText');
+  btn.disabled = loading;
+  text.innerHTML = loading
+    ? '<span class="spinner"></span> Signing in…'
+    : 'Sign In';
+}
+function togglePw(id, btn) {
+  const inp = document.getElementById(id);
+  const isText = inp.type === 'text';
+  inp.type = isText ? 'password' : 'text';
+  btn.innerHTML = isText
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+}
+
+// ─── LOGIN ────────────────────────────────────────────────────────────────────
+async function handleLogin(e) {
+  e.preventDefault();
+  hideAlert();
+
+  const email    = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
+
+  if (!email || !password) {
+    showAlert('Please enter your email and password.');
+    return;
+  }
+
+  setLoading(true);
+
+  try {
+    // Login via local server
+    const res = await fetch(`${API_BASE}/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password })
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      throw new Error(data.error || 'Invalid email or password.');
+    }
+
+    // Store session token
+    localStorage.setItem('mombo_token',   data.token);
+    localStorage.setItem('mombo_user_id', data.userId);
+    localStorage.setItem('mombo_email',   data.email);
+    localStorage.setItem('mombo_name',    data.name);
+
+    // Redirect to dashboard
+    window.location.href = 'mombo_dashboard.html';
+
+  } catch (err) {
+    showAlert(err.message || 'Sign in failed. Please try again.');
+  } finally {
+    setLoading(false);
+  }
+}
+
+function googleSignIn() {
+  showAlert('Google sign-in is not yet configured. Please use email and password.', 'error');
+}
+
+function forgotPassword() {
+  showAlert('Please contact support at support@mombo.in to reset your password.', 'error');
+}
+
+// If already logged in, skip to dashboard
+if (localStorage.getItem('mombo_token')) {
+  window.location.href = 'mombo_dashboard.html';
+}
+</script>
+</body>
+</html>

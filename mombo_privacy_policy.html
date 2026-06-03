@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — Mombo Companion Care</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal: #0D9E8C; --teal-dark: #097A6C; --teal-light: #E4F7F5; --teal-mid: #A8DDD8;
+  --navy: #1B3A5C; --navy-light: #EBF0F6; --gold: #E8861A; --gold-light: #FEF0E0;
+  --cream: #FDFAF5; --off-white: #F7FDFC; --white: #FFFFFF;
+  --text: #1A2B3C; --text-mid: #4A5568; --text-light: #7A8899; --border: #E0EEEB;
+  --r-sm: 10px; --r-md: 16px; --r-lg: 24px;
+  --font-d: 'DM Serif Display', Georgia, serif;
+  --font-b: 'DM Sans', system-ui, sans-serif;
+  --sh-sm: 0 2px 14px rgba(13,158,140,.09);
+  --sh-md: 0 6px 28px rgba(13,158,140,.13);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-b); background: var(--off-white); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--teal-light); }
+::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 3px; }
+
+/* NAV */
+nav {
+  position: sticky; top: 0; z-index: 200;
+  background: rgba(255,255,255,.96); backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-in {
+  max-width: 1120px; margin: 0 auto; padding: 0 28px;
+  display: flex; align-items: center; justify-content: space-between; height: 64px;
+}
+.nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.nav-logo-mark {
+  width: 36px; height: 36px; background: var(--teal); border-radius: 10px;
+  display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+}
+.nav-name { font-family: var(--font-d); font-size: 1.3rem; color: var(--navy); }
+.nav-back { font-size: .85rem; font-weight: 500; color: var(--teal); text-decoration: none; display: flex; align-items: center; gap: 6px; }
+.nav-back:hover { color: var(--teal-dark); }
+
+/* HERO STRIP */
+.policy-hero {
+  background: linear-gradient(135deg, #1B3A5C 0%, #0D4A5C 60%, #0D9E8C 100%);
+  padding: 64px 28px 52px; text-align: center; position: relative; overflow: hidden;
+}
+.policy-hero::before {
+  content: ''; position: absolute; top: -100px; right: -100px;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(13,158,140,.25) 0%, transparent 60%);
+}
+.policy-hero::after {
+  content: ''; position: absolute; bottom: -60px; left: 10%;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(232,134,26,.1) 0%, transparent 60%);
+}
+.hero-inner { max-width: 720px; margin: 0 auto; position: relative; z-index: 1; }
+.policy-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+  color: rgba(255,255,255,.9); font-size: .78rem; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase; padding: 6px 16px; border-radius: 50px;
+  margin-bottom: 20px;
+}
+.policy-title { font-family: var(--font-d); font-size: clamp(2rem, 4vw, 3rem); color: white; line-height: 1.15; margin-bottom: 14px; }
+.policy-title em { color: #72EAE0; font-style: italic; }
+.policy-sub { font-size: 1rem; color: rgba(255,255,255,.72); font-weight: 300; max-width: 520px; margin: 0 auto 28px; }
+.policy-meta {
+  display: flex; justify-content: center; gap: 28px; flex-wrap: wrap;
+  font-size: .8rem; color: rgba(255,255,255,.65);
+}
+.policy-meta span { display: flex; align-items: center; gap: 6px; }
+.policy-meta strong { color: rgba(255,255,255,.9); }
+
+/* LAYOUT */
+.page-wrap { max-width: 1120px; margin: 0 auto; padding: 60px 28px; display: grid; grid-template-columns: 240px 1fr; gap: 56px; align-items: start; }
+@media (max-width: 768px) { .page-wrap { grid-template-columns: 1fr; } .toc { display: none; } }
+
+/* TOC */
+.toc { position: sticky; top: 84px; }
+.toc-title { font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--text-light); margin-bottom: 14px; }
+.toc-list { list-style: none; display: flex; flex-direction: column; gap: 2px; }
+.toc-list a {
+  display: flex; align-items: center; gap: 9px;
+  font-size: .83rem; color: var(--text-mid); text-decoration: none;
+  padding: 7px 12px; border-radius: var(--r-sm); transition: all .2s;
+  border-left: 2px solid transparent;
+}
+.toc-list a:hover, .toc-list a.active { background: var(--teal-light); color: var(--teal-dark); border-left-color: var(--teal); }
+.toc-num { font-size: .7rem; font-weight: 700; color: var(--teal); min-width: 18px; }
+
+/* CONTENT */
+.policy-content { min-width: 0; }
+.section-block {
+  background: white; border: 1px solid var(--border); border-radius: var(--r-lg);
+  padding: 40px 44px; margin-bottom: 24px;
+  transition: box-shadow .2s;
+}
+.section-block:hover { box-shadow: var(--sh-sm); }
+.section-block:target { box-shadow: 0 0 0 2px var(--teal); }
+.sec-header { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 24px; }
+.sec-ico {
+  width: 48px; height: 48px; flex-shrink: 0; border-radius: var(--r-sm);
+  display: flex; align-items: center; justify-content: center; font-size: 1.4rem;
+  background: var(--teal-light);
+}
+.sec-num { font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--teal); margin-bottom: 4px; }
+.sec-title { font-family: var(--font-d); font-size: 1.45rem; color: var(--navy); line-height: 1.2; }
+h3 { font-size: 1rem; font-weight: 700; color: var(--navy); margin: 28px 0 10px; }
+p { font-size: .95rem; color: var(--text-mid); line-height: 1.78; margin-bottom: 16px; }
+p:last-child { margin-bottom: 0; }
+ul, ol { padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+ul li, ol li {
+  font-size: .92rem; color: var(--text-mid); line-height: 1.68;
+  display: flex; align-items: flex-start; gap: 10px;
+}
+ul li::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--teal); flex-shrink: 0; margin-top: 7px; }
+ol { counter-reset: ol-c; }
+ol li { counter-increment: ol-c; }
+ol li::before { content: counter(ol-c); font-size: .7rem; font-weight: 700; color: white; background: var(--teal); border-radius: 50%; min-width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+.highlight-box {
+  background: var(--teal-light); border: 1px solid var(--teal-mid); border-radius: var(--r-md);
+  padding: 18px 20px; margin: 20px 0; display: flex; gap: 14px; align-items: flex-start;
+}
+.highlight-box.gold { background: var(--gold-light); border-color: #F5C98C; }
+.hb-ico { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+.hb-body { font-size: .88rem; color: var(--text); line-height: 1.68; }
+.hb-body strong { color: var(--navy); }
+table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: .88rem; }
+th { background: var(--navy-light); color: var(--navy); font-weight: 600; padding: 10px 14px; text-align: left; font-size: .82rem; }
+td { padding: 10px 14px; border-bottom: 1px solid var(--border); color: var(--text-mid); vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+@media (max-width: 600px) { .contact-grid { grid-template-columns: 1fr; } }
+.contact-card {
+  background: var(--off-white); border: 1px solid var(--border); border-radius: var(--r-md);
+  padding: 18px 20px;
+}
+.contact-card .label { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text-light); margin-bottom: 4px; }
+.contact-card .val { font-size: .9rem; font-weight: 600; color: var(--navy); }
+.contact-card .val a { color: var(--teal); text-decoration: none; }
+.divider { height: 1px; background: var(--border); margin: 28px 0; }
+
+/* FOOTER */
+.policy-footer {
+  background: var(--navy); padding: 36px 28px; text-align: center;
+}
+.pf-inner { max-width: 600px; margin: 0 auto; }
+.pf-brand { font-family: var(--font-d); font-size: 1.4rem; color: white; margin-bottom: 8px; }
+.pf-sub { font-size: .85rem; color: rgba(255,255,255,.55); margin-bottom: 20px; }
+.pf-links { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; }
+.pf-links a { font-size: .83rem; color: rgba(255,255,255,.65); text-decoration: none; }
+.pf-links a:hover { color: #72EAE0; }
+.pf-copy { font-size: .75rem; color: rgba(255,255,255,.35); margin-top: 20px; }
+
+@media (max-width: 600px) {
+  .section-block { padding: 28px 20px; }
+  .policy-meta { flex-direction: column; gap: 8px; align-items: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-in">
+    <a href="index.html" class="nav-brand">
+      <div class="nav-logo-mark">🤝</div>
+      <span class="nav-name">Mombo</span>
+    </a>
+    <a href="index.html" class="nav-back">← Back to Home</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="policy-hero">
+  <div class="hero-inner">
+    <div class="policy-tag">🔒 Legal Document</div>
+    <h1 class="policy-title">Privacy <em>Policy</em></h1>
+    <p class="policy-sub">How Rocketwave Ventures LLP collects, uses, protects and processes your personal information in connection with Mombo Companion Care services.</p>
+    <div class="policy-meta">
+      <span><strong>Effective Date:</strong> 1 June 2025</span>
+      <span><strong>Last Updated:</strong> 1 June 2025</span>
+      <span><strong>Version:</strong> 1.0</span>
+      <span><strong>Jurisdiction:</strong> India</span>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="page-wrap">
+
+  <!-- TOC -->
+  <aside class="toc">
+    <div class="toc-title">Contents</div>
+    <ul class="toc-list">
+      <li><a href="#s1"><span class="toc-num">01</span> Who We Are</a></li>
+      <li><a href="#s2"><span class="toc-num">02</span> Information We Collect</a></li>
+      <li><a href="#s3"><span class="toc-num">03</span> How We Use Your Information</a></li>
+      <li><a href="#s4"><span class="toc-num">04</span> Sensitive & Health Data</a></li>
+      <li><a href="#s5"><span class="toc-num">05</span> Information Sharing</a></li>
+      <li><a href="#s6"><span class="toc-num">06</span> GPS & Location Data</a></li>
+      <li><a href="#s7"><span class="toc-num">07</span> Data Retention</a></li>
+      <li><a href="#s8"><span class="toc-num">08</span> Data Security</a></li>
+      <li><a href="#s9"><span class="toc-num">09</span> Your Rights</a></li>
+      <li><a href="#s10"><span class="toc-num">10</span> Children's Privacy</a></li>
+      <li><a href="#s11"><span class="toc-num">11</span> Cookies</a></li>
+      <li><a href="#s12"><span class="toc-num">12</span> Cross-Border Transfers</a></li>
+      <li><a href="#s13"><span class="toc-num">13</span> NRI & Overseas Users</a></li>
+      <li><a href="#s14"><span class="toc-num">14</span> Changes to Policy</a></li>
+      <li><a href="#s15"><span class="toc-num">15</span> Grievance Officer</a></li>
+    </ul>
+  </aside>
+
+  <!-- CONTENT -->
+  <main class="policy-content">
+
+    <div class="highlight-box">
+      <div class="hb-ico">ℹ️</div>
+      <div class="hb-body">This Privacy Policy applies to <strong>Mombo Companion Care</strong>, a brand owned and operated by <strong>Rocketwave Ventures LLP</strong> (hereinafter "Mombo", "we", "us", or "our"). By using our website (mombo.in), contacting us via WhatsApp, phone or email, or subscribing to any care plan, you agree to the practices described here.</div>
+    </div>
+
+    <!-- S1 -->
+    <div class="section-block" id="s1">
+      <div class="sec-header">
+        <div class="sec-ico">🏢</div>
+        <div>
+          <div class="sec-num">Section 01</div>
+          <div class="sec-title">Who We Are</div>
+        </div>
+      </div>
+      <p><strong>Rocketwave Ventures LLP</strong> is a Limited Liability Partnership registered under the Limited Liability Partnership Act, 2008 in India. We operate the brand "Mombo Companion Care", a professional elder-care and companion service currently operating in Bengaluru with plans to expand to other Indian cities.</p>
+      <p>Our registered office is in Bengaluru, Karnataka, India. We are the <strong>Data Fiduciary</strong> for all personal data collected through our services, as defined under the Digital Personal Data Protection Act, 2023 (DPDP Act).</p>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="label">Legal Entity</div>
+          <div class="val">Rocketwave Ventures LLP</div>
+        </div>
+        <div class="contact-card">
+          <div class="label">Brand Name</div>
+          <div class="val">Mombo Companion Care</div>
+        </div>
+        <div class="contact-card">
+          <div class="label">Website</div>
+          <div class="val"><a href="https://mombo.in">mombo.in</a></div>
+        </div>
+        <div class="contact-card">
+          <div class="label">Email</div>
+          <div class="val"><a href="mailto:contact@mombo.in">contact@mombo.in</a></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S2 -->
+    <div class="section-block" id="s2">
+      <div class="sec-header">
+        <div class="sec-ico">📋</div>
+        <div>
+          <div class="sec-num">Section 02</div>
+          <div class="sec-title">Information We Collect</div>
+        </div>
+      </div>
+
+      <h3>2.1 Information You Provide Directly</h3>
+      <ul>
+        <li>Full name, age, gender and contact details (phone number, email, WhatsApp number) of the service requester (usually an adult family member)</li>
+        <li>Name, age, address, and physical/medical condition of the care recipient (elderly parent or dependent)</li>
+        <li>Home address, locality, and care location details</li>
+        <li>Payment information (handled via third-party payment processors — we do not store raw card data)</li>
+        <li>Communications you send us via email, WhatsApp, phone calls, or our website</li>
+        <li>Feedback, ratings, and review content you submit</li>
+        <li>Emergency contact information</li>
+        <li>Preferences for companion language, gender, or specialisation</li>
+      </ul>
+
+      <h3>2.2 Information Collected Automatically</h3>
+      <ul>
+        <li>IP address, browser type, device information, and OS when you visit mombo.in</li>
+        <li>Pages visited, referral source, and session duration on our website</li>
+        <li>WhatsApp communication metadata (timestamps, message status) via WhatsApp Business API</li>
+      </ul>
+
+      <h3>2.3 Information from Third Parties</h3>
+      <ul>
+        <li>Police verification reports for companion staff (sourced from authorised verification agencies)</li>
+        <li>Identity and background verification results from our HR and onboarding partners</li>
+        <li>Payment confirmation status from payment gateway providers</li>
+      </ul>
+
+      <div class="highlight-box gold">
+        <div class="hb-ico">⚠️</div>
+        <div class="hb-body"><strong>Note on Care Recipients:</strong> We collect health-related and personal information about elderly care recipients on the basis that the subscribing family member (service requester) provides consent on their behalf. We encourage you to inform the care recipient that their information is being shared.</div>
+      </div>
+    </div>
+
+    <!-- S3 -->
+    <div class="section-block" id="s3">
+      <div class="sec-header">
+        <div class="sec-ico">🎯</div>
+        <div>
+          <div class="sec-num">Section 03</div>
+          <div class="sec-title">How We Use Your Information</div>
+        </div>
+      </div>
+      <p>We use personal information for the following purposes, consistent with the basis of collection:</p>
+      <table>
+        <thead>
+          <tr><th>Purpose</th><th>Legal Basis (DPDP Act)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Providing companion care services as subscribed</td><td>Contractual necessity / consent</td></tr>
+          <tr><td>Matching appropriate companions to care recipients</td><td>Contractual necessity</td></tr>
+          <tr><td>Sending booking confirmations and service updates</td><td>Contractual necessity</td></tr>
+          <tr><td>Sharing live GPS location of companion with you</td><td>Consent + contractual necessity</td></tr>
+          <tr><td>Conducting safety background checks on companions</td><td>Legitimate interest (safety)</td></tr>
+          <tr><td>Grievance resolution and customer support</td><td>Legal obligation / legitimate interest</td></tr>
+          <tr><td>Sending service reminders and wellness check-in updates</td><td>Consent</td></tr>
+          <tr><td>Improving our services and companion training</td><td>Legitimate interest (aggregate/anonymised)</td></tr>
+          <tr><td>Compliance with applicable Indian law and regulatory requirements</td><td>Legal obligation</td></tr>
+          <tr><td>Fraud prevention and safety incident management</td><td>Legitimate interest / legal obligation</td></tr>
+          <tr><td>Marketing communications (only with explicit opt-in)</td><td>Consent</td></tr>
+        </tbody>
+      </table>
+      <p>We do <strong>not</strong> sell your personal data to advertisers or third-party marketers under any circumstances.</p>
+    </div>
+
+    <!-- S4 -->
+    <div class="section-block" id="s4">
+      <div class="sec-header">
+        <div class="sec-ico">🏥</div>
+        <div>
+          <div class="sec-num">Section 04</div>
+          <div class="sec-title">Sensitive & Health Data</div>
+        </div>
+      </div>
+      <p>Given the nature of elder-care services, we may collect <strong>Sensitive Personal Data or Information (SPDI)</strong> as defined under the IT (Amendment) Act 2008 and the DPDP Act 2023, including:</p>
+      <ul>
+        <li>Medical conditions, diagnoses, disabilities, mobility limitations of care recipients</li>
+        <li>Medication schedules, dietary restrictions, and healthcare preferences</li>
+        <li>Mental health conditions (e.g., dementia, Alzheimer's, depression) where disclosed</li>
+        <li>Biometric or physiological data (e.g., if a companion assists with at-home health monitoring)</li>
+      </ul>
+      <div class="highlight-box">
+        <div class="hb-ico">🔐</div>
+        <div class="hb-body"><strong>Special Safeguards:</strong> Sensitive health data is accessible only to the assigned care coordinator and companion on a strict need-to-know basis. It is stored in encrypted form and never shared with third parties except as required for direct care delivery or by law. We obtain explicit consent before collecting sensitive health information.</div>
+      </div>
+    </div>
+
+    <!-- S5 -->
+    <div class="section-block" id="s5">
+      <div class="sec-header">
+        <div class="sec-ico">🤝</div>
+        <div>
+          <div class="sec-num">Section 05</div>
+          <div class="sec-title">Information Sharing</div>
+        </div>
+      </div>
+      <p>We do <strong>not</strong> sell, trade, or rent your personal information. We may share your information with:</p>
+
+      <h3>5.1 Companion Staff</h3>
+      <p>Assigned companions receive only the care-relevant information they need (name, location, medical notes, preferences) to deliver the service. They are bound by confidentiality obligations in their service agreements.</p>
+
+      <h3>5.2 Service Providers & Technology Partners</h3>
+      <ul>
+        <li>Payment processors (e.g., Razorpay) — for transaction processing only</li>
+        <li>Cloud hosting providers — for secure data storage under data processing agreements</li>
+        <li>WhatsApp Business API providers — for communication facilitation</li>
+        <li>Background verification agencies — for companion staff screening</li>
+        <li>CRM and customer support software — for service delivery</li>
+      </ul>
+      <p>All third-party processors are contractually obligated to handle your data in accordance with applicable law and our data security standards.</p>
+
+      <h3>5.3 Legal & Regulatory Disclosure</h3>
+      <p>We may disclose information where required by law, court order, or government authority including but not limited to: the DPDP Board, Police authorities in case of a safety incident, courts, or regulatory bodies.</p>
+
+      <h3>5.4 Safety Emergencies</h3>
+      <p>In genuine medical or safety emergencies involving a care recipient, we may share relevant information with emergency services, hospitals, or designated emergency contacts without prior consent, as permitted under applicable law.</p>
+
+      <h3>5.5 Business Transfers</h3>
+      <p>In the event of a merger, acquisition, or sale of assets, personal data may be transferred as part of the business, subject to the same privacy protections and with prior notice to users where feasible.</p>
+    </div>
+
+    <!-- S6 -->
+    <div class="section-block" id="s6">
+      <div class="sec-header">
+        <div class="sec-ico">📍</div>
+        <div>
+          <div class="sec-num">Section 06</div>
+          <div class="sec-title">GPS & Location Data</div>
+        </div>
+      </div>
+      <p>Mombo's value proposition includes <strong>live GPS tracking</strong> of companions during active care sessions. This involves:</p>
+      <ul>
+        <li>Real-time location data of the companion collected via the Mombo companion app during service hours only</li>
+        <li>Location data shared with the subscribing family member for safety and reassurance</li>
+        <li>Location data is <strong>not collected outside active service windows</strong></li>
+        <li>Historical trip records retained for up to 12 months for safety audit and dispute resolution</li>
+        <li>Location of the care recipient's home address stored securely to dispatch companions</li>
+      </ul>
+      <div class="highlight-box">
+        <div class="hb-ico">📱</div>
+        <div class="hb-body"><strong>Companion Consent:</strong> All Mombo companions consent to GPS tracking during service hours as a condition of their service agreement. Tracking is automatically deactivated when a session is marked complete.</div>
+      </div>
+    </div>
+
+    <!-- S7 -->
+    <div class="section-block" id="s7">
+      <div class="sec-header">
+        <div class="sec-ico">🗓️</div>
+        <div>
+          <div class="sec-num">Section 07</div>
+          <div class="sec-title">Data Retention</div>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Data Category</th><th>Retention Period</th><th>Reason</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Active subscriber account data</td><td>Duration of subscription + 3 years</td><td>Service continuity, legal compliance</td></tr>
+          <tr><td>Care session records & visit logs</td><td>3 years from last service date</td><td>Dispute resolution, audit</td></tr>
+          <tr><td>Health & medical notes</td><td>3 years from last service date</td><td>Care continuity, legal</td></tr>
+          <tr><td>Payment & billing records</td><td>8 years</td><td>Income Tax Act, GST compliance</td></tr>
+          <tr><td>GPS trip logs</td><td>12 months</td><td>Safety audit</td></tr>
+          <tr><td>Communication records (email/WhatsApp)</td><td>2 years</td><td>Dispute resolution</td></tr>
+          <tr><td>Grievance records</td><td>3 years from resolution</td><td>Legal compliance</td></tr>
+          <tr><td>Background verification reports</td><td>Duration of companion employment + 2 years</td><td>Safety accountability</td></tr>
+        </tbody>
+      </table>
+      <p>After the applicable retention period, data is securely deleted or anonymised. You may request early deletion (see Section 09), subject to legal retention obligations.</p>
+    </div>
+
+    <!-- S8 -->
+    <div class="section-block" id="s8">
+      <div class="sec-header">
+        <div class="sec-ico">🛡️</div>
+        <div>
+          <div class="sec-num">Section 08</div>
+          <div class="sec-title">Data Security</div>
+        </div>
+      </div>
+      <p>We implement industry-standard technical and organisational security measures including:</p>
+      <ul>
+        <li><strong>Encryption:</strong> All sensitive data is encrypted at rest (AES-256) and in transit (TLS 1.2+)</li>
+        <li><strong>Access Controls:</strong> Role-based access with minimum-necessary-privilege principles; companion staff access only assigned care records</li>
+        <li><strong>Secure Infrastructure:</strong> Cloud infrastructure with SOC 2 compliant providers</li>
+        <li><strong>Audit Logs:</strong> Access to sensitive records is logged and regularly audited</li>
+        <li><strong>Staff Training:</strong> All employees and companions receive mandatory data privacy training</li>
+        <li><strong>Incident Response:</strong> We maintain a data breach response plan and will notify affected individuals and the DPDP Board as required by law</li>
+      </ul>
+      <div class="highlight-box gold">
+        <div class="hb-ico">⚠️</div>
+        <div class="hb-body"><strong>No system is 100% secure.</strong> While we take every reasonable precaution, we cannot guarantee absolute security. We encourage you not to share highly sensitive information (such as banking credentials) over WhatsApp or email with us.</div>
+      </div>
+    </div>
+
+    <!-- S9 -->
+    <div class="section-block" id="s9">
+      <div class="sec-header">
+        <div class="sec-ico">✅</div>
+        <div>
+          <div class="sec-num">Section 09</div>
+          <div class="sec-title">Your Rights</div>
+        </div>
+      </div>
+      <p>Under the Digital Personal Data Protection Act, 2023 and other applicable Indian laws, you have the following rights:</p>
+      <ul>
+        <li><strong>Right to Access:</strong> Request a copy of the personal data we hold about you or your care recipient</li>
+        <li><strong>Right to Correction:</strong> Request correction of inaccurate or incomplete personal data</li>
+        <li><strong>Right to Erasure:</strong> Request deletion of your personal data (subject to legal retention requirements and active contractual obligations)</li>
+        <li><strong>Right to Withdraw Consent:</strong> Withdraw consent for any processing based on consent, without affecting the lawfulness of prior processing</li>
+        <li><strong>Right to Grievance Redressal:</strong> Lodge a complaint with our Grievance Officer (Section 15) or the DPDP Board</li>
+        <li><strong>Right to Nominate:</strong> Nominate a trusted person to exercise your data rights in case of death or incapacity</li>
+      </ul>
+      <p>To exercise any of these rights, write to us at <a href="mailto:privacy@mombo.in" style="color:var(--teal)">privacy@mombo.in</a> or contact our Grievance Officer. We will acknowledge your request within <strong>3 business days</strong> and fulfil it within <strong>30 days</strong> (extendable by 15 days with notice).</p>
+    </div>
+
+    <!-- S10 -->
+    <div class="section-block" id="s10">
+      <div class="sec-header">
+        <div class="sec-ico">👶</div>
+        <div>
+          <div class="sec-num">Section 10</div>
+          <div class="sec-title">Children's Privacy</div>
+        </div>
+      </div>
+      <p>Mombo's services are directed at adults and are not intended for individuals under 18 years of age. We do not knowingly collect personal data from minors. If a care recipient is a minor (e.g., in rare cases of accompanied outing support for a dependent), parental or guardian consent is mandatory and must be obtained before booking.</p>
+      <p>If you believe we have inadvertently collected data from a minor without appropriate consent, please contact us immediately at <a href="mailto:privacy@mombo.in" style="color:var(--teal)">privacy@mombo.in</a> and we will delete it promptly.</p>
+    </div>
+
+    <!-- S11 -->
+    <div class="section-block" id="s11">
+      <div class="sec-header">
+        <div class="sec-ico">🍪</div>
+        <div>
+          <div class="sec-num">Section 11</div>
+          <div class="sec-title">Cookies & Tracking Technologies</div>
+        </div>
+      </div>
+      <p>Our website (mombo.in) may use the following cookies and similar technologies:</p>
+      <table>
+        <thead>
+          <tr><th>Cookie Type</th><th>Purpose</th><th>Duration</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Essential / Functional</td><td>Core website functionality; cannot be disabled</td><td>Session / 1 year</td></tr>
+          <tr><td>Analytics (e.g., Google Analytics)</td><td>Understanding website usage to improve it; anonymised data</td><td>Up to 2 years</td></tr>
+          <tr><td>Marketing / Remarketing</td><td>Showing relevant ads on third-party platforms (only with consent)</td><td>Up to 1 year</td></tr>
+        </tbody>
+      </table>
+      <p>You can manage your cookie preferences via your browser settings. Disabling essential cookies may affect website functionality.</p>
+    </div>
+
+    <!-- S12 -->
+    <div class="section-block" id="s12">
+      <div class="sec-header">
+        <div class="sec-ico">🌏</div>
+        <div>
+          <div class="sec-num">Section 12</div>
+          <div class="sec-title">Cross-Border Data Transfers</div>
+        </div>
+      </div>
+      <p>We primarily store and process your data in India. Where we use third-party service providers with servers outside India (e.g., cloud infrastructure, communication tools), we ensure:</p>
+      <ul>
+        <li>Such transfers are covered by appropriate contractual safeguards (standard contractual clauses)</li>
+        <li>The recipient country provides an adequate level of data protection or the transfer is otherwise permitted under Indian law</li>
+        <li>Sensitive health data is, wherever possible, kept on servers located within India</li>
+      </ul>
+    </div>
+
+    <!-- S13 -->
+    <div class="section-block" id="s13">
+      <div class="sec-header">
+        <div class="sec-ico">✈️</div>
+        <div>
+          <div class="sec-num">Section 13</div>
+          <div class="sec-title">NRI & Overseas Users</div>
+        </div>
+      </div>
+      <p>Mombo specifically serves <strong>Non-Resident Indians (NRIs)</strong> who subscribe to care services for their parents or relatives in India. If you are accessing our services from outside India:</p>
+      <ul>
+        <li>Your personal data (name, contact, payment details) will be processed in India and governed by Indian data protection law</li>
+        <li>Communication over WhatsApp, email, or other platforms may be subject to the laws of your country of residence — please review applicable local regulations</li>
+        <li>By using our services from abroad, you acknowledge that your data may be transferred to and processed in India</li>
+        <li>For users in the European Economic Area (EEA), we rely on the "necessary for performance of a contract" basis under GDPR for processing; for marketing communications, we rely on explicit consent</li>
+      </ul>
+    </div>
+
+    <!-- S14 -->
+    <div class="section-block" id="s14">
+      <div class="sec-header">
+        <div class="sec-ico">📝</div>
+        <div>
+          <div class="sec-num">Section 14</div>
+          <div class="sec-title">Changes to This Policy</div>
+        </div>
+      </div>
+      <p>We may update this Privacy Policy from time to time to reflect changes in our services, technology, legal requirements, or business practices. When we make material changes:</p>
+      <ul>
+        <li>We will update the "Last Updated" date at the top of this page</li>
+        <li>For significant changes, we will notify you via email or WhatsApp at least <strong>15 days before</strong> the change takes effect</li>
+        <li>Continued use of our services after the effective date constitutes acceptance of the updated policy</li>
+      </ul>
+      <p>We encourage you to review this policy periodically. Older versions are available on request by emailing <a href="mailto:privacy@mombo.in" style="color:var(--teal)">privacy@mombo.in</a>.</p>
+    </div>
+
+    <!-- S15 -->
+    <div class="section-block" id="s15">
+      <div class="sec-header">
+        <div class="sec-ico">📞</div>
+        <div>
+          <div class="sec-num">Section 15</div>
+          <div class="sec-title">Grievance Officer & Contact</div>
+        </div>
+      </div>
+      <p>In accordance with the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021 and the Digital Personal Data Protection Act, 2023, we have appointed a <strong>Grievance Officer</strong>:</p>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="label">Designation</div>
+          <div class="val">Grievance Officer — Mombo</div>
+        </div>
+        <div class="contact-card">
+          <div class="label">Organisation</div>
+          <div class="val">Rocketwave Ventures LLP</div>
+        </div>
+        <div class="contact-card">
+          <div class="label">Email</div>
+          <div class="val"><a href="mailto:grievance@mombo.in">grievance@mombo.in</a></div>
+        </div>
+        <div class="contact-card">
+          <div class="label">Privacy Email</div>
+          <div class="val"><a href="mailto:privacy@mombo.in">privacy@mombo.in</a></div>
+        </div>
+      </div>
+      <p style="margin-top: 16px;">Grievances will be acknowledged within <strong>3 business days</strong> and resolved within <strong>30 days</strong> of receipt. If you are not satisfied with our response, you may escalate to the <strong>Data Protection Board of India</strong> once constituted under the DPDP Act.</p>
+    </div>
+
+  </main>
+</div>
+
+<!-- FOOTER -->
+<div class="policy-footer">
+  <div class="pf-inner">
+    <div class="pf-brand">Mombo Companion Care</div>
+    <div class="pf-sub">A brand of Rocketwave Ventures LLP · Bengaluru, India</div>
+    <div class="pf-links">
+      <a href="mombo_privacy_policy.html">Privacy Policy</a>
+      <a href="mombo_terms_conditions.html">Terms & Conditions</a>
+      <a href="mombo_refund_policy.html">Refund Policy</a>
+      <a href="mailto:contact@mombo.in">Contact Us</a>
+    </div>
+    <div class="pf-copy">© 2025 Rocketwave Ventures LLP. All rights reserved.</div>
+  </div>
+</div>
+
+<script>
+// Highlight active TOC item on scroll
+const sections = document.querySelectorAll('.section-block[id]');
+const tocLinks = document.querySelectorAll('.toc-list a');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      tocLinks.forEach(l => l.classList.remove('active'));
+      const active = document.querySelector(`.toc-list a[href="#${entry.target.id}"]`);
+      if (active) active.classList.add('active');
+    }
+  });
+}, { threshold: 0.3 });
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>

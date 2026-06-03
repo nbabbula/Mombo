@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terms & Conditions — Mombo Companion Care</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal: #0D9E8C; --teal-dark: #097A6C; --teal-light: #E4F7F5; --teal-mid: #A8DDD8;
+  --navy: #1B3A5C; --navy-light: #EBF0F6; --gold: #E8861A; --gold-light: #FEF0E0;
+  --coral: #E05C4B; --coral-light: #FDECEA; --sage: #5B8A6F; --sage-light: #EAF3ED;
+  --cream: #FDFAF5; --off-white: #F7FDFC; --white: #FFFFFF;
+  --text: #1A2B3C; --text-mid: #4A5568; --text-light: #7A8899; --border: #E0EEEB;
+  --r-sm: 10px; --r-md: 16px; --r-lg: 24px;
+  --font-d: 'DM Serif Display', Georgia, serif;
+  --font-b: 'DM Sans', system-ui, sans-serif;
+  --sh-sm: 0 2px 14px rgba(13,158,140,.09);
+  --sh-md: 0 6px 28px rgba(13,158,140,.13);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-b); background: var(--off-white); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--teal-light); }
+::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 3px; }
+
+nav {
+  position: sticky; top: 0; z-index: 200;
+  background: rgba(255,255,255,.96); backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-in {
+  max-width: 1120px; margin: 0 auto; padding: 0 28px;
+  display: flex; align-items: center; justify-content: space-between; height: 64px;
+}
+.nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.nav-logo-mark { width: 36px; height: 36px; background: var(--teal); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+.nav-name { font-family: var(--font-d); font-size: 1.3rem; color: var(--navy); }
+.nav-back { font-size: .85rem; font-weight: 500; color: var(--teal); text-decoration: none; display: flex; align-items: center; gap: 6px; }
+.nav-back:hover { color: var(--teal-dark); }
+
+.policy-hero {
+  background: linear-gradient(135deg, #0D4A5C 0%, #1B3A5C 50%, #2D5C7A 100%);
+  padding: 64px 28px 52px; text-align: center; position: relative; overflow: hidden;
+}
+.policy-hero::before { content: ''; position: absolute; top: -100px; left: -100px; width: 400px; height: 400px; background: radial-gradient(circle, rgba(13,158,140,.2) 0%, transparent 60%); }
+.policy-hero::after { content: ''; position: absolute; bottom: -60px; right: 10%; width: 300px; height: 300px; background: radial-gradient(circle, rgba(232,134,26,.12) 0%, transparent 60%); }
+.hero-inner { max-width: 720px; margin: 0 auto; position: relative; z-index: 1; }
+.policy-tag { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); color: rgba(255,255,255,.9); font-size: .78rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; padding: 6px 16px; border-radius: 50px; margin-bottom: 20px; }
+.policy-title { font-family: var(--font-d); font-size: clamp(2rem, 4vw, 3rem); color: white; line-height: 1.15; margin-bottom: 14px; }
+.policy-title em { color: #72EAE0; font-style: italic; }
+.policy-sub { font-size: 1rem; color: rgba(255,255,255,.72); font-weight: 300; max-width: 540px; margin: 0 auto 28px; }
+.policy-meta { display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; font-size: .8rem; color: rgba(255,255,255,.65); }
+.policy-meta span { display: flex; align-items: center; gap: 6px; }
+.policy-meta strong { color: rgba(255,255,255,.9); }
+
+.page-wrap { max-width: 1120px; margin: 0 auto; padding: 60px 28px; display: grid; grid-template-columns: 240px 1fr; gap: 56px; align-items: start; }
+@media (max-width: 768px) { .page-wrap { grid-template-columns: 1fr; } .toc { display: none; } }
+
+.toc { position: sticky; top: 84px; }
+.toc-title { font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--text-light); margin-bottom: 14px; }
+.toc-list { list-style: none; display: flex; flex-direction: column; gap: 2px; }
+.toc-list a { display: flex; align-items: center; gap: 9px; font-size: .83rem; color: var(--text-mid); text-decoration: none; padding: 7px 12px; border-radius: var(--r-sm); transition: all .2s; border-left: 2px solid transparent; }
+.toc-list a:hover, .toc-list a.active { background: var(--teal-light); color: var(--teal-dark); border-left-color: var(--teal); }
+.toc-num { font-size: .7rem; font-weight: 700; color: var(--teal); min-width: 18px; }
+
+.policy-content { min-width: 0; }
+.section-block { background: white; border: 1px solid var(--border); border-radius: var(--r-lg); padding: 40px 44px; margin-bottom: 24px; transition: box-shadow .2s; }
+.section-block:hover { box-shadow: var(--sh-sm); }
+.sec-header { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 24px; }
+.sec-ico { width: 48px; height: 48px; flex-shrink: 0; border-radius: var(--r-sm); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; background: var(--teal-light); }
+.sec-num { font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--teal); margin-bottom: 4px; }
+.sec-title { font-family: var(--font-d); font-size: 1.45rem; color: var(--navy); line-height: 1.2; }
+h3 { font-size: 1rem; font-weight: 700; color: var(--navy); margin: 28px 0 10px; }
+p { font-size: .95rem; color: var(--text-mid); line-height: 1.78; margin-bottom: 16px; }
+p:last-child { margin-bottom: 0; }
+ul, ol { padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+ul li, ol li { font-size: .92rem; color: var(--text-mid); line-height: 1.68; display: flex; align-items: flex-start; gap: 10px; }
+ul li::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--teal); flex-shrink: 0; margin-top: 7px; }
+ol { counter-reset: ol-c; }
+ol li { counter-increment: ol-c; }
+ol li::before { content: counter(ol-c); font-size: .7rem; font-weight: 700; color: white; background: var(--teal); border-radius: 50%; min-width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+.highlight-box { background: var(--teal-light); border: 1px solid var(--teal-mid); border-radius: var(--r-md); padding: 18px 20px; margin: 20px 0; display: flex; gap: 14px; align-items: flex-start; }
+.highlight-box.gold { background: var(--gold-light); border-color: #F5C98C; }
+.highlight-box.coral { background: var(--coral-light); border-color: #F0A89E; }
+.highlight-box.navy { background: var(--navy-light); border-color: #BDD0E6; }
+.hb-ico { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+.hb-body { font-size: .88rem; color: var(--text); line-height: 1.68; }
+.hb-body strong { color: var(--navy); }
+table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: .88rem; }
+th { background: var(--navy-light); color: var(--navy); font-weight: 600; padding: 10px 14px; text-align: left; font-size: .82rem; }
+td { padding: 10px 14px; border-bottom: 1px solid var(--border); color: var(--text-mid); vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+@media (max-width: 600px) { .contact-grid { grid-template-columns: 1fr; } }
+.contact-card { background: var(--off-white); border: 1px solid var(--border); border-radius: var(--r-md); padding: 18px 20px; }
+.contact-card .label { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text-light); margin-bottom: 4px; }
+.contact-card .val { font-size: .9rem; font-weight: 600; color: var(--navy); }
+.contact-card .val a { color: var(--teal); text-decoration: none; }
+.plan-table td:first-child { font-weight: 600; color: var(--navy); white-space: nowrap; }
+.plan-table td:nth-child(2) { font-family: var(--font-d); font-size: 1.1rem; color: var(--teal); }
+.badge { display: inline-flex; align-items: center; gap: 5px; font-size: .72rem; font-weight: 600; padding: 3px 10px; border-radius: 50px; }
+.badge-green { background: #D1FAE5; color: #065F46; }
+.badge-red { background: #FEE2E2; color: #991B1B; }
+
+.policy-footer { background: var(--navy); padding: 36px 28px; text-align: center; }
+.pf-inner { max-width: 600px; margin: 0 auto; }
+.pf-brand { font-family: var(--font-d); font-size: 1.4rem; color: white; margin-bottom: 8px; }
+.pf-sub { font-size: .85rem; color: rgba(255,255,255,.55); margin-bottom: 20px; }
+.pf-links { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; }
+.pf-links a { font-size: .83rem; color: rgba(255,255,255,.65); text-decoration: none; }
+.pf-links a:hover { color: #72EAE0; }
+.pf-copy { font-size: .75rem; color: rgba(255,255,255,.35); margin-top: 20px; }
+@media (max-width: 600px) { .section-block { padding: 28px 20px; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <a href="index.html" class="nav-brand">
+      <div class="nav-logo-mark">🤝</div>
+      <span class="nav-name">Mombo</span>
+    </a>
+    <a href="index.html" class="nav-back">← Back to Home</a>
+  </div>
+</nav>
+
+<div class="policy-hero">
+  <div class="hero-inner">
+    <div class="policy-tag">📄 Legal Document</div>
+    <h1 class="policy-title">Terms &amp; <em>Conditions</em></h1>
+    <p class="policy-sub">The terms governing your use of Mombo Companion Care services provided by Rocketwave Ventures LLP. Please read carefully before subscribing.</p>
+    <div class="policy-meta">
+      <span><strong>Effective Date:</strong> 1 June 2025</span>
+      <span><strong>Last Updated:</strong> 1 June 2025</span>
+      <span><strong>Governing Law:</strong> India</span>
+      <span><strong>Jurisdiction:</strong> Bengaluru, Karnataka</span>
+    </div>
+  </div>
+</div>
+
+<div class="page-wrap">
+  <aside class="toc">
+    <div class="toc-title">Contents</div>
+    <ul class="toc-list">
+      <li><a href="#t1"><span class="toc-num">01</span> Definitions</a></li>
+      <li><a href="#t2"><span class="toc-num">02</span> Acceptance of Terms</a></li>
+      <li><a href="#t3"><span class="toc-num">03</span> Service Description</a></li>
+      <li><a href="#t4"><span class="toc-num">04</span> Eligibility</a></li>
+      <li><a href="#t5"><span class="toc-num">05</span> Subscription Plans</a></li>
+      <li><a href="#t6"><span class="toc-num">06</span> Booking & Scheduling</a></li>
+      <li><a href="#t7"><span class="toc-num">07</span> Companion Conduct</a></li>
+      <li><a href="#t8"><span class="toc-num">08</span> User Obligations</a></li>
+      <li><a href="#t9"><span class="toc-num">09</span> Scope Limitations</a></li>
+      <li><a href="#t10"><span class="toc-num">10</span> Safety & Emergencies</a></li>
+      <li><a href="#t11"><span class="toc-num">11</span> Payments & Billing</a></li>
+      <li><a href="#t12"><span class="toc-num">12</span> Liability & Indemnity</a></li>
+      <li><a href="#t13"><span class="toc-num">13</span> Intellectual Property</a></li>
+      <li><a href="#t14"><span class="toc-num">14</span> Termination</a></li>
+      <li><a href="#t15"><span class="toc-num">15</span> Dispute Resolution</a></li>
+      <li><a href="#t16"><span class="toc-num">16</span> Governing Law</a></li>
+      <li><a href="#t17"><span class="toc-num">17</span> Miscellaneous</a></li>
+      <li><a href="#t18"><span class="toc-num">18</span> Contact</a></li>
+    </ul>
+  </aside>
+
+  <main class="policy-content">
+
+    <div class="highlight-box coral">
+      <div class="hb-ico">⚠️</div>
+      <div class="hb-body"><strong>Please read these Terms carefully.</strong> By subscribing to any Mombo plan, booking a service, or accessing our website, you agree to be bound by these Terms and Conditions. If you do not agree, please do not use our services.</div>
+    </div>
+
+    <!-- T1 -->
+    <div class="section-block" id="t1">
+      <div class="sec-header">
+        <div class="sec-ico">📖</div>
+        <div><div class="sec-num">Section 01</div><div class="sec-title">Definitions</div></div>
+      </div>
+      <p>In these Terms, the following words have the meanings assigned below:</p>
+      <ul>
+        <li><strong>"Company"</strong> means Rocketwave Ventures LLP, operating the brand Mombo Companion Care.</li>
+        <li><strong>"User" / "Client"</strong> means the person (typically an adult family member) who subscribes to Mombo's services and accepts these Terms.</li>
+        <li><strong>"Care Recipient"</strong> means the elderly parent, relative or dependent for whom care services are booked.</li>
+        <li><strong>"Companion"</strong> means a trained, background-verified care associate employed or engaged by Mombo to deliver services.</li>
+        <li><strong>"Session"</strong> means a single booked care visit or outing, as defined under the subscribed plan.</li>
+        <li><strong>"Care Coordinator"</strong> means the Mombo staff member assigned to oversee and manage your care account.</li>
+        <li><strong>"Plan"</strong> means any of the subscription tiers offered by Mombo (Essential, Care Plus, Premium, or pay-per-visit).</li>
+        <li><strong>"Platform"</strong> means the Mombo website (mombo.in), WhatsApp channel, phone helpline, and any other official communication channels.</li>
+      </ul>
+    </div>
+
+    <!-- T2 -->
+    <div class="section-block" id="t2">
+      <div class="sec-header">
+        <div class="sec-ico">✍️</div>
+        <div><div class="sec-num">Section 02</div><div class="sec-title">Acceptance of Terms</div></div>
+      </div>
+      <p>These Terms constitute a legally binding agreement between you and Rocketwave Ventures LLP. You accept these Terms by:</p>
+      <ul>
+        <li>Subscribing to any Mombo plan (online, via WhatsApp, or by phone)</li>
+        <li>Making any payment to Mombo for services</li>
+        <li>Booking a Session through any channel</li>
+        <li>Accessing or using the Mombo website or communicating through our official channels</li>
+      </ul>
+      <p>If you are subscribing on behalf of a care recipient or another family member, you represent that you have the authority to do so and that all information provided about the care recipient is accurate to the best of your knowledge.</p>
+    </div>
+
+    <!-- T3 -->
+    <div class="section-block" id="t3">
+      <div class="sec-header">
+        <div class="sec-ico">🤝</div>
+        <div><div class="sec-num">Section 03</div><div class="sec-title">Service Description</div></div>
+      </div>
+      <p>Mombo Companion Care provides professional, non-medical companion and assistance services for elderly individuals and dependents in India. Our services include:</p>
+      <ul>
+        <li><strong>Assisted Outings:</strong> Accompanying care recipients to doctor appointments, hospitals, diagnostics, pharmacies, banks, temples, shopping, recreational visits, etc.</li>
+        <li><strong>Daily Errand Support:</strong> Grocery shopping, bill payments, pharmacy pickups, administrative tasks on behalf of care recipients</li>
+        <li><strong>Companionship Visits:</strong> Scheduled home visits for conversation, engagement, light activity, and social connection</li>
+        <li><strong>Post-Hospitalisation Transitional Support:</strong> Accompanying and supporting care recipients after hospital discharge</li>
+        <li><strong>NRI Remote Care Coordination:</strong> Regular wellness check-ins, reporting, and coordination for families based abroad</li>
+        <li><strong>Emergency Standby Support:</strong> On-call companion availability for urgent situations (subject to plan availability)</li>
+      </ul>
+      <div class="highlight-box coral">
+        <div class="hb-ico">🚫</div>
+        <div class="hb-body"><strong>Mombo is NOT a medical or healthcare service provider.</strong> Our companions are trained care assistants — not nurses, doctors, paramedics, or medical professionals. Mombo services do not replace professional medical care, nursing services, or clinical treatment. See Section 09 for scope limitations.</div>
+      </div>
+    </div>
+
+    <!-- T4 -->
+    <div class="section-block" id="t4">
+      <div class="sec-header">
+        <div class="sec-ico">👤</div>
+        <div><div class="sec-num">Section 04</div><div class="sec-title">Eligibility</div></div>
+      </div>
+      <ul>
+        <li>Users subscribing to Mombo must be at least <strong>18 years of age</strong> and legally competent to enter contracts under Indian law.</li>
+        <li>Care Recipients may be of any age; however, services are primarily designed for <strong>elderly adults (55+ years)</strong>.</li>
+        <li>Mombo currently operates in <strong>Bengaluru, Karnataka</strong>. Services in other cities are not guaranteed and will be announced separately.</li>
+        <li>Subscribers must provide accurate, complete, and up-to-date information. False or misleading information may result in immediate termination of services without refund.</li>
+        <li>Mombo reserves the right to decline service requests at its sole discretion, including where it cannot ensure the safety of its companion staff.</li>
+      </ul>
+    </div>
+
+    <!-- T5 -->
+    <div class="section-block" id="t5">
+      <div class="sec-header">
+        <div class="sec-ico">💳</div>
+        <div><div class="sec-num">Section 05</div><div class="sec-title">Subscription Plans & Sessions</div></div>
+      </div>
+      <p>Mombo offers the following plans (subject to change with notice):</p>
+      <table class="plan-table">
+        <thead><tr><th>Plan</th><th>Price</th><th>Sessions</th><th>Key Features</th></tr></thead>
+        <tbody>
+          <tr><td>Essential</td><td>₹7,999/mo</td><td>4 sessions (max 2 hr each)</td><td>WhatsApp support, GPS tracking, care coordinator</td></tr>
+          <tr><td>Care Plus</td><td>₹15,999/mo</td><td>8 sessions (max 2 hr each)</td><td>All Essential + monthly health check-in, lifetime validity</td></tr>
+          <tr><td>Premium</td><td>₹29,999/mo</td><td>20 sessions (max 2 hr each)</td><td>Priority 2-hr SLA, weekly reports, preferred named companion</td></tr>
+        </tbody>
+      </table>
+
+      <h3>5.1 Session Definition</h3>
+      <p>One session is defined as a single continuous care visit of up to the maximum duration specified in your plan. Extensions beyond the included duration may be charged separately at per-hour rates communicated at the time of booking.</p>
+
+      <h3>5.2 Plan Validity</h3>
+      <ul>
+        <li>Monthly plans are valid for 30 days from the date of first session activation, unless otherwise specified (Care Plus plans carry lifetime validity on unused sessions — see Section 11.4).</li>
+        <li>Sessions are non-transferable to another care recipient without prior written approval from Mombo.</li>
+        <li>Sessions cannot be sold, gifted, or transferred to a third party not registered with Mombo.</li>
+      </ul>
+
+      <h3>5.3 Plan Modifications</h3>
+      <p>Mombo reserves the right to modify plan features, pricing, or inclusions with <strong>30 days' prior written notice</strong>. If you do not accept modified terms, you may cancel and receive a pro-rata refund for unused sessions (see Refund Policy). Continued use after the notice period constitutes acceptance of the modified terms.</p>
+    </div>
+
+    <!-- T6 -->
+    <div class="section-block" id="t6">
+      <div class="sec-header">
+        <div class="sec-ico">📅</div>
+        <div><div class="sec-num">Section 06</div><div class="sec-title">Booking & Scheduling</div></div>
+      </div>
+      <h3>6.1 How to Book</h3>
+      <p>Sessions must be booked through official Mombo channels: WhatsApp, email (contact@mombo.in), or phone. Bookings via unofficial channels will not be honoured and Mombo assumes no liability for such arrangements.</p>
+
+      <h3>6.2 Advance Notice</h3>
+      <ul>
+        <li><strong>Standard bookings:</strong> Minimum 12 hours' advance notice required</li>
+        <li><strong>Premium plan (Priority SLA):</strong> Minimum 2 hours' advance notice, subject to companion availability</li>
+        <li><strong>Emergency / same-day bookings:</strong> Available on best-effort basis; additional charges may apply</li>
+      </ul>
+
+      <h3>6.3 Cancellations by User</h3>
+      <table>
+        <thead><tr><th>Cancellation Notice Given</th><th>Session Credit Treatment</th></tr></thead>
+        <tbody>
+          <tr><td>24+ hours before session</td><td><span class="badge badge-green">Full session credit restored</span></td></tr>
+          <tr><td>12–24 hours before session</td><td><span class="badge badge-green">Full session credit restored</span></td></tr>
+          <tr><td>4–12 hours before session</td><td><span class="badge badge-red">50% session deducted (0.5 session)</span></td></tr>
+          <tr><td>Less than 4 hours or no-show</td><td><span class="badge badge-red">Full session deducted</span></td></tr>
+        </tbody>
+      </table>
+
+      <h3>6.4 Cancellations by Mombo</h3>
+      <p>If Mombo cancels a confirmed session due to companion unavailability or operational reasons, the session credit is fully restored and, for Premium plan subscribers, Mombo will use best efforts to provide an alternative booking within 4 hours. Habitual cancellations by Mombo will be addressed in the grievance process.</p>
+
+      <h3>6.5 Late Arrival</h3>
+      <p>Companions will make every effort to arrive on time. If a companion is late by more than 30 minutes without prior communication, the user may cancel without any session deduction. Mombo's liability in such cases is limited to restoration of the session credit.</p>
+    </div>
+
+    <!-- T7 -->
+    <div class="section-block" id="t7">
+      <div class="sec-header">
+        <div class="sec-ico">👥</div>
+        <div><div class="sec-num">Section 07</div><div class="sec-title">Companion Standards & Conduct</div></div>
+      </div>
+      <p>All Mombo companions are required to:</p>
+      <ul>
+        <li>Undergo <strong>police verification</strong> before deployment</li>
+        <li>Complete Mombo's <strong>certified care training programme</strong> covering elder care, first aid basics, empathy, and safety protocols</li>
+        <li>Carry a valid Mombo identity card during all service sessions</li>
+        <li>Maintain professional conduct, confidentiality, and dignity in all interactions with care recipients</li>
+        <li>Not accept cash, gifts, or personal payments from care recipients or family members outside the platform</li>
+        <li>Not disclose personal contact details or establish personal relationships outside of the Mombo platform</li>
+        <li>Report any health concerns or safety incidents to the care coordinator immediately</li>
+        <li>Adhere to GPS tracking requirements during active sessions</li>
+      </ul>
+      <div class="highlight-box">
+        <div class="hb-ico">🌟</div>
+        <div class="hb-body"><strong>Companion Matching:</strong> Premium plan subscribers are entitled to a preferred named companion subject to availability. Mombo reserves the right to substitute a companion of equivalent training in case of unavailability, illness, or safety concerns, with prior notice wherever possible.</div>
+      </div>
+    </div>
+
+    <!-- T8 -->
+    <div class="section-block" id="t8">
+      <div class="sec-header">
+        <div class="sec-ico">📌</div>
+        <div><div class="sec-num">Section 08</div><div class="sec-title">User Obligations</div></div>
+      </div>
+      <p>As a Mombo subscriber and/or care recipient's family member, you agree to:</p>
+      <ul>
+        <li>Provide <strong>accurate and complete</strong> information about the care recipient's health, physical condition, cognitive state, and any known risks</li>
+        <li>Disclose any <strong>infectious illness</strong>, violent tendencies, or conditions that may pose a risk to the companion's safety</li>
+        <li>Ensure the care recipient's home or care environment is <strong>reasonably safe</strong> for the companion to access</li>
+        <li>Not request companions to perform services outside the agreed scope (see Section 09)</li>
+        <li>Not engage Mombo companions for <strong>direct private employment</strong> or off-platform services during or within 12 months of the service relationship</li>
+        <li>Treat companions with <strong>dignity and respect</strong>; any abuse (verbal, physical, or otherwise) will result in immediate service termination without refund</li>
+        <li>Pay all amounts due in a timely manner and not initiate fraudulent payment disputes</li>
+        <li>Inform Mombo immediately of any changes to the care recipient's health or circumstances that may affect service delivery</li>
+        <li>Keep emergency contact information updated with Mombo at all times</li>
+      </ul>
+    </div>
+
+    <!-- T9 -->
+    <div class="section-block" id="t9">
+      <div class="sec-header">
+        <div class="sec-ico">⛔</div>
+        <div><div class="sec-num">Section 09</div><div class="sec-title">Scope Limitations — What Mombo Does NOT Do</div></div>
+      </div>
+      <p>Mombo companions are trained care assistants and are explicitly <strong>not authorised or qualified</strong> to perform the following:</p>
+      <ul>
+        <li>Administer injections, IV drips, wound dressings, or any clinical medical procedures</li>
+        <li>Provide nursing care, physiotherapy, or occupational therapy</li>
+        <li>Diagnose medical conditions or advise on medical treatment or medication dosage</li>
+        <li>Manage severe psychiatric episodes or acute mental health crises</li>
+        <li>Provide legal or financial advice or act as power-of-attorney holders</li>
+        <li>Handle large sums of the care recipient's money or valuable assets</li>
+        <li>Stay overnight at the care recipient's home (unless this is explicitly offered as an add-on service)</li>
+        <li>Drive care recipients (unless Mombo explicitly offers a driving-companion service and the companion holds a valid licence)</li>
+        <li>Perform heavy domestic work, construction, or physically intensive tasks beyond their service scope</li>
+      </ul>
+      <div class="highlight-box gold">
+        <div class="hb-ico">💡</div>
+        <div class="hb-body"><strong>Please note:</strong> If the care recipient requires clinical nursing care, post-surgical management, or 24-hour medical supervision, Mombo strongly recommends engaging a qualified nursing agency in addition to or instead of our companion care services.</div>
+      </div>
+    </div>
+
+    <!-- T10 -->
+    <div class="section-block" id="t10">
+      <div class="sec-header">
+        <div class="sec-ico">🚨</div>
+        <div><div class="sec-num">Section 10</div><div class="sec-title">Safety, Emergencies & Force Majeure</div></div>
+      </div>
+
+      <h3>10.1 Emergency Protocol</h3>
+      <p>In case of a medical emergency during a session, companions are instructed to: (a) call 108/112 immediately, (b) notify the care coordinator, (c) contact the family emergency contact, and (d) remain with the care recipient until help arrives or the family takes charge. Companions will not leave a care recipient alone during a medical emergency.</p>
+
+      <h3>10.2 Safety Incidents</h3>
+      <p>Any safety incident (fall, medical episode, aggressive behaviour, etc.) during a session must be reported to Mombo within 1 hour. Mombo will document the incident, support follow-up actions, and review service delivery as appropriate.</p>
+
+      <h3>10.3 Right to Withdraw Companion</h3>
+      <p>Mombo may withdraw a companion from a session without prior notice if the companion's physical or emotional safety is at risk. In such cases, the session credit will be restored and Mombo will not be liable for consequential losses arising from the withdrawal.</p>
+
+      <h3>10.4 Force Majeure</h3>
+      <p>Mombo shall not be liable for failure to perform services due to circumstances beyond its reasonable control, including but not limited to: natural disasters, pandemics, civil unrest, strikes, prolonged internet outages, or government-mandated lockdowns. In force majeure situations, affected sessions will be credited and rescheduled without financial penalty.</p>
+    </div>
+
+    <!-- T11 -->
+    <div class="section-block" id="t11">
+      <div class="sec-header">
+        <div class="sec-ico">💰</div>
+        <div><div class="sec-num">Section 11</div><div class="sec-title">Payments & Billing</div></div>
+      </div>
+
+      <h3>11.1 Payment Terms</h3>
+      <p>Subscription fees are due in advance before the plan activation. Payment may be made via UPI, net banking, debit/credit card, or other methods supported by our payment gateway. Services will commence upon confirmation of payment receipt.</p>
+
+      <h3>11.2 GST</h3>
+      <p>All prices displayed are inclusive/exclusive of applicable GST as specified at checkout. Tax invoices will be issued upon request for business subscribers.</p>
+
+      <h3>11.3 Late Payment / Failed Payments</h3>
+      <p>In case of failed or declined payments for renewal, services will be paused until payment is received. Mombo is not liable for any interruption in care that results from non-payment.</p>
+
+      <h3>11.4 Lifetime Validity (Care Plus Plan)</h3>
+      <p>The "lifetime validity" feature of the Care Plus plan means that unused sessions from a billing month do not expire at the end of the billing month. They carry forward indefinitely as long as the subscriber maintains an active account. Lifetime validity is forfeited upon voluntary cancellation, account termination for breach of terms, or formal closure of the account.</p>
+
+      <h3>11.5 Additional Charges</h3>
+      <p>The following may incur additional charges billed separately and communicated upfront:</p>
+      <ul>
+        <li>Session duration extensions beyond the plan maximum</li>
+        <li>Transportation costs (auto, taxi fares) incurred by companions on behalf of care recipients during outings</li>
+        <li>Same-day emergency booking surcharges</li>
+        <li>Out-of-area service surcharges beyond standard Mombo service zones</li>
+      </ul>
+    </div>
+
+    <!-- T12 -->
+    <div class="section-block" id="t12">
+      <div class="sec-header">
+        <div class="sec-ico">⚖️</div>
+        <div><div class="sec-num">Section 12</div><div class="sec-title">Liability & Indemnification</div></div>
+      </div>
+
+      <h3>12.1 Limitation of Liability</h3>
+      <p>To the maximum extent permitted by applicable Indian law, Mombo's total liability for any claim arising from its services shall not exceed the <strong>total fees paid by the User in the 3 months preceding the claim</strong>.</p>
+      <p>Mombo shall not be liable for:</p>
+      <ul>
+        <li>Indirect, incidental, consequential, or punitive damages</li>
+        <li>Loss arising from medical deterioration, pre-existing health conditions, or unforeseeable incidents during care sessions despite due care being exercised</li>
+        <li>Actions of third-party service providers (hospitals, transport providers, pharmacies) that companions interact with during sessions</li>
+        <li>Losses arising from the User's failure to disclose relevant health or safety information about the care recipient</li>
+      </ul>
+
+      <h3>12.2 No Medical Liability</h3>
+      <p>Mombo expressly disclaims all liability for any adverse medical outcomes, deterioration of health, or medical emergencies that occur during or following a session. All medical decisions remain solely the responsibility of the User, the care recipient, and their treating physicians.</p>
+
+      <h3>12.3 Indemnification</h3>
+      <p>You agree to indemnify, defend and hold harmless Rocketwave Ventures LLP, its partners, employees, companions, and agents from any claims, damages, fines, legal fees, or losses arising from: (a) your breach of these Terms; (b) false or misleading information you provided; (c) any deliberate act or negligence by you or the care recipient that results in harm to a companion; (d) your use of services in ways not contemplated or authorised by Mombo.</p>
+    </div>
+
+    <!-- T13 -->
+    <div class="section-block" id="t13">
+      <div class="sec-header">
+        <div class="sec-ico">©️</div>
+        <div><div class="sec-num">Section 13</div><div class="sec-title">Intellectual Property</div></div>
+      </div>
+      <p>All content on the Mombo website and platform — including brand name, logo, copy, design, photographs, software, care frameworks, and training materials — is the intellectual property of Rocketwave Ventures LLP and is protected under Indian copyright, trademark, and related laws.</p>
+      <ul>
+        <li>You may not reproduce, republish, copy, scrape, or commercially exploit any Mombo content without prior written permission</li>
+        <li>The "Mombo" name, logo, and taglines are proprietary brand assets of Rocketwave Ventures LLP</li>
+        <li>User feedback and testimonials submitted to Mombo may be used in marketing materials with your name and city (first name only) unless you opt out</li>
+      </ul>
+    </div>
+
+    <!-- T14 -->
+    <div class="section-block" id="t14">
+      <div class="sec-header">
+        <div class="sec-ico">🚪</div>
+        <div><div class="sec-num">Section 14</div><div class="sec-title">Termination</div></div>
+      </div>
+
+      <h3>14.1 Termination by User</h3>
+      <p>You may cancel your subscription at any time by notifying Mombo via email or WhatsApp. Upon cancellation, unused session credits will be refunded as per the Refund Policy. Cancellations take effect at the end of the current billing cycle unless an immediate termination is requested.</p>
+
+      <h3>14.2 Termination by Mombo</h3>
+      <p>Mombo may immediately suspend or terminate services, without refund, if:</p>
+      <ul>
+        <li>You or the care recipient physically or verbally abuses a companion</li>
+        <li>You provide materially false information that affects service delivery or companion safety</li>
+        <li>You attempt to directly engage or solicit a Mombo companion for off-platform services</li>
+        <li>You engage in fraud, chargebacks without basis, or payment manipulation</li>
+        <li>Continuing the service would endanger the safety of the companion or third parties</li>
+      </ul>
+
+      <h3>14.3 Effect of Termination</h3>
+      <p>Upon termination, all pending sessions are cancelled. Refunds (where applicable) will be processed as per the Refund Policy. Termination does not affect any obligations already accrued prior to the termination date.</p>
+    </div>
+
+    <!-- T15 -->
+    <div class="section-block" id="t15">
+      <div class="sec-header">
+        <div class="sec-ico">🏛️</div>
+        <div><div class="sec-num">Section 15</div><div class="sec-title">Dispute Resolution</div></div>
+      </div>
+
+      <h3>15.1 Grievance First</h3>
+      <p>Before initiating any formal proceedings, the User must first raise a grievance with Mombo's Grievance Officer (grievance@mombo.in) and allow a resolution period of <strong>30 days</strong>. We are committed to resolving disputes amicably and promptly.</p>
+
+      <h3>15.2 Mediation</h3>
+      <p>If the grievance is not resolved within 30 days, either party may refer the dispute to mediation under the Mediation Act, 2023 (India) before a mutually agreed mediator in Bengaluru.</p>
+
+      <h3>15.3 Arbitration</h3>
+      <p>If mediation fails or is declined by either party, any dispute, controversy, or claim arising from these Terms or the services shall be referred to and finally resolved by <strong>arbitration</strong> under the Arbitration and Conciliation Act, 1996. The seat of arbitration shall be <strong>Bengaluru, Karnataka</strong>. The language of arbitration shall be English. The arbitral award shall be final and binding.</p>
+
+      <h3>15.4 Consumer Disputes</h3>
+      <p>Nothing in these Terms prevents a consumer from filing a complaint with the appropriate <strong>Consumer Disputes Redressal Commission</strong> under the Consumer Protection Act, 2019 or raising matters with the DPDP Board under the DPDP Act, 2023.</p>
+    </div>
+
+    <!-- T16 -->
+    <div class="section-block" id="t16">
+      <div class="sec-header">
+        <div class="sec-ico">🇮🇳</div>
+        <div><div class="sec-num">Section 16</div><div class="sec-title">Governing Law & Jurisdiction</div></div>
+      </div>
+      <p>These Terms are governed by and construed in accordance with the laws of the <strong>Republic of India</strong>. Subject to the dispute resolution clause above, the courts of <strong>Bengaluru, Karnataka</strong> shall have exclusive jurisdiction over any matters arising from these Terms.</p>
+    </div>
+
+    <!-- T17 -->
+    <div class="section-block" id="t17">
+      <div class="sec-header">
+        <div class="sec-ico">📑</div>
+        <div><div class="sec-num">Section 17</div><div class="sec-title">Miscellaneous</div></div>
+      </div>
+      <ul>
+        <li><strong>Severability:</strong> If any provision of these Terms is found invalid or unenforceable, the remaining provisions shall remain in full force and effect.</li>
+        <li><strong>Waiver:</strong> Mombo's failure to enforce any right or provision shall not constitute a waiver of that right.</li>
+        <li><strong>Entire Agreement:</strong> These Terms, together with the Privacy Policy and Refund Policy, constitute the entire agreement between you and Mombo regarding the services.</li>
+        <li><strong>No Agency:</strong> Nothing in these Terms creates a partnership, joint venture, employment, or agency relationship between you and Mombo.</li>
+        <li><strong>Assignment:</strong> You may not assign your rights or obligations under these Terms without Mombo's written consent. Mombo may assign its rights in the event of a corporate restructuring or acquisition.</li>
+        <li><strong>Notices:</strong> Legal notices to Mombo must be sent to contact@mombo.in with a copy to grievance@mombo.in. Mombo may send notices to the email or WhatsApp number registered with your account.</li>
+        <li><strong>Updates:</strong> These Terms may be updated from time to time. Material changes will be communicated with at least 15 days' notice.</li>
+      </ul>
+    </div>
+
+    <!-- T18 -->
+    <div class="section-block" id="t18">
+      <div class="sec-header">
+        <div class="sec-ico">📞</div>
+        <div><div class="sec-num">Section 18</div><div class="sec-title">Contact Us</div></div>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="label">Legal Entity</div>
+          <div class="val">Rocketwave Ventures LLP</div>
+        </div>
+        <div class="contact-card">
+          <div class="label">Email</div>
+          <div class="val"><a href="mailto:contact@mombo.in">contact@mombo.in</a></div>
+        </div>
+        <div class="contact-card">
+          <div class="label">Grievances</div>
+          <div class="val"><a href="mailto:grievance@mombo.in">grievance@mombo.in</a></div>
+        </div>
+        <div class="contact-card">
+          <div class="label">City</div>
+          <div class="val">Bengaluru, Karnataka, India</div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<div class="policy-footer">
+  <div class="pf-inner">
+    <div class="pf-brand">Mombo Companion Care</div>
+    <div class="pf-sub">A brand of Rocketwave Ventures LLP · Bengaluru, India</div>
+    <div class="pf-links">
+      <a href="mombo_privacy_policy.html">Privacy Policy</a>
+      <a href="mombo_terms_conditions.html">Terms & Conditions</a>
+      <a href="mombo_refund_policy.html">Refund Policy</a>
+      <a href="mailto:contact@mombo.in">Contact Us</a>
+    </div>
+    <div class="pf-copy">© 2025 Rocketwave Ventures LLP. All rights reserved.</div>
+  </div>
+</div>
+
+<script>
+const sections = document.querySelectorAll('.section-block[id]');
+const tocLinks = document.querySelectorAll('.toc-list a');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      tocLinks.forEach(l => l.classList.remove('active'));
+      const active = document.querySelector(`.toc-list a[href="#${entry.target.id}"]`);
+      if (active) active.classList.add('active');
+    }
+  });
+}, { threshold: 0.3 });
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
